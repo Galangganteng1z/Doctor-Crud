@@ -29,7 +29,7 @@ import {
 
 import '@styles/base/pages/page-auth.scss'
 
-const ToastContent = ({ name, role }) => (
+const ToastSuccess = ({ name, role }) => (
   <Fragment>
     <div className='toastify-header'>
       <div className='title-wrapper'>
@@ -38,7 +38,21 @@ const ToastContent = ({ name, role }) => (
       </div>
     </div>
     <div className='toastify-body'>
-      <span>You have successfully logged in as an {role} user to Vuexy. Now you can start to explore. Enjoy!</span>
+      <span>You have successfully logged in as an {role}. Now you can start to explore. Enjoy!</span>
+    </div>
+  </Fragment>
+)
+
+const ToastError = ({ name, role }) => (
+  <Fragment>
+    <div className='toastify-header'>
+      <div className='title-wrapper'>
+        <Avatar size='sm' color='danger' icon={<Coffee size={12} />} />
+        <h6 className='toast-title font-weight-bold'>Oopss..</h6>
+      </div>
+    </div>
+    <div className='toastify-body'>
+      <span>Failed to Login!</span>
     </div>
   </Fragment>
 )
@@ -55,22 +69,61 @@ const Login = props => {
   const illustration = skin === 'dark' ? 'login-v2-dark.svg' : 'login-v2.svg',
     source = require(`@src/assets/images/pages/${illustration}`).default
 
-  const onSubmit = data => {
-    if (isObjEmpty(errors)) {
-      useJwt
-        .login({ email, password })
-        .then(res => {
-          const data = { ...res.data.userData, accessToken: res.data.accessToken, refreshToken: res.data.refreshToken }
-          dispatch(handleLogin(data))
-          ability.update(res.data.userData.ability)
-          history.push(getHomeRouteForLoggedInUser(data.role))
-          toast.success(
-            <ToastContent name={data.fullName || data.username || 'John Doe'} role={data.role || 'admin'} />,
-            { transition: Slide, hideProgressBar: true, autoClose: 2000 }
-          )
-        })
-        .catch(err => console.log(err))
-    }
+  const onSubmit = data => {            
+    const loginData = { email, password }
+    const url = `${process.env.REACT_APP_BE_BASE_URL}/api/v1/auth/login`
+  
+    fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(loginData)
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Failed to fetch')
+      }
+      return response.json()
+    })
+    .then(data => {      
+      const accessToken = data.data.accessToken
+      const refreshToken = data.data.refreshToken      
+      const dataPass = {
+        id: 1,
+        fullName: "John Doe",
+        username: "johndoe",
+        avatar: "/static/media/avatar-s-11.1d46cc62.jpg",
+        email: "admin@demo.com",
+        role: "admin",
+        ability: [
+            {
+                action: "manage",
+                subject: "all"
+            }
+        ],
+        extras: {
+            eCommerceCartItemsCount: 5
+        },
+        accessToken,
+        refreshToken
+      }
+
+      const handleData = handleLogin(dataPass)      
+      dispatch(handleData)
+      
+      ability.update([
+        {
+          action: 'manage',
+          subject: 'all'
+        }
+      ])     
+      history.push(getHomeRouteForLoggedInUser("admin"))
+      
+    })
+    .catch(error => {
+      console.error(error)
+    })
   }
 
   return (
@@ -135,32 +188,10 @@ const Login = props => {
         <Col className='d-flex align-items-center auth-bg px-2 p-lg-5' lg='4' sm='12'>
           <Col className='px-xl-2 mx-auto' sm='8' md='6' lg='12'>
             <CardTitle tag='h2' className='font-weight-bold mb-1'>
-              Welcome to Vuexy! 👋
+              Welcome! 👋
             </CardTitle>
             <CardText className='mb-2'>Please sign-in to your account and start the adventure</CardText>
-            <Alert color='primary'>
-              <div className='alert-body font-small-2'>
-                <p>
-                  <small className='mr-50'>
-                    <span className='font-weight-bold'>Admin:</span> admin@demo.com | admin
-                  </small>
-                </p>
-                <p>
-                  <small className='mr-50'>
-                    <span className='font-weight-bold'>Client:</span> client@demo.com | client
-                  </small>
-                </p>
-              </div>
-              <HelpCircle
-                id='login-tip'
-                className='position-absolute'
-                size={18}
-                style={{ top: '10px', right: '10px' }}
-              />
-              <UncontrolledTooltip target='login-tip' placement='left'>
-                This is just for ACL demo purpose.
-              </UncontrolledTooltip>
-            </Alert>
+            
             <Form className='auth-login-form mt-2' onSubmit={handleSubmit(onSubmit)}>
               <FormGroup>
                 <Label className='form-label' for='login-email'>
@@ -192,8 +223,7 @@ const Login = props => {
                   id='login-password'
                   name='login-password'
                   className='input-group-merge'
-                  onChange={e => setPassword(e.target.value)}
-                  className={classnames({ 'is-invalid': errors['login-password'] })}
+                  onChange={e => setPassword(e.target.value)}                  
                   innerRef={register({ required: true, validate: value => value !== '' })}
                 />
               </FormGroup>
@@ -213,19 +243,10 @@ const Login = props => {
             <div className='divider my-2'>
               <div className='divider-text'>or</div>
             </div>
-            <div className='auth-footer-btn d-flex justify-content-center'>
-              <Button.Ripple color='facebook'>
-                <Facebook size={14} />
-              </Button.Ripple>
-              <Button.Ripple color='twitter'>
-                <Twitter size={14} />
-              </Button.Ripple>
-              <Button.Ripple color='google'>
-                <Mail size={14} />
-              </Button.Ripple>
-              <Button.Ripple className='mr-0' color='github'>
-                <GitHub size={14} />
-              </Button.Ripple>
+            <div className='auth-footer-btn d-flex justify-content-center'>             
+              <Button.Ripple color='google' onClick={() => { window.location.href = `${process.env.REACT_APP_BE_BASE_URL}/api/v1/auth/google/login` }}>
+                <Mail size={20} />
+              </Button.Ripple>              
             </div>
           </Col>
         </Col>

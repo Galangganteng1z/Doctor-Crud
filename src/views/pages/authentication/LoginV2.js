@@ -102,7 +102,7 @@ const LoginV2 = () => {
               </Button.Ripple>
             </Form>
             <p className='text-center mt-2'>
-              <span className='mr-25'>New on our platform?</span>
+              <span className='mr-25'>New on our platform (3)?</span>
               <Link to='/pages/register-v2'>
                 <span>Create an account</span>
               </Link>

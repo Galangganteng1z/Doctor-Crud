@@ -10,6 +10,7 @@ import { Link, useHistory } from 'react-router-dom'
 import { AbilityContext } from '@src/utility/context/Can'
 import InputPasswordToggle from '@components/input-password-toggle'
 import { Facebook, Twitter, Mail, GitHub } from 'react-feather'
+import { toast, Slide } from 'react-toastify'
 import { Row, Col, CardTitle, CardText, FormGroup, Label, Button, Form, Input, CustomInput } from 'reactstrap'
 
 import '@styles/base/pages/page-auth.scss'
@@ -32,7 +33,35 @@ const Register = () => {
   const [terms, setTerms] = useState(false)
 
   const illustration = skin === 'dark' ? 'register-v2-dark.svg' : 'register-v2.svg',
-    source = require(`@src/assets/images/pages/${illustration}`).default
+  source = require(`@src/assets/images/pages/${illustration}`).default
+
+  const ToastSuccess = ({ name, role }) => (
+    <Fragment>
+      <div className='toastify-header'>
+        <div className='title-wrapper'>
+          <Avatar size='sm' color='success' icon={<Coffee size={12} />} />
+          <h6 className='toast-title font-weight-bold'>Welcome, {name}</h6>
+        </div>
+      </div>
+      <div className='toastify-body'>
+        <span>You have successfully logged in as an {role}. Now you can start to explore. Enjoy!</span>
+      </div>
+    </Fragment>
+  )
+
+  const ToastError = ({ name, role }) => (
+    <Fragment>
+      <div className='toastify-header'>
+        <div className='title-wrapper'>
+          <Avatar size='sm' color='danger' icon={<Coffee size={12} />} />
+          <h6 className='toast-title font-weight-bold'>Oopss..</h6>
+        </div>
+      </div>
+      <div className='toastify-body'>
+        <span>Failed to Login!</span>
+      </div>
+    </Fragment>
+  )
 
   const Terms = () => {
     return (
@@ -46,29 +75,87 @@ const Register = () => {
   }
 
   const onSubmit = () => {
-    if (isObjEmpty(errors)) {
-      useJwt
-        .register({ username, email, password })
-        .then(res => {
-          if (res.data.error) {
-            const arr = {}
-            for (const property in res.data.error) {
-              if (res.data.error[property] !== null) arr[property] = res.data.error[property]
+    const loginData = { email, password }
+    const url = `${process.env.REACT_APP_BE_BASE_URL}/api/v1/auth/registration`
+
+    return fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(loginData)
+    }).then(response => {
+      if (response.status === 200) {
+        return response.json()
+      } else {
+        throw new Error('Failed to fetch')
+      }
+    })
+    .then(data => {      
+      const accessToken = data.data.accessToken
+      const refreshToken = data.data.refreshToken
+        
+      const dataPass = {
+        id: 1,
+        fullName: "John Doe",
+        username: "johndoe",
+        avatar: "/static/media/avatar-s-11.1d46cc62.jpg",
+        email: "admin@demo.com",
+        role: "admin",
+        ability: [
+            {
+                action: "manage",
+                subject: "all"
             }
-            setValErrors(arr)
-            if (res.data.error.email !== null) console.error(res.data.error.email)
-            if (res.data.error.username !== null) console.error(res.data.error.username)
-          } else {
-            setValErrors({})
-            const data = { ...res.data.user, accessToken: res.data.accessToken }
-            ability.update(res.data.user.ability)
-            dispatch(handleLogin(data))
-            history.push('/')
-          }
-        })
-        .catch(err => console.log(err))
-    }
+        ],
+        extras: {
+            eCommerceCartItemsCount: 5
+        },
+        accessToken,
+        refreshToken
+      }
+
+      const handleData = handleLogin(dataPass)      
+      dispatch(handleData)
+      
+      ability.update([
+        {
+          action: 'manage',
+          subject: 'all'
+        }
+      ])     
+      history.push('/')
+    })
   }
+
+  // const onSubmit = () => {
+  //   if (isObjEmpty(errors)) {
+  //     useJwt
+  //       .register({ username, email, password })
+  //       .then(res => {
+  //         if (res.data.error) {
+  //           const arr = {}
+  //           for (const property in res.data.error) {
+  //             if (res.data.error[property] !== null) arr[property] = res.data.error[property]
+  //           }
+  //           setValErrors(arr)
+  //           if (res.data.error.email !== null) console.error(res.data.error.email)
+  //           if (res.data.error.username !== null) console.error(res.data.error.username)
+  //         } else {
+  //           setValErrors({})
+  //           const data = { ...res.data.user, accessToken: res.data.accessToken }
+  //           ability.update(res.data.user.ability)
+
+  //           console.log('res')
+  //           console.log(res)
+
+  //           dispatch(handleLogin(data))
+  //           history.push('/')
+  //         }
+  //       })
+  //       .catch(err => console.log(err))
+  //   }
+  // }
 
   const handleUsernameChange = e => {
     const errs = valErrors
@@ -150,26 +237,7 @@ const Register = () => {
             </CardTitle>
             <CardText className='mb-2'>Make your app management easy and fun!</CardText>
 
-            <Form action='/' className='auth-register-form mt-2' onSubmit={handleSubmit(onSubmit)}>
-              <FormGroup>
-                <Label className='form-label' for='register-username'>
-                  Username
-                </Label>
-                <Input
-                  autoFocus
-                  type='text'
-                  value={username}
-                  placeholder='johndoe'
-                  id='register-username'
-                  name='register-username'
-                  onChange={handleUsernameChange}
-                  className={classnames({ 'is-invalid': errors['register-username'] })}
-                  innerRef={register({ required: true, validate: value => value !== '' })}
-                />
-                {Object.keys(valErrors).length && valErrors.username ? (
-                  <small className='text-danger'>{valErrors.username}</small>
-                ) : null}
-              </FormGroup>
+            <Form action='/' className='auth-register-form mt-2' onSubmit={handleSubmit(onSubmit)}>            
               <FormGroup>
                 <Label className='form-label' for='register-email'>
                   Email
@@ -197,8 +265,7 @@ const Register = () => {
                   id='register-password'
                   name='register-password'
                   className='input-group-merge'
-                  onChange={e => setPassword(e.target.value)}
-                  className={classnames({ 'is-invalid': errors['register-password'] })}
+                  onChange={e => setPassword(e.target.value)}                  
                   innerRef={register({ required: true, validate: value => value !== '' })}
                 />
               </FormGroup>
@@ -229,18 +296,9 @@ const Register = () => {
               <div className='divider-text'>or</div>
             </div>
             <div className='auth-footer-btn d-flex justify-content-center'>
-              <Button.Ripple color='facebook'>
-                <Facebook size={14} />
-              </Button.Ripple>
-              <Button.Ripple color='twitter'>
-                <Twitter size={14} />
-              </Button.Ripple>
-              <Button.Ripple color='google'>
-                <Mail size={14} />
-              </Button.Ripple>
-              <Button.Ripple className='mr-0' color='github'>
-                <GitHub size={14} />
-              </Button.Ripple>
+              <Button.Ripple color='google' onClick={() => { window.location.href = `${process.env.REACT_APP_BE_BASE_URL}/api/v1/auth/google/login` }}>
+                <Mail size={20} />
+              </Button.Ripple>   
             </div>
           </Col>
         </Col>

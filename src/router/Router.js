@@ -58,6 +58,7 @@ const Router = () => {
   }
 
   const NotAuthorized = lazy(() => import('@src/views/pages/misc/NotAuthorized'))
+  const GoogleAuth = lazy(() => import('@src/views/pages/google/GoogleAuth'))
 
   // ** Init Error Component
   const Error = lazy(() => import('@src/views/pages/misc/Error'))
@@ -75,6 +76,17 @@ const Router = () => {
       resource = route.meta.resource ? route.meta.resource : null
     }
 
+
+    console.log('isUserLoggedIn() :::')
+    console.log(isUserLoggedIn())
+    console.log(!isUserLoggedIn())
+    console.log('route.meta')
+    console.log(route.meta)
+    console.log('action')
+    console.log(action || 'read')
+    console.log('resource')
+    console.log(resource)
+
     if (
       (!isUserLoggedIn() && route.meta === undefined) ||
       (!isUserLoggedIn() && route.meta && !route.meta.authRoute && !route.meta.publicRoute)
@@ -85,15 +97,20 @@ const Router = () => {
        ** If user is not Logged in & route.meta.authRoute, !route.meta.publicRoute are undefined
        ** Then redirect user to login
        */
+      console.log("STEP 1")
 
       return <Redirect to='/login' />
     } else if (route.meta && route.meta.authRoute && isUserLoggedIn()) {
+      console.log("STEP 2")
       // ** If route has meta and authRole and user is Logged in then redirect user to home page (DefaultRoute)
       return <Redirect to='/' />
     } else if (isUserLoggedIn() && !ability.can(action || 'read', resource)) {
-      // ** If user is Logged in and doesn't have ability to visit the page redirect the user to Not Authorized
+      console.log("STEP 3")
+      // ** If user is Logged in and doesn't have ability to visit the page redirect the user to Not Authorized     
       return <Redirect to='/misc/not-authorized' />
+      // return <route.component {...props} />
     } else {
+      console.log("STEP 4")
       // ** If none of the above render component
       return <route.component {...props} />
     }
@@ -201,6 +218,15 @@ const Router = () => {
           render={props => (
             <Layouts.BlankLayout>
               <NotAuthorized />
+            </Layouts.BlankLayout>
+          )}
+        />
+        <Route
+          exact
+          path='/google/auth/api'
+          render={props => (
+            <Layouts.BlankLayout>
+              <GoogleAuth />
             </Layouts.BlankLayout>
           )}
         />
