@@ -7,6 +7,7 @@ const MedicalRecords = [
   },
   {
     path: '/medical-records',
+    exact: true, // add exact so it doesn't catch child routes
     component: lazy(() => import('@src/views/pages/medical-records'))
   } 
 ]
