@@ -3,18 +3,21 @@ import { useSelector, useDispatch } from 'react-redux'
 import Breadcrumbs from '@components/breadcrumbs'
 import { Row, Col, Card, Button, Input, Label, Badge, UncontrolledDropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap'
 import DataTable from 'react-data-table-component'
-import ExpandableTable from '@src/views/tables/data-tables/data.js'
 import { ChevronDown, Plus, MoreVertical, Edit, FileText, Archive, Trash } from 'react-feather'
 import ReactPaginate from 'react-paginate'
-import Avatar from '@components/avatar'
+import { useHistory } from 'react-router-dom'
 import '@styles/react/libs/tables/react-dataTable-component.scss'
-import { getData } from '@src/views/tables/data-tables/store/actions/index.js'
+import { getData, deleteData } from '@src/store/medical-records/index.js'
+import Swal from 'sweetalert2'
+import withReactContent from 'sweetalert2-react-content'
 
 const Tables = () => {
-   // ** Store Vars
-   const dispatch = useDispatch()
-   const store = useSelector(state => state.dataTables)
+  const MySwal = withReactContent(Swal)
 
+  // ** Store Vars
+  const dispatch = useDispatch()
+  const store = useSelector(state => state.dataTables)
+  const history = useHistory()
    
   // ** State
   const [currentPage, setCurrentPage] = useState(0)
@@ -27,17 +30,56 @@ const Tables = () => {
     dispatch(
       getData({
         page: currentPage + 1, // API is 1-based
-        perPage: rowsPerPage,
+        limit: rowsPerPage,
         q: searchValue
       })
-    )
+    )  
   }, [dispatch, currentPage, rowsPerPage, searchValue])
   
+  useEffect(() => {    
+    if (store.notifyDelete) {
+      MySwal.fire({
+        icon: 'success',
+        title: 'Deleted!',
+        text: 'Your file has been deleted.',
+        customClass: {
+          confirmButton: 'btn btn-success'
+        }
+      }).then(() => {
+        dispatch({ type: 'CLEAR_NOTIFY_DELETE' })
+        dispatch(
+          getData({
+            page: currentPage + 1, // API is 1-based
+            limit: rowsPerPage,
+            q: searchValue
+          })
+        )
+      })
+    }
+  }, [store.notifyDelete])
 
-  // ** Function to handle Modal toggle
-  const handleModal = () => setModal(!modal)
+  useEffect(() => {    
+    if (store.notifyFailedDelete) {
+      MySwal.fire({
+        icon: 'failed',
+        title: 'Failed to Deleted!',
+        text: 'Something went wrong on dlete',
+        customClass: {
+          confirmButton: 'btn btn-outline-danger'
+        }
+      }).then(() => {
+        dispatch({ type: 'CLEAR_FAILED_NOTIFY_DELETE' })
+      })
+    }
+  }, [store.notifyFailedDelete])
 
-
+  const buttonAddRecord = (
+    <Button.Ripple className='md-2' color='primary' onClick={() => history.push('/medical-records/add')}>
+      <Plus size={15} />
+      <span className='align-middle ml-50'>Add Medical Record</span>
+    </Button.Ripple>
+  )
+  
   // ** Function to handle filter
   const handleFilter = e => {
     setSearchValue(e.target.value)
@@ -45,7 +87,7 @@ const Tables = () => {
     dispatch(
       getData({
         page: currentPage,
-        perPage: rowsPerPage,
+        limit: rowsPerPage,
         q: e.target.value
       })
     )
@@ -57,73 +99,84 @@ const Tables = () => {
     dispatch(
       getData({
         page: page.selected + 1, // convert to 1-based for API
-        perPage: rowsPerPage,
+        limit: rowsPerPage,
         q: searchValue
       })
     )
   }
 
+  const handleDeleteConfirm = (e, medicalRecordEncounterUUID) => {
+    e.preventDefault()
+    return MySwal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, delete it!',
+      customClass: {
+        confirmButton: 'btn btn-primary',
+        cancelButton: 'btn btn-outline-danger ml-1'
+      },
+      buttonsStyling: false
+    }).then(function (result) {         
+      if (result.isConfirmed) {
+        dispatch(
+          deleteData({
+            medicalRecordEncounterUUID
+          })
+        )
+      }
+    })
+  }
 
-   // ** Function to handle per page
-   const handlePerPage = e => {
+
+  // ** Function to handle per page
+  const handlePerPage = e => {
     dispatch(
       getData({
         page: currentPage,
-        perPage: parseInt(e.target.value),
+        limit: parseInt(e.target.value),
         q: searchValue
       })
     )
     setRowsPerPage(parseInt(e.target.value))
   }
 
-  const states = ['success', 'danger', 'warning', 'info', 'dark', 'primary', 'secondary']
-
   const status = {
-    1: { title: 'Current', color: 'light-primary' },
-    2: { title: 'Professional', color: 'light-success' },
-    3: { title: 'Rejected', color: 'light-danger' },
-    4: { title: 'Resigned', color: 'light-warning' },
-    5: { title: 'Applied', color: 'light-info' }
+    inprogress: { title: 'Inprogress', color: 'light-primary' },
+    finish: { title: 'Finish', color: 'light-success' }  
   }
 
   const columns = [
     {
       name: 'Medical Record Number',
-      selector: 'email',
+      selector: 'encounterNumber',
       sortable: true,
       minWidth: '250px'
     },
     {
       name: 'Patient',
-      selector: 'patient',
+      // selector: 'patientFullName',
       sortable: true,
       minWidth: '200px',
       cell: row => (
         <div className='d-flex align-items-center'>          
           <div className='user-info text-truncate'>
-            <span className='d-block font-weight-bold text-truncate'>{row.full_name}</span>
-            <small>{row.post}</small>
+            <span className='d-block font-weight-bold text-truncate'>{row.patientFullName}</span>
+            <small>{row.patientMedicalRecordNumber}</small>
           </div>
         </div>
       )
     },
     {
       name: 'Doctor',
-      selector: 'doctor',
+      selector: 'doctorName',
       sortable: true,
-      minWidth: '200px',
-      cell: row => (
-        <div className='d-flex align-items-center'>          
-          <div className='user-info text-truncate'>
-            <span className='d-block font-weight-bold text-truncate'>{row.full_name}</span>
-            <small>{row.post}</small>
-          </div>
-        </div>
-      )
+      minWidth: '200px'     
     },    
     {
       name: 'Registration',
-      selector: 'start_date',
+      selector: 'startAt',
       sortable: true,
       minWidth: '150px'
     },   
@@ -133,10 +186,17 @@ const Tables = () => {
       sortable: true,
       minWidth: '120px',
       cell: row => {
+        let s
+        if (row.finishAt === null) {
+          s = status['inprogress'] || { title: 'Unknown', color: 'light-secondary' }
+        } else {
+          s = status['finish'] || { title: 'Unknown', color: 'light-secondary' }
+        }
+        
         return (
-          <Badge color={status[row.status].color} pill>
-            {status[row.status].title}
-          </Badge>
+          <Badge color={s.color} pill>
+          {s.title}
+        </Badge>
         )
       }
     },
@@ -155,7 +215,7 @@ const Tables = () => {
                   <FileText size={15} />
                   <span className='align-middle ml-50'>Details</span>
                 </DropdownItem>                
-                <DropdownItem tag='a' href='/' className='w-100' onClick={e => e.preventDefault()}>
+                <DropdownItem tag='a' href='/' className='w-100' onClick={e => { handleDeleteConfirm(e, row.medicalRecordEncounterUUID) }}>
                   <Trash size={15} />
                   <span className='align-middle ml-50'>Delete</span>
                 </DropdownItem>
@@ -168,10 +228,36 @@ const Tables = () => {
     }
   ]
 
+  const ExpandableTable = ({ data }) => {
+    return (
+      <div className='expandable-content p-2'>
+        <p>
+          <span className='font-weight-bold'>Registration At:</span> {data.registrationAt}
+        </p>  
+        <p>
+          <span className='font-weight-bold'>Start At:</span> {data.startAt}
+        </p>  
+        <p>
+          <span className='font-weight-bold'>Arrived At:</span> {data.arrivedAt}
+        </p>         
+        <p>
+          <span className='font-weight-bold'>Inprogress At:</span> {data.inProgressAt}
+        </p> 
+        <p>
+          <span className='font-weight-bold'>End At:</span> {data.endAt}
+        </p>                
+        <p>
+          <span className='font-weight-bold'>Finish At:</span> {data.finishAt}
+        </p> 
+          
+      </div>
+    )
+  }
+
   // ** Custom Pagination
   const CustomPagination = () => {
-    const count = Number((store.total / rowsPerPage).toFixed(0))
-
+    const count = store.total
+    
     return <ReactPaginate
       previousLabel={''}
       nextLabel={''}
@@ -192,38 +278,6 @@ const Tables = () => {
       breakLinkClassName='page-link'
       containerClassName={'pagination react-paginate separated-pagination pagination-sm justify-content-end pr-1'}
     />
-  }
-
-  const buttonAddRecord = (
-    <Button.Ripple className='md-2' color='primary' onClick={handleModal}>
-      <Plus size={15} />
-      <span className='align-middle ml-50'>Add Medical Record</span>
-    </Button.Ripple>
-  )
-
-  // ** Table data to render
-  const dataToRender = () => {
-    const filters = {
-      q: searchValue
-    }
-
-    const isFiltered = Object.keys(filters).some(function (k) {
-      return filters[k].length > 0
-    })
-
-    console.log(store.allData)
-
-    if (store.data.length > 0) {
-      console.log('A')
-      return store.data
-    } else if (store.data.length === 0 && isFiltered) {
-      console.log('B')
-      return []
-    } else {
-      console.log('C')
-      console.log(rowsPerPage)
-      return store.allData.slice(0, rowsPerPage)
-    }
   }
 
   return (
@@ -277,7 +331,7 @@ const Tables = () => {
               sortIcon={<ChevronDown size={10} />}
               paginationComponent={CustomPagination}
               expandableRowsComponent={<ExpandableTable />}
-              data={dataToRender()}
+              data={store.allData}
             />
           </Card>
         </Col>       

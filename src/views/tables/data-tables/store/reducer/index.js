@@ -3,7 +3,9 @@ const initialState = {
   data: [],
   total: 1,
   params: {},
-  allData: []
+  allData: [],
+  notifyDelete: null,
+  notifyFailedDelete: null
 }
 
 const DataTablesReducer = (state = initialState, action) => {
@@ -16,6 +18,20 @@ const DataTablesReducer = (state = initialState, action) => {
         total: action.totalPages,
         params: action.params
       }
+    case 'DELETE_DATA':
+      return { 
+        ...state,
+        notifyDelete: action.notifyDelete // <--- store it
+      }
+    case 'FAILED_DELETE_DATA':
+      return { 
+        ...state,
+        notifyFailedDelete: action.notifyFailedDelete // <--- store it
+      }
+    case 'CLEAR_NOTIFY_DELETE':
+      return { ...state, notifyDelete: null }
+    case 'CLEAR_FAILED_NOTIFY_DELETE':
+      return { ...state, notifyFailedDelete: null }
     default:
       return state
   }
