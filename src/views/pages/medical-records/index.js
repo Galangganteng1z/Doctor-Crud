@@ -7,7 +7,7 @@ import { ChevronDown, Plus, MoreVertical, Edit, FileText, Archive, Trash } from 
 import ReactPaginate from 'react-paginate'
 import { useHistory } from 'react-router-dom'
 import '@styles/react/libs/tables/react-dataTable-component.scss'
-import { getData, deleteData } from '@src/store/medical-records/index.js'
+import { getData, deleteData } from '@src/store/medical-records/actions/index.js'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 
@@ -16,7 +16,7 @@ const Tables = () => {
 
   // ** Store Vars
   const dispatch = useDispatch()
-  const store = useSelector(state => state.dataTables)
+  const store = useSelector(state => state.medicalRecords)
   const history = useHistory()
    
   // ** State
