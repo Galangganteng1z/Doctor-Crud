@@ -31,7 +31,7 @@ const rootReducer = combineReducers({
   calendar,
   ecommerce,
   dataTables,
-  medicalRecords,
+  medicalRecords,  
   units,
   doctors,
   patients,

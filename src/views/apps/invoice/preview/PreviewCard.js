@@ -89,7 +89,7 @@ const PreviewCard = ({ data }) => {
           <Col className='p-0' lg='8'>
             <h6 className='mb-2'>Invoice To:</h6>
             <h6 className='mb-25'>{data.invoice.client.name}</h6>
-            <CardText className='mb-25'>{data.invoice.client.company}</CardText>
+            <CardText className='mb-25'>{data.invoice.client.company} AA</CardText>
             <CardText className='mb-25'>{data.invoice.client.address}</CardText>
             <CardText className='mb-25'>{data.invoice.client.contact}</CardText>
             <CardText className='mb-0'>{data.invoice.client.companyEmail}</CardText>

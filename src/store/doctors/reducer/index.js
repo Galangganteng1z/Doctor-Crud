@@ -5,7 +5,9 @@ const initialState = {
   params: {},
   allData: [],
   notifyDelete: null,
-  notifyFailedDelete: null
+  notifyFailedDelete: null,
+
+  selectedDoctorData: null
 }
 
 const DataTablesReducer = (state = initialState, action) => {
@@ -17,6 +19,16 @@ const DataTablesReducer = (state = initialState, action) => {
         data: action.data,
         total: action.totalPages,
         params: action.params
+      }   
+    case 'GET_SELECTED_DETAIL_DOCTOR':
+      return {
+        ...state,
+        selectedDoctorData: action.doctorData
+      } 
+    case 'RESET_SELECTED_DETAIL_DOCTOR':
+      return {
+        ...state,
+        selectedDoctorData: null
       }   
     default:
       return state

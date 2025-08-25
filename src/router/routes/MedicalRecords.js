@@ -6,6 +6,10 @@ const MedicalRecords = [
     component: lazy(() => import('@src/views/pages/medical-records/medical-record-units/edit'))
   },
   {
+    path: '/medical-records/encounter/:mrEncounterNumber/medical-record-unit/:mrUnitNumber',
+    component: lazy(() => import('@src/views/pages/medical-records/medical-record-units/detail'))
+  },
+  {
     path: '/medical-records/add',
     component: lazy(() => import('@src/views/pages/medical-records/add'))
   },

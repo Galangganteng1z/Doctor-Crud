@@ -1,6 +1,6 @@
 import '@styles/react/libs/react-select/_react-select.scss'
 import '@styles/base/pages/medical-records/add.scss'
-
+import { Row, Col, CardText } from 'reactstrap'
 
 function DoctorInfoCard({ doctorData }) {
   return (

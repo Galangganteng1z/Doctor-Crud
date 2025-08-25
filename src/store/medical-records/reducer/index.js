@@ -1,27 +1,37 @@
 // ** Initial State
 const initialState = {
+  // List
   data: [],
   total: 1,
   params: {},
   allData: [],
+
+  // For store medical record
   notifyDelete: null,
   notifyFailedDelete: null,
   notifySuccessAdd: null,
   notifyFailedAdd: null,
-
   newlyAddedMedicalRecord: null,
-
-  // For store medical record
   medicalRecordCreationData: null,
-
   selectedUnit: null,
   selectedDoctor: null,
-
   selectPatientMethod: null,
-
   newlyPatient: null,
+  failedMessage: null,
 
-  failedMessage: null
+  // Detail Page
+  medicalRecordUnitData: null,
+  medicalRecordEncounterData: null,
+
+  // CPPT
+  newCPPT: null,
+  newlyAddedCPPT: null,
+  notifySuccessAddCPPT: null,
+  notifyFailedAddCPPT: null,
+  failedMessageAddCPPT: null,
+  notifyDeleteCPPT: null,
+  notifyFailedDeleteCPPT: null
+
 }
 
 const DataTablesReducer = (state = initialState, action) => {
@@ -98,7 +108,84 @@ const DataTablesReducer = (state = initialState, action) => {
         notifyFailedAdd: false,
         failedMessage: null
       }   
-
+    case 'GET_DETAIL_MEDICAL_RECORD_UNIT_DATA':
+      return { 
+        ...state,
+        medicalRecordUnitData: action.medicalRecordUnitData        
+      }
+    case 'GET_DETAIL_MEDICAL_RECORD_ENCOUNTER_DATA':      
+      return { 
+        ...state,
+        medicalRecordEncounterData: action.medicalRecordEncounterData        
+      }
+    case 'UPDATE_CPPT_DATA_FORM': {      
+      const { condition, observation, procedure, allergy, familyMemberHistories, ...rest } = action      
+    
+      return {
+        ...state,
+        newCPPT: {
+          ...state.newCPPT,          
+          condition: condition ? {
+                ...state.newCPPT?.condition,
+                ...condition
+              } : state.newCPPT?.condition,
+          observation: observation ? {
+            ...state.newCPPT?.observation,
+            ...observation
+          } : state.newCPPT?.observation,            
+          procedure: procedure ? {
+            ...state.newCPPT?.procedure,
+            ...procedure
+          } : state.newCPPT?.procedure,  
+          allergy: allergy ? {
+            ...state.newCPPT?.allergy,
+            ...allergy
+          } : state.newCPPT?.allergy,   
+          familyMemberHistories: familyMemberHistories ? familyMemberHistories : state.newCPPT?.familyMemberHistories,   
+          ...rest
+        }
+      }
+    }   
+    case 'SUCCESS_ADD_NEW_CPPT':
+      return { 
+        ...state,
+        notifySuccessAddCPPT: true, 
+        newlyAddedCPPT: action.newlyAddedCPPT
+      }   
+    case 'FAILED_ADD_NEW_CPPT':
+      return { 
+        ...state,
+        notifyFailedAddCPPT: true,
+        failedMessageAddCPPT: action.failedMessageAddCPPT
+      }  
+    case 'RESET_NOTIFY_ADD_CPPT':
+      return { 
+        ...state,
+        newCPPT: null,
+        notifySuccessAddCPPT: false, 
+        notifyFailedAddCPPT: false,
+        failedMessageAddCPPT: null
+      }    
+    case 'GET_DATA_CPPTs':
+      return {
+        ...state,
+        allData: action.allData,
+        data: action.data,
+        total: action.totalPages,
+        params: action.params
+      }
+    case 'DELETE_DATA_CPPT':
+      return { 
+        ...state,
+        notifyDeleteCPPT: action.notifyDeleteCPPT
+      }
+    case 'FAILED_DELETE_DATA_CPPT':
+      return { 
+        ...state,
+        notifyFailedDeleteCPPT: action.notifyFailedDeleteCPPT
+      }
+    case 'CLEAR_NOTIFY_DELETE_CPPT':
+      return { ...state, notifyDeleteCPPT: null }
     default:
       return state
   }

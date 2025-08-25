@@ -5,16 +5,11 @@ import AsyncSelect from 'react-select/async'
 import CardPreview from '@src/views/components/medicalRecord/CardPreview.js'
 import '@styles/base/pages/medical-records/add.scss'
 import { getData as getDataUnit } from '@src/store/units/actions/index.js'
-import { getData as getDataDoctor } from '@src/store/doctors/actions/index.js'
+import { getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.js'
 import { useSelector, useDispatch } from 'react-redux'
+import { formatDateTimeLocal } from '@src/utility/date/date.js'
 
-
-const GeneralInfoForm = ({ stepper, type }) => {
-  const formatDateTimeLocal = (date = new Date()) => {
-    const iso = date.toISOString().split('T')
-    return `${iso[0]}T${iso[1].split('Z')[0]}`
-  }
-  
+const GeneralInfoForm = ({ stepper, type }) => { 
   // ** Store Vars
   const dispatch = useDispatch()
   const storeUnit = useSelector(state => state.units)
@@ -88,11 +83,11 @@ const GeneralInfoForm = ({ stepper, type }) => {
   }
 
   const loadDoctorOptions = (inputValue, callback) => {    
-    dispatch(getDataDoctor({
+    getDataDoctor({
       page: 1,
       limit: 100,
       q: inputValue
-    }))
+    })
     .then(list => {
       callback([...list])
     })
