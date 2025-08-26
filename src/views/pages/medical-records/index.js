@@ -169,6 +169,12 @@ const Tables = () => {
       )
     },
     {
+      name: 'Current Unit',
+      selector: 'unitName',
+      sortable: true,
+      minWidth: '200px'
+    },   
+    {
       name: 'Doctor',
       selector: 'doctorName',
       sortable: true,
@@ -211,7 +217,7 @@ const Tables = () => {
                 <MoreVertical size={15} />
               </DropdownToggle>
               <DropdownMenu right>
-                <DropdownItem tag='a' href='/' className='w-100' onClick={e => e.preventDefault()}>
+                <DropdownItem tag='a' href={`/medical-records/encounter/${row.medicalRecordEncounterUUID}/medical-record-unit/${row.latestMedicalRecordEncounterUnitUUID}`} className='w-100'>
                   <FileText size={15} />
                   <span className='align-middle ml-50'>Details</span>
                 </DropdownItem>                
