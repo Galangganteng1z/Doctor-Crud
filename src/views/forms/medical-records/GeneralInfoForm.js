@@ -33,11 +33,11 @@ const GeneralInfoForm = ({ stepper, type }) => {
   }, [])
 
    const loadUnitOptions = (inputValue, callback) => {    
-    dispatch(getDataUnit({
+    getDataUnit({
       page: 1,
       limit: 100,
       q: inputValue
-    }))
+    })
     .then(list => {
       callback([...list])
     })

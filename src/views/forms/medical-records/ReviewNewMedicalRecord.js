@@ -63,20 +63,7 @@ const PersonalInfo = ({ stepper, type }) => {
 
   return (    
     <Fragment>  
-      <Row>
-        {/* <Col md='3'>
-          <CardPreview
-            title={storeMedicalRecord?.selectedDoctor?.name}
-            subtitle={storeMedicalRecord?.selectedDoctor?.sip}
-            imageUrl={storeMedicalRecord?.selectedDoctor?.imageUrl}
-            buttonText='View Doctor'
-          />
-          <CardPreview
-            title={storeMedicalRecord?.selectedUnit?.name}
-            subtitle={storeMedicalRecord?.selectedUnit?.description}
-            buttonText='View Unit'
-          />  
-        </Col>   */}
+      <Row>        
         <Col md='12'>   
           {storeMedicalRecord.selectPatientMethod === 'new_patient' && (
             <PatientInfo data={transformPatientData({patient: storeMedicalRecord?.newlyPatient, doctor: storeMedicalRecord?.selectedDoctor, unit: storeMedicalRecord?.selectedUnit})} />

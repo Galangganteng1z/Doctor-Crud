@@ -304,6 +304,9 @@ export const getMedicalRecordHistories = ({ medicalRecordEncounterUUID }) => {
 
     return async dispatch => {
         await axios.get(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/histories`, {
+            params: {
+                sort: 'ASC'
+            },
             headers: {
                 Authorization: authToken
             }
@@ -313,6 +316,34 @@ export const getMedicalRecordHistories = ({ medicalRecordEncounterUUID }) => {
             dispatch({
                 type: 'GET_MEDICAL_RECORD_HISTORIES',
                 medicalRecordHistories: response.data.data.items
+            })
+        })
+    }
+}
+
+
+export const transfer = ({  medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, data }) => {        
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.post(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/medical-record-unit/${medicalRecordEncounterUnitUUID}/transfer`, data, {                       
+            headers: {
+                Authorization: authToken
+            }
+        }).then(response => {  
+            console.log('tramsfer')               
+            console.log(response.data.data)
+            dispatch({
+                type: 'TRANSFER_TO_NEW_UNIT',
+                notifyTransferToNewUnit: medicalRecordEncounterUUID,
+                newMedicalRecordEncounterUUID: response.data.data.medicalRecordEncounterUUID,
+                newMedicalRecordEncounterUnitUUID: response.data.data.medicalRecordEncounterUnitUUID
+            })
+        }).catch(error => {            
+            dispatch({
+                type: 'FAILED_TRANSFER_TO_NEW_UNIT',
+                notifyFailedTransferToNewUnit: medicalRecordEncounterUUID
             })
         })
     }

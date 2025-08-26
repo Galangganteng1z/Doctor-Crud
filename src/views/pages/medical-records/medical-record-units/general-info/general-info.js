@@ -111,7 +111,7 @@ const GeneralInfoMedicalRecordUnit = () => {
                     <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
                     <Media body>
                         <h6 className='mb-0'>{storeMedicalRecordUnitData?.registrationAt ? new Date(storeMedicalRecordUnitData?.registrationAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-                        <small>Registration At</small>
+                        <small>Registration on this Unit</small>
                     </Media>
                     </Media>   
                 </Col>                
@@ -120,7 +120,7 @@ const GeneralInfoMedicalRecordUnit = () => {
                     <Avatar color='light-primary' className='rounded mr-1' icon={<UserCheck size={18} />} />
                     <Media body>
                         <h6 className='mb-0'>{storeMedicalRecordUnitData?.doctorName ?? '-'}</h6>
-                        <small>Doctor</small>
+                        <small>Doctor on this Unit</small>
                     </Media>
                     </Media>   
                 </Col>    

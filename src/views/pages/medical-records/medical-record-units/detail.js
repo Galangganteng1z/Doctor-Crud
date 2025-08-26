@@ -1,11 +1,8 @@
 import Breadcrumbs from '@components/breadcrumbs'
 import { Fragment, useState, useEffect } from 'react'
 import { ChevronDown, Calendar, FileText, MapPin, List, Share2, MessageSquare, PhoneCall, PenTool, ShoppingBag, Server, Check,  Plus, Flag, Phone, Home, User, ChevronRight, UserCheck, Book, Info, ArrowLeft, Save, Edit, FilePlus } from 'react-feather'
-import Timeline from '@components/timeline'
+import Timeline from '@components/timeline-history'
 import { Form, Input, TabContent, TabPane, Nav, NavItem, NavLink, Label, CardImg, CardText, Row, Col, Card, CardBody, CardHeader, CardTitle, Media, Button, UncontrolledCollapse, ListGroup, ListGroupItem, Badge, FormGroup } from 'reactstrap'
-import pdf from '@src/assets/images/icons/file-icons/pdf.png'
-import ceo from '@src/assets/images/portrait/small/avatar-s-9.jpg'
-import interview from '@src/assets/images/portrait/small/avatar-s-20.jpg'
 import user1 from '@src/assets/images/portrait/small/avatar-s-25.jpg'
 import user2 from '@src/assets/images/portrait/small/avatar-s-7.jpg'
 import user3 from '@src/assets/images/portrait/small/avatar-s-10.jpg'
@@ -22,6 +19,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { transformPatientData } from '@src/views/forms/medical-records/utils/utils.js'
 import CPPTListForm from './cppt/CPPTListForm'
 import CPPTForm from './cppt/CPPTForm'
+import TransferUnitForm from './transfer-unit/transferUnitForm'
 import GeneralInfoMedicalRecordUnit from './general-info/general-info'
 import { formatDateTimeLocal, formatDate } from '@src/utility/date/date.js'
 import { store } from '@src/redux/storeConfig/store.js'
@@ -211,8 +209,15 @@ const Add = () => {
     }
   ]
     
+
+  const showTransferForm = e => {
+    e.preventDefault()
+    e.currentTarget.blur()
+
+    setActiveIndex(999)
+  }
   const transferUnit =  {    
-      title: <Button size='sm' color='success'outline onClick={e => { e.preventDefault(); e.currentTarget.blur() }}>Transfer to New Unit</Button>,
+      title: <Button size='sm' color='success'outline onClick={showTransferForm}>Transfer to New Unit</Button>,
       icon: <FilePlus size={14} />,          
       color: 'success'          
   }
@@ -220,11 +225,16 @@ const Add = () => {
   const historyData = [
     ...histories.map(history => ({
       title: history.unitName,      
-      content: history.clinicalImpression.length > 100 ? `${history.clinicalImpression.slice(0, 100)}...` : history.clinicalImpression,
-      meta: moment(history.createdAt).fromNow(), // For "X min ago" format
+      content: history.clinicalImpression.length > 100 ? `${history.clinicalImpression.slice(0, 100)}...` : history.clinicalImpression,      
+      url : `/medical-records/encounter/${history.medicalRecordEncounterUUID}/medical-record-unit/${history.medicalRecordEncounterUnitUUID}`,
+      meta: (
+        <>   
+          {history.medicalRecordEncounterUnitUUID === mrUnitNumber ? <Badge color='light-success' className='mr-1' pill>{moment(history.createdAt).fromNow()}</Badge> : <span>{moment(history.createdAt).fromNow()}</span>}          
+        </>        
+      ),      
       customContent: (
         <Media className='align-items-center'>
-          { history.doctorImage !== "" ? <Avatar img={history.doctorImage} imgHeight='38' imgWidth='38' /> : <Avatar color='light-primary' className='mr-50' content='Dr' size='md' />}    
+          { history.doctorImage !== "" ? <Avatar img={history.doctorImage} imgHeight='38' imgWidth='38' /> : <Avatar color='light-primary' className='mr-50' content='Dr'/>}    
           <Media className='ml-50' body>
             <h6 className='mb-0'>{history.doctorName}</h6>            
           </Media>
@@ -257,6 +267,7 @@ const Add = () => {
       {activeIndex === 3 && <Unit />}
       {activeIndex === 4 && isAddCPPT === false && <CPPTListForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber} openEditCPPT={openEditCPPT} /> }
       {activeIndex === 4 && isAddCPPT === true && <CPPTForm key="cppt-form" activeTab={activeTab} setActiveTab={setActiveTab}/>}
+      {activeIndex === 999 && <TransferUnitForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber}/>}
     </>
   )
 
@@ -273,7 +284,7 @@ const Add = () => {
             <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
             <Media body>
               <h6 className='mb-0'>{storeMedicalRecordEncounterData?.startAt ? new Date(storeMedicalRecordEncounterData?.startAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-              <small>Start At</small>
+              <small>Start Time</small>
             </Media>
           </Media>           
         </Col>
@@ -282,7 +293,7 @@ const Add = () => {
             <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
             <Media body>
               <h6 className='mb-0'>{storeMedicalRecordEncounterData?.arrivedAt ? new Date(storeMedicalRecordEncounterData?.arrivedAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-              <small>Arrived At</small>
+              <small>Arrived Time</small>
             </Media>
           </Media>  
         </Col>
@@ -291,7 +302,7 @@ const Add = () => {
             <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
             <Media body>
               <h6 className='mb-0'>{storeMedicalRecordEncounterData?.registrationAt ? new Date(storeMedicalRecordEncounterData?.registrationAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-              <small>Registration At</small>
+              <small>Registration Time</small>
             </Media>
           </Media>   
         </Col>      
@@ -300,7 +311,7 @@ const Add = () => {
             <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
             <Media body>
               <h6 className='mb-0'>{storeMedicalRecordEncounterData?.inProgressAt ? new Date(storeMedicalRecordEncounterData?.inProgressAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-              <small>Inprogress At</small>
+              <small>Inprogress Time</small>
             </Media>
           </Media>           
         </Col>
@@ -309,7 +320,7 @@ const Add = () => {
             <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
             <Media body>
               <h6 className='mb-0'>{storeMedicalRecordEncounterData?.endAt ? new Date(storeMedicalRecordEncounterData?.endAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-              <small>End At</small>
+              <small>End Time</small>
             </Media>
           </Media>  
         </Col>
@@ -318,7 +329,7 @@ const Add = () => {
             <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
             <Media body>
               <h6 className='mb-0'>{storeMedicalRecordEncounterData?.finishAt ? new Date(storeMedicalRecordEncounterData?.finishAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-              <small>Finish At</small>
+              <small>Finish Time</small>
             </Media>
           </Media>   
         </Col>
