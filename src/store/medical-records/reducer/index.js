@@ -36,8 +36,10 @@ const initialState = {
   notifyFailedUpdateCPPT: null,
 
   // Unit
-  notifyUpdateMedicalRecordUnit: null
+  notifyUpdateMedicalRecordUnit: null,
 
+  // History 
+  medicalRecordHistories: []
 }
 
 const DataTablesReducer = (state = initialState, action) => {
@@ -230,6 +232,11 @@ const DataTablesReducer = (state = initialState, action) => {
       return { 
         ...state,         
         notifyUpdateMedicalRecordUnit: null
+      }
+    case 'GET_MEDICAL_RECORD_HISTORIES':
+      return { 
+        ...state,         
+        medicalRecordHistories: action.medicalRecordHistories
       }
     default:
       return state

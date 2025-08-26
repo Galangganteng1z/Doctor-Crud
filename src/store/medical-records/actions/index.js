@@ -273,7 +273,6 @@ export const updateDataCPPT = ({  medicalRecordEncounterUUID, medicalRecordEncou
     }
 }
 
-
 export const updateMedicalRecordUnit = ({  medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, data }) => {        
     const accessToken = localStorage.getItem('accessToken')
     const authToken = `Bearer ${accessToken}`    
@@ -294,6 +293,26 @@ export const updateMedicalRecordUnit = ({  medicalRecordEncounterUUID, medicalRe
             dispatch({
                 type: 'FAILED_UPDATE_DATA_MEDICAL_RECORD_UNIT',
                 notifyFailedUpdateMedicalRecordUnit: medicalRecordEncounterUnitUUID
+            })
+        })
+    }
+}
+
+export const getMedicalRecordHistories = ({ medicalRecordEncounterUUID }) => {        
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.get(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/histories`, {
+            headers: {
+                Authorization: authToken
+            }
+        }).then(response => {            
+            console.log('GET_MEDICAL_RECORD_HISTORIES')
+            console.log(response.data.data)
+            dispatch({
+                type: 'GET_MEDICAL_RECORD_HISTORIES',
+                medicalRecordHistories: response.data.data.items
             })
         })
     }
