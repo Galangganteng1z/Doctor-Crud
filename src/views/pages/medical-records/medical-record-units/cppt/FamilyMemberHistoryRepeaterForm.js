@@ -23,7 +23,7 @@ const FamilyMemberHistoryForm = () => {
         { value: 'other', label: 'Other' }
     ]   
 
-    const familyMemberHistoriesCPPT = store.getState().medicalRecords.newCPPT?.familyMemberHistories
+    const familyMemberHistoriesCPPT = store.getState().medicalRecords.currentCPPT?.familyMemberHistories
   
     const [familyMemberHistories, setFamilyMemberHistory] = useState(familyMemberHistoriesCPPT || [])
 

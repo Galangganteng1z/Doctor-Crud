@@ -12,7 +12,7 @@ import { store } from '@src/redux/storeConfig/store.js'
 const ObservationForm = () => {
     const dispatch = useDispatch() 
 
-    const observationCPPT = store.getState().medicalRecords.newCPPT?.observation
+    const observationCPPT = store.getState().medicalRecords.currentCPPT?.observation
     
     const levelOfConsciousnessOptions = [
         { value: 'Mentally alert', label: 'Mentally alert' },

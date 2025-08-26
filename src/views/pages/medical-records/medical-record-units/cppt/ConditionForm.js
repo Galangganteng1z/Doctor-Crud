@@ -10,7 +10,7 @@ import { store } from '@src/redux/storeConfig/store.js'
 const ConditionForm = () => {    
     const dispatch = useDispatch() 
        
-    const conditionCPPT = store.getState().medicalRecords.newCPPT?.condition
+    const conditionCPPT = store.getState().medicalRecords.currentCPPT?.condition
     
     return <>        
         <Row>

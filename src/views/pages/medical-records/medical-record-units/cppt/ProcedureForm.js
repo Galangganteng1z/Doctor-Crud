@@ -11,7 +11,7 @@ import { store } from '@src/redux/storeConfig/store.js'
 
 const ProcedureForm = () => {    
     const dispatch = useDispatch()    
-    const procedureCPPT = store.getState().medicalRecords.newCPPT?.procedure
+    const procedureCPPT = store.getState().medicalRecords.currentCPPT?.procedure
     const [startAt, setStartAt] = useState(formatDateTimeLocal(procedureCPPT?.startAt || null))
     const [endAt, setEndAt] = useState(formatDateTimeLocal(procedureCPPT?.endAt || null))
   

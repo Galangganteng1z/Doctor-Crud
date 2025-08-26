@@ -10,7 +10,7 @@ import { store } from '@src/redux/storeConfig/store.js'
 const AllergyForm = () => {    
     const dispatch = useDispatch()    
 
-    const allergyCPPT = store.getState().medicalRecords.newCPPT?.allergy
+    const allergyCPPT = store.getState().medicalRecords.currentCPPT?.allergy
 
     return <>      
         <Row>            

@@ -25,7 +25,7 @@ const initialState = {
 
   // CPPT
   createOrUpdateModeCPPT: 'CREATE',
-  newCPPT: null,
+  currentCPPT: null,
   newlyAddedCPPT: null,
   notifySuccessAddCPPT: null,
   notifyFailedAddCPPT: null,
@@ -126,25 +126,25 @@ const DataTablesReducer = (state = initialState, action) => {
     
       return {
         ...state,
-        newCPPT: {
-          ...state.newCPPT,          
+        currentCPPT: {
+          ...state.currentCPPT,          
           condition: condition ? {
-                ...state.newCPPT?.condition,
+                ...state.currentCPPT?.condition,
                 ...condition
-              } : state.newCPPT?.condition,
+              } : state.currentCPPT?.condition,
           observation: observation ? {
-            ...state.newCPPT?.observation,
+            ...state.currentCPPT?.observation,
             ...observation
-          } : state.newCPPT?.observation,            
+          } : state.currentCPPT?.observation,            
           procedure: procedure ? {
-            ...state.newCPPT?.procedure,
+            ...state.currentCPPT?.procedure,
             ...procedure
-          } : state.newCPPT?.procedure,  
+          } : state.currentCPPT?.procedure,  
           allergy: allergy ? {
-            ...state.newCPPT?.allergy,
+            ...state.currentCPPT?.allergy,
             ...allergy
-          } : state.newCPPT?.allergy,   
-          familyMemberHistories: familyMemberHistories ? familyMemberHistories : state.newCPPT?.familyMemberHistories,   
+          } : state.currentCPPT?.allergy,   
+          familyMemberHistories: familyMemberHistories ? familyMemberHistories : state.currentCPPT?.familyMemberHistories,   
           ...rest
         }
       }
@@ -164,7 +164,7 @@ const DataTablesReducer = (state = initialState, action) => {
     case 'RESET_NOTIFY_ADD_CPPT':
       return { 
         ...state,
-        newCPPT: null,
+        currentCPPT: null,
         notifySuccessAddCPPT: false, 
         notifyFailedAddCPPT: false,
         failedMessageAddCPPT: null
@@ -190,14 +190,14 @@ const DataTablesReducer = (state = initialState, action) => {
     case 'CLEAR_NOTIFY_DELETE_CPPT':
       return { ...state, notifyDeleteCPPT: null }
     case 'GET_DETAIL_DATA_CPPT':
-      return { ...state, newCPPT: action.newCPPT }
+      return { ...state, currentCPPT: action.currentCPPT }
     case 'UPDATE_MODE_CPPT_TO_CREATE':
       return { ...state, createOrUpdateModeCPPT: 'CREATE' }
     case 'UPDATE_MODE_CPPT_TO_UPDATE':
       return { 
         ...state, 
-        newCPPT: {
-          ...state.newCPPT,  
+        currentCPPT: {
+          ...state.currentCPPT,  
           medicalRecordEncounterUnitCPPTUUID: action.medicalRecordEncounterUnitCPPTUUID 
         }, 
         createOrUpdateModeCPPT: 'UPDATE' }

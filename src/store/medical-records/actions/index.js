@@ -239,7 +239,7 @@ export const getDetailCPPT = ({  medicalRecordEncounterUUID, medicalRecordEncoun
             console.log(response.data.data)
             dispatch({
                 type: 'GET_DETAIL_DATA_CPPT',
-                newCPPT: response.data.data
+                currentCPPT: response.data.data
             })
         }).catch(error => {            
             dispatch({

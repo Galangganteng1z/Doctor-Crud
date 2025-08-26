@@ -759,23 +759,23 @@ const Add = () => {
   }
 
   const saveNewCPPT = e => {
-    console.log('newCPPT')           
+    console.log('currentCPPT')           
     const state = store.getState()
-    const newCPPT = state.medicalRecords.newCPPT
+    const currentCPPT = state.medicalRecords.currentCPPT
     const mode = state.medicalRecords.createOrUpdateModeCPPT    
 
     // CHECK SAVNG
     if (mode === 'CREATE') {
-      console.log('Saving...', newCPPT)
-      dispatch(createNewCPPT(newCPPT))
+      console.log('Saving...', currentCPPT)
+      dispatch(createNewCPPT(currentCPPT))
     } else {
-      console.log('Updating...', newCPPT)
+      console.log('Updating...', currentCPPT)
 
       dispatch(updateDataCPPT({
-        medicalRecordEncounterUUID: newCPPT.medicalRecordEncounterUUID,
-        medicalRecordEncounterUnitUUID: newCPPT.medicalRecordEncounterUnitUUID,
-        medicalRecordEncounterUnitCPPTUUID: newCPPT.uuid,
-        data: newCPPT
+        medicalRecordEncounterUUID: currentCPPT.medicalRecordEncounterUUID,
+        medicalRecordEncounterUnitUUID: currentCPPT.medicalRecordEncounterUnitUUID,
+        medicalRecordEncounterUnitCPPTUUID: currentCPPT.uuid,
+        data: currentCPPT
     }))
     }
     

@@ -9,13 +9,13 @@ import { store } from '@src/redux/storeConfig/store.js'
 const InfoForm = () => {   
   const dispatch = useDispatch() 
 
-  const doctorUUID = useSelector(state => state.medicalRecords?.newCPPT?.doctorUUID)
-  const doctorName = useSelector(state => state.medicalRecords?.newCPPT?.doctorName)
-  const reduxRecordedAt = useSelector(state => state.medicalRecords?.newCPPT?.recordedAt ?? null)
+  const doctorUUID = useSelector(state => state.medicalRecords?.currentCPPT?.doctorUUID)
+  const doctorName = useSelector(state => state.medicalRecords?.currentCPPT?.doctorName)
+  const reduxRecordedAt = useSelector(state => state.medicalRecords?.currentCPPT?.recordedAt ?? null)
 
 
   // ✅ default value set once on mount
-  const [recordedAt, setRecordedAt] = useState(formatDateTimeLocal(store.getState().medicalRecords?.newCPPT?.recordedAt || null))
+  const [recordedAt, setRecordedAt] = useState(formatDateTimeLocal(store.getState().medicalRecords?.currentCPPT?.recordedAt || null))
 
   useEffect(() => {    
     if (!reduxRecordedAt) {        
