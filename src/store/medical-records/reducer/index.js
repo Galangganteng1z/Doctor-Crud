@@ -33,7 +33,10 @@ const initialState = {
   notifyDeleteCPPT: null,
   notifyFailedDeleteCPPT: null,
   notifyUpdateCPPT: null,
-  notifyFailedUpdateCPPT: null
+  notifyFailedUpdateCPPT: null,
+
+  // Unit
+  notifyUpdateMedicalRecordUnit: null
 
 }
 
@@ -214,6 +217,20 @@ const DataTablesReducer = (state = initialState, action) => {
       }
     case 'CLEAR_NOTIFY_UPDATE_CPPT':
       return { ...state, notifyUpdateCPPT: null, notifyFailedUpdateCPPT: null }
+    case 'UPDATE_DATA_MEDICAL_RECORD_UNIT':      
+      return { 
+        ...state, 
+        medicalRecordUnitData: {
+          ...state.medicalRecordUnitData,
+          ...action.medicalRecordUnitData
+        },
+        notifyUpdateMedicalRecordUnit: action.notifyUpdateMedicalRecordUnit
+      }
+    case 'CLEAR_DATA_MEDICAL_RECORD_UNIT_NOTIFICATION':
+      return { 
+        ...state,         
+        notifyUpdateMedicalRecordUnit: null
+      }
     default:
       return state
   }

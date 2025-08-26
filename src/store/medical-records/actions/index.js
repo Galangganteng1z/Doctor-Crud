@@ -272,3 +272,29 @@ export const updateDataCPPT = ({  medicalRecordEncounterUUID, medicalRecordEncou
         })
     }
 }
+
+
+export const updateMedicalRecordUnit = ({  medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, data }) => {        
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.put(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/medical-record-unit/${medicalRecordEncounterUnitUUID}`, data, {            
+            headers: {
+                Authorization: authToken
+            }
+        }).then(response => {  
+            console.log(response.data.data)               
+            dispatch({
+                type: 'UPDATE_DATA_MEDICAL_RECORD_UNIT',
+                notifyUpdateMedicalRecordUnit: medicalRecordEncounterUnitUUID,
+                medicalRecordUnitData: response.data.data
+            })
+        }).catch(error => {            
+            dispatch({
+                type: 'FAILED_UPDATE_DATA_MEDICAL_RECORD_UNIT',
+                notifyFailedUpdateMedicalRecordUnit: medicalRecordEncounterUnitUUID
+            })
+        })
+    }
+}

@@ -1,6 +1,6 @@
 import Breadcrumbs from '@components/breadcrumbs'
 import { Fragment, useState, useEffect } from 'react'
-import { ChevronDown, Calendar, FileText, MapPin, List, Share2, MessageSquare, PhoneCall, PenTool, ShoppingBag, Server, Check,  Plus, Flag, Phone, Home, User, ChevronRight, UserCheck, Book, Info, ArrowLeft, Save } from 'react-feather'
+import { ChevronDown, Calendar, FileText, MapPin, List, Share2, MessageSquare, PhoneCall, PenTool, ShoppingBag, Server, Check,  Plus, Flag, Phone, Home, User, ChevronRight, UserCheck, Book, Info, ArrowLeft, Save, Edit } from 'react-feather'
 import Timeline from '@components/timeline'
 import { Form, Input, TabContent, TabPane, Nav, NavItem, NavLink, Label, CardImg, CardText, Row, Col, Card, CardBody, CardHeader, CardTitle, Media, Button, UncontrolledCollapse, ListGroup, ListGroupItem, Badge, FormGroup } from 'reactstrap'
 import pdf from '@src/assets/images/icons/file-icons/pdf.png'
@@ -22,6 +22,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { transformPatientData } from '@src/views/forms/medical-records/utils/utils.js'
 import CPPTListForm from './cppt/CPPTListForm'
 import CPPTForm from './cppt/CPPTForm'
+import GeneralInfoMedicalRecordUnit from './general-info/general-info'
 import { formatDateTimeLocal, formatDate } from '@src/utility/date/date.js'
 import { store } from '@src/redux/storeConfig/store.js'
 import Swal from 'sweetalert2'
@@ -447,59 +448,6 @@ const Add = () => {
     </Card>
   )
 
-  const GeneralInfoMedicalRecordUnit = () => (    
-    <Card title='Tabs with icons' className="pl-2 pr-2 pt-2">
-      <Row>
-        <Col>
-          <CardTitle tag='h4'>Medical Record on Unit</CardTitle>
-        </Col>
-      </Row>
-      <Row>        
-        <Col md='4'>
-          <Media className='mb-1'>
-            <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
-            <Media body>
-              <h6 className='mb-0'>{storeMedicalRecordUnitData?.startAt ? new Date(storeMedicalRecordUnitData?.startAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-              <small>Start At</small>
-            </Media>
-          </Media>           
-        </Col>
-        <Col md='4'>
-          <Media className='mb-1'>
-            <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
-            <Media body>
-              <h6 className='mb-0'>{storeMedicalRecordUnitData?.arrivedAt ? new Date(storeMedicalRecordUnitData?.arrivedAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-              <small>Arrived At</small>
-            </Media>
-          </Media>  
-        </Col>
-        <Col md='4'>
-          <Media className='mb-1'>
-            <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
-            <Media body>
-              <h6 className='mb-0'>{storeMedicalRecordUnitData?.registrationAt ? new Date(storeMedicalRecordUnitData?.registrationAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
-              <small>Registration At</small>
-            </Media>
-          </Media>   
-        </Col>
-
-        <Col md='12 mb-2'>
-          <h6 className='mb-25'>Care Plan</h6>   
-          <CardText className='mb-25'>{storeMedicalRecordUnitData?.carePlan ? storeMedicalRecordUnitData?.carePlan : '-'}</CardText>
-        </Col>
-
-        <Col md='12 mb-2'>
-          <h6 className='mb-25'>Clinical Impression</h6>   
-          <CardText className='mb-25'>{storeMedicalRecordUnitData?.clinicalImpression ? storeMedicalRecordUnitData?.clinicalImpression : '-'}</CardText>
-        </Col>
-
-        <Col md='12 mb-2'>
-          <h6 className='mb-25'>Risk Assessment</h6>             
-          <CardText className='mb-25'>{storeMedicalRecordUnitData?.riskAssessment ? storeMedicalRecordUnitData?.riskAssessment : '-'}</CardText>
-        </Col>
-      </Row>
-    </Card>
-  )
 
   const Patient = () => (
     <Card title='Tabs with icons' className="pl-2 pr-2 pt-2 pb-1">
