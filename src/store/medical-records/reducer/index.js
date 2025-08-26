@@ -24,13 +24,16 @@ const initialState = {
   medicalRecordEncounterData: null,
 
   // CPPT
+  createOrUpdateModeCPPT: 'CREATE',
   newCPPT: null,
   newlyAddedCPPT: null,
   notifySuccessAddCPPT: null,
   notifyFailedAddCPPT: null,
   failedMessageAddCPPT: null,
   notifyDeleteCPPT: null,
-  notifyFailedDeleteCPPT: null
+  notifyFailedDeleteCPPT: null,
+  notifyUpdateCPPT: null,
+  notifyFailedUpdateCPPT: null
 
 }
 
@@ -186,6 +189,31 @@ const DataTablesReducer = (state = initialState, action) => {
       }
     case 'CLEAR_NOTIFY_DELETE_CPPT':
       return { ...state, notifyDeleteCPPT: null }
+    case 'GET_DETAIL_DATA_CPPT':
+      return { ...state, newCPPT: action.newCPPT }
+    case 'UPDATE_MODE_CPPT_TO_CREATE':
+      return { ...state, createOrUpdateModeCPPT: 'CREATE' }
+    case 'UPDATE_MODE_CPPT_TO_UPDATE':
+      return { 
+        ...state, 
+        newCPPT: {
+          ...state.newCPPT,  
+          medicalRecordEncounterUnitCPPTUUID: action.medicalRecordEncounterUnitCPPTUUID 
+        }, 
+        createOrUpdateModeCPPT: 'UPDATE' }
+    case 'UPDATE_DATA_CPPT':
+      console.log('UPDATE_DATA_CPPT on Reducer')       
+      return { 
+        ...state,
+        notifyUpdateCPPT: action.notifyUpdateCPPT
+      }
+    case 'FAILED_UPDATE_DATA_CPPT':
+      return { 
+        ...state,
+        notifyFailedUpdateCPPT: action.notifyFailedUpdateCPPT
+      }
+    case 'CLEAR_NOTIFY_UPDATE_CPPT':
+      return { ...state, notifyUpdateCPPT: null, notifyFailedUpdateCPPT: null }
     default:
       return state
   }

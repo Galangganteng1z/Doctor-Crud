@@ -6,7 +6,7 @@ import DataTable from 'react-data-table-component'
 import { useSelector, useDispatch } from 'react-redux'
 import ReactPaginate from 'react-paginate'
 import Avatar from '@components/avatar'
-import { getDataCPPTs, deleteDataCPPT } from '@src/store/medical-records/actions/index.js'
+import { getDataCPPTs, deleteDataCPPT, getDetailCPPT } from '@src/store/medical-records/actions/index.js'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 
@@ -16,7 +16,7 @@ import '@styles/base/pages/medical-records/edit.scss'
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 import '@styles/react/libs/tables/react-dataTable-component.scss'
 
-const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID }) => {
+const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, openEditCPPT }) => {
     const store = useSelector(state => state.medicalRecords)
     const [picker, setPicker] = useState(null)
     const [currentPage, setCurrentPage] = useState(0)
@@ -63,7 +63,7 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID }
             )
           })
         }
-      }, [store.notifyDeleteCPPT])
+      }, [store.notifyDeleteCPPT])    
     
     // ** Function to handle filter
     const handleFilter = e => {
@@ -118,6 +118,21 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID }
             )
             }
         })
+    }
+
+    const handleEdit = (e, medicalRecordEncounterUnitCPPTUUID) => {
+        e.preventDefault()    
+        console.log(`medicalRecordEncounterUnitCPPTUUID : ${medicalRecordEncounterUnitCPPTUUID}`)
+        
+        dispatch(
+            getDetailCPPT({
+                medicalRecordEncounterUUID,
+                medicalRecordEncounterUnitUUID,
+                medicalRecordEncounterUnitCPPTUUID
+            })
+        )  
+
+        openEditCPPT(medicalRecordEncounterUnitCPPTUUID)
     }
 
     // ** Function to handle per page
@@ -184,7 +199,7 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID }
                         <MoreVertical size={15} />
                     </DropdownToggle>
                     <DropdownMenu right>
-                        <DropdownItem tag='a' href='/' className='w-100' onClick={e => e.preventDefault()}>
+                        <DropdownItem tag='a' href='/' className='w-100' onClick={e => e.preventDefault() } >
                         <FileText size={15} />
                         <span className='align-middle ml-50'>Details</span>
                         </DropdownItem>                
@@ -194,7 +209,7 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID }
                         </DropdownItem>
                     </DropdownMenu>
                     </UncontrolledDropdown>
-                    <Edit size={15} />
+                    <Edit size={15} onClick={e => { handleEdit(e, row.medicalRecordEncounterUnitCPPTUUID) }}/>
                 </div>
                 )
             }
@@ -267,8 +282,17 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID }
         console.log(date[0])
         console.log(date[1])
 
-        const formattedStartDate = date[0] ? date[0].toISOString().split('T')[0] : ''
-        const formattedEndDate = date[1] ? date[1].toISOString().split('T')[0] : ''
+        // const formatLocalDate = d => d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : ''
+
+        const formatLocalDate = d => {
+            if (!d) return ''
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
+              d.getDate()
+            ).padStart(2, '0')}`
+          }
+          
+        const formattedStartDate = formatLocalDate(date[0])
+        const formattedEndDate = formatLocalDate(date[1])
         console.log('Start Date:', formattedStartDate)
         console.log('End Date:', formattedEndDate)
 

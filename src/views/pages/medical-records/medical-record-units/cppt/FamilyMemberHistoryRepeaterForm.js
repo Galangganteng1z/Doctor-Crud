@@ -30,7 +30,7 @@ const FamilyMemberHistoryForm = () => {
     const increaseCount = () => {
         setFamilyMemberHistory(prev => [
         ...prev,
-        { id: uuidv4(), relation: relationOptions[0].value, note: '', isDeceased: false, isContributedToDeath: false  }
+        { id: uuidv4(), relation: relationOptions[0].value, note: '', isDeceased: false, isContributeToDeath: false  }
         ])
     }    
 
@@ -95,10 +95,10 @@ const FamilyMemberHistoryForm = () => {
                             type='checkbox' 
                             id={`contributeToDeath-${cond.id}`} // 👈 unique ID
                             label='Contribute to Death' 
-                            checked={cond.isContributedToDeath} 
+                            checked={cond.isContributeToDeath} 
                             onChange={e => {
                                 const updated = [...familyMemberHistories]
-                                updated[i].isContributedToDeath = e.target.checked
+                                updated[i].isContributeToDeath = e.target.checked
                                 setFamilyMemberHistory(updated)
                             }}
                         />

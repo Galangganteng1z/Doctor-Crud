@@ -202,7 +202,6 @@ export const getDataCPPTs = ({ medicalRecordEncounterUUID, medicalRecordEncounte
     }
 }
 
-
 export const deleteDataCPPT = ({  medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, medicalRecordEncounterUnitCPPTUUID }) => {        
     const accessToken = localStorage.getItem('accessToken')
     const authToken = `Bearer ${accessToken}`    
@@ -221,6 +220,54 @@ export const deleteDataCPPT = ({  medicalRecordEncounterUUID, medicalRecordEncou
             dispatch({
                 type: 'FAILED_DELETE_DATA_CPPT',
                 notifyFailedDeleteCPPT: medicalRecordEncounterUUID
+            })
+        })
+    }
+}
+
+export const getDetailCPPT = ({  medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, medicalRecordEncounterUnitCPPTUUID }) => {        
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.get(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/medical-record-unit/${medicalRecordEncounterUnitUUID}/cppt/${medicalRecordEncounterUnitCPPTUUID}`, {            
+            headers: {
+                Authorization: authToken
+            }
+        }).then(response => {   
+            console.log('response.data.data')         
+            console.log(response.data.data)
+            dispatch({
+                type: 'GET_DETAIL_DATA_CPPT',
+                newCPPT: response.data.data
+            })
+        }).catch(error => {            
+            dispatch({
+                type: 'FAILED_GET_DETAIL_DATA_CPPT'                
+            })
+        })
+    }
+}
+
+export const updateDataCPPT = ({  medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, medicalRecordEncounterUnitCPPTUUID, data }) => {        
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.put(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/medical-record-unit/${medicalRecordEncounterUnitUUID}/cppt/${medicalRecordEncounterUnitCPPTUUID}`, data, {            
+            headers: {
+                Authorization: authToken
+            }
+        }).then(response => {     
+            console.log('UPDATE_DATA_CPPT on Action')       
+            dispatch({
+                type: 'UPDATE_DATA_CPPT',
+                notifyUpdateCPPT: medicalRecordEncounterUUID
+            })
+        }).catch(error => {            
+            dispatch({
+                type: 'FAILED_UPDATE_DATA_CPPT',
+                notifyFailedUpdateCPPT: medicalRecordEncounterUUID
             })
         })
     }

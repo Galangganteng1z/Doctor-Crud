@@ -13,21 +13,19 @@ import Avatar from '@components/avatar'
 import AvatarGroup from '@components/avatar-group'
 import classnames from 'classnames'
 import PatientInfo from '@src/@core/components/medical-records/PatientInfo.js'
-import { useParams, Link } from 'react-router-dom'
-import { getDetailMedicalRecordUnit, getDetailMedicalRecord, createNewCPPT } from '@src/store/medical-records/actions/index.js'
+import { useParams } from 'react-router-dom'
+import { getDetailMedicalRecordUnit, getDetailMedicalRecord, createNewCPPT, updateDataCPPT } from '@src/store/medical-records/actions/index.js'
 import { getDataDetail as getDataDetailPatient } from '@src/store/patients/actions/index.js'
-import { getDataDetail as getDataDetailDoctor, getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.js'
+import { getDataDetail as getDataDetailDoctor } from '@src/store/doctors/actions/index.js'
 import { getDataDetail as getDataDetailUnit } from '@src/store/units/actions/index.js'
-import { shallowEqual, useSelector, useDispatch } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 import { transformPatientData } from '@src/views/forms/medical-records/utils/utils.js'
-import Flatpickr from 'react-flatpickr'
 import CPPTListForm from './cppt/CPPTListForm'
 import CPPTForm from './cppt/CPPTForm'
 import { formatDateTimeLocal, formatDate } from '@src/utility/date/date.js'
 import { store } from '@src/redux/storeConfig/store.js'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
-import DataTable from 'react-data-table-component'
 import 'bs-stepper/dist/css/bs-stepper.min.css'
 import '@src/@core/scss/base/plugins/forms/form-wizard.scss'
 import '@styles/base/pages/medical-records/edit.scss'
@@ -45,6 +43,7 @@ const Add = () => {
   const storeMedicalRecordEncounterData = useSelector(state => state.medicalRecords?.medicalRecordEncounterData)  
   const storeMedicalRecordUnitData = useSelector(state => state.medicalRecords?.medicalRecordUnitData)  
   const cpptNotifySuccessAddCPPT = useSelector(state => state.medicalRecords?.notifySuccessAddCPPT)  
+  const cpptNotifyUpdateCPPT = useSelector(state => state.medicalRecords?.notifyUpdateCPPT)  
   const cpptNotifyFailedAddCPPT = useSelector(state => state.medicalRecords?.notifyFailedAddCPPT)  
 
   const storePatient = useSelector(state => state.patients)
@@ -78,6 +77,30 @@ const Add = () => {
       })            
     }
   }, [cpptNotifySuccessAddCPPT])
+
+
+  useEffect(() => {
+    if (cpptNotifyUpdateCPPT) {
+      console.log('cpptNotifyUpdateCPPT')
+      console.log(cpptNotifyUpdateCPPT)    
+      MySwal.fire({
+        title: 'Success!',
+        text: 'CPPT Record Updated',
+        icon: 'success',
+        customClass: {
+          confirmButton: 'btn btn-primary'
+        },
+        buttonsStyling: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          setIsAddCPPT(false)
+        }
+      })
+      dispatch({
+        type: 'CLEAR_NOTIFY_UPDATE_CPPT'       
+      })            
+    }
+  }, [cpptNotifyUpdateCPPT])
 
 
   useEffect(() => {
@@ -347,13 +370,13 @@ const Add = () => {
   )
 
 
-  const MainArea = () => (
+  const MainArea = ({ openEditCPPT }) => (
     <>   
       {activeIndex === 0 && <><GeneralInfoMedicalRecord/> <GeneralInfoMedicalRecordUnit/> </>}        
       {activeIndex === 1 && <Patient/>}      
       {activeIndex === 2 && <Doctor />}  
       {activeIndex === 3 && <Unit />}
-      {activeIndex === 4 && isAddCPPT === false && <CPPTListForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber}/>}
+      {activeIndex === 4 && isAddCPPT === false && <CPPTListForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber} openEditCPPT={openEditCPPT} /> }
       {activeIndex === 4 && isAddCPPT === true && <CPPTForm key="cppt-form" activeTab={activeTab} setActiveTab={setActiveTab}/>}
     </>
   )
@@ -739,17 +762,33 @@ const Add = () => {
     console.log('newCPPT')           
     const state = store.getState()
     const newCPPT = state.medicalRecords.newCPPT
-    console.log('Saving...', newCPPT)
+    const mode = state.medicalRecords.createOrUpdateModeCPPT    
 
-    dispatch(createNewCPPT(newCPPT))
+    // CHECK SAVNG
+    if (mode === 'CREATE') {
+      console.log('Saving...', newCPPT)
+      dispatch(createNewCPPT(newCPPT))
+    } else {
+      console.log('Updating...', newCPPT)
 
+      dispatch(updateDataCPPT({
+        medicalRecordEncounterUUID: newCPPT.medicalRecordEncounterUUID,
+        medicalRecordEncounterUnitUUID: newCPPT.medicalRecordEncounterUnitUUID,
+        medicalRecordEncounterUnitCPPTUUID: newCPPT.uuid,
+        data: newCPPT
+    }))
+    }
+    
     setActiveTab('1')
     e.currentTarget.blur()
   }
 
   const openNewCPPT = e => {
     setIsAddCPPT(true)
-    e.currentTarget.blur()
+    e.currentTarget.blur()  
+    dispatch({ 
+      type: 'UPDATE_MODE_CPPT_TO_CREATE'      
+    })  
     dispatch({ 
       type: 'UPDATE_CPPT_DATA_FORM', 
       recordedAt: formatDate(formatDateTimeLocal()), 
@@ -758,6 +797,15 @@ const Add = () => {
       procedure : { startAt: formatDate(formatDateTimeLocal()), endAt: formatDate(formatDateTimeLocal()) },
       observation: { levelOfConsciousness: 'Mentally alert' }
     })    
+  }
+
+
+  const openEditCPPT = (medicalRecordEncounterUnitCPPTUUID) => {    
+    dispatch({ 
+      type: 'UPDATE_MODE_CPPT_TO_UPDATE',
+      medicalRecordEncounterUnitCPPTUUID
+    })  
+    setIsAddCPPT(true)
   }
 
   const buttonOnBreadcumb = () => {
@@ -789,7 +837,7 @@ const Add = () => {
           <TimelineSideBar/>
         </Col>
         <Col lg='8'>
-          <MainArea/>
+          <MainArea openEditCPPT={openEditCPPT}/>
         </Col>
       </Row>
     </>

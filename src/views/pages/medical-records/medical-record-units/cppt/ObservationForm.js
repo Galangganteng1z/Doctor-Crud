@@ -23,7 +23,11 @@ const ObservationForm = () => {
         { value: 'Delirium', label: 'Delirium' }
     ]   
 
-    
+    const [heartBeat, setHeartBeat] = useState(observationCPPT?.heartBeatPerMin || null)
+    const [breath, setBreath] = useState(observationCPPT?.breathPerMin || '')
+    const [bloodPressureSistole, setBloodPressureSistole] = useState(observationCPPT?.bloodPressureSistole || '')
+    const [bloodPressureDiastole, setBloodPressureDiastole] = useState(observationCPPT?.bloodPressureDiastole || '')
+    const [bodyTemperature, setBodyTemperature] = useState(observationCPPT?.bodyTemperature || '')
     const [levelOfConsciousness, setLevelOfConsciousness] = useState(levelOfConsciousnessOptions.find(option => option.value === observationCPPT?.levelOfConsciousness) || levelOfConsciousnessOptions[0])
 
     return <>
@@ -34,6 +38,7 @@ const ObservationForm = () => {
                     <Input placeholder="Heart Beat" 
                         type="number" 
                         onChange={e => {
+                            setHeartBeat(parseInt(e.target.value, 10))
                             dispatch({ 
                                 type: 'UPDATE_CPPT_DATA_FORM', 
                                 observation: {
@@ -41,7 +46,7 @@ const ObservationForm = () => {
                                 }
                             })   
                         }}
-                        value={observationCPPT?.heartBeatPerMin}
+                        value={heartBeat}
                     />
                     <InputGroupAddon addonType='append'>
                     <InputGroupText>beats/min</InputGroupText>
@@ -54,6 +59,7 @@ const ObservationForm = () => {
                     <Input placeholder="Breath" 
                         type="number" 
                         onChange={e => {
+                            setBreath(parseInt(e.target.value, 10))
                             dispatch({ 
                                 type: 'UPDATE_CPPT_DATA_FORM', 
                                 observation: {
@@ -61,7 +67,7 @@ const ObservationForm = () => {
                                 }
                             })   
                         }}
-                        value={observationCPPT?.breathPerMin}
+                        value={breath}
                     />
                     <InputGroupAddon addonType='append'>
                     <InputGroupText>breaths/min</InputGroupText>
@@ -74,6 +80,7 @@ const ObservationForm = () => {
                     <Input placeholder="Blood Pressure Sistole" 
                         type="number" 
                         onChange={e => {
+                            setBloodPressureSistole(parseInt(e.target.value, 10))
                             dispatch({ 
                                 type: 'UPDATE_CPPT_DATA_FORM', 
                                 observation: {
@@ -81,7 +88,7 @@ const ObservationForm = () => {
                                 }
                             })   
                         }}
-                        value={observationCPPT?.bloodPressureSistole}
+                        value={bloodPressureSistole}
                     />
                     <InputGroupAddon addonType='append'>
                     <InputGroupText>mm[Hg]</InputGroupText>
@@ -94,6 +101,7 @@ const ObservationForm = () => {
                     <Input placeholder="Blood Pressure Diastole" 
                         type="number" 
                         onChange={e => {
+                            setBloodPressureDiastole(parseInt(e.target.value, 10))
                             dispatch({ 
                                 type: 'UPDATE_CPPT_DATA_FORM', 
                                 observation: {
@@ -101,7 +109,7 @@ const ObservationForm = () => {
                                 }
                             })   
                         }}
-                        value={observationCPPT?.bloodPressureDiastole}
+                        value={bloodPressureDiastole}
                     />
                     <InputGroupAddon addonType='append'>
                     <InputGroupText>mm[Hg]</InputGroupText>
@@ -114,6 +122,7 @@ const ObservationForm = () => {
                     <Input placeholder="Body Temperature" 
                         type="number" 
                         onChange={e => {
+                            setBodyTemperature(parseFloat(e.target.value))
                             dispatch({ 
                                 type: 'UPDATE_CPPT_DATA_FORM', 
                                 observation: {
@@ -121,7 +130,7 @@ const ObservationForm = () => {
                                 }
                             })   
                         }}
-                        value={observationCPPT?.bodyTemperature}
+                        value={bodyTemperature}
                     />
                     <InputGroupAddon addonType='append'>
                     <InputGroupText>Celcius</InputGroupText>
