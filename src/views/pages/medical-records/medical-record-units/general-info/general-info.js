@@ -13,7 +13,7 @@ import Textarea from '../cppt/textarea'
 import { formatDateTimeLocal, formatDate } from '@src/utility/date/date.js'
 import AsyncSelect from 'react-select/async'
 import { getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.js'
-import { updateMedicalRecordUnit } from '@src/store/medical-records/actions/index.js'
+import { updateMedicalRecordUnit, getMedicalRecordHistories } from '@src/store/medical-records/actions/index.js'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 
@@ -89,7 +89,9 @@ const GeneralInfoMedicalRecordUnit = () => {
         }).then(() => {
             dispatch({
                 type : 'CLEAR_DATA_MEDICAL_RECORD_UNIT_NOTIFICATION'
-            })            
+            })  
+            // Reload the histories
+            dispatch(getMedicalRecordHistories({ medicalRecordEncounterUUID: storeMedicalRecordUnitData.medicalRecordEncounterUUID }))          
           })
         }
     }, [storeMedicalRecord.notifyUpdateMedicalRecordUnit])    
