@@ -169,6 +169,22 @@ const Tables = () => {
       )
     },
     {
+      name: 'Type',
+      selector: 'patientType',
+      sortable: true,
+      minWidth: '100px',
+      cell: row => {
+        switch (row.patientType) {
+          case 'outpatient':
+            return <Badge color='success' pill>Outpatient</Badge>
+          case 'inpatient':
+            return <Badge color='warning' pill>Inpatient</Badge>
+          default:
+            return <Badge color='secondary' pill>-</Badge>          
+        }
+      }
+    },   
+    {
       name: 'Current Unit',
       selector: 'unitName',
       sortable: true,
