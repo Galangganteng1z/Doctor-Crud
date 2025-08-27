@@ -12,6 +12,8 @@ export const transformPatientData = ({patient, doctor, unit}) => {
           headingIcon: Info,
           headingColor: 'green',
           data: [
+            
+            ...(patient?.patientMedicalRecordNumber ? [{ field: "Patient Number", value: patient?.patientMedicalRecordNumber, Icon: User }] : []),
             { field: "IHS", value: patient?.ihs, Icon: User },
             { field: "NIK", value: patient?.nik, Icon: Check },
             { field: "Passport Number", value: patient?.passport, Icon: Star },

@@ -1,6 +1,6 @@
 import { Fragment, useState, useEffect } from 'react'
 import { ArrowRight } from 'react-feather'
-import { Label, FormGroup, Row, Col, Input, Form, Button } from 'reactstrap'
+import { Label, FormGroup, Row, Col, Input, Form, Button, CustomInput } from 'reactstrap'
 import AsyncSelect from 'react-select/async'
 import CardPreview from '@src/views/components/medicalRecord/CardPreview.js'
 import '@styles/base/pages/medical-records/add.scss'
@@ -11,12 +11,10 @@ import { formatDateTimeLocal } from '@src/utility/date/date.js'
 
 const GeneralInfoForm = ({ stepper, type }) => { 
   // ** Store Vars
-  const dispatch = useDispatch()
-  const storeUnit = useSelector(state => state.units)
-  const storeDoctor = useSelector(state => state.doctors)
-  const storeMedicalRecord = useSelector(state => state.medicalRecords)
+  const dispatch = useDispatch()  
   const [selectedUnit, setSelectedUnit] = useState(null)
   const [selectedDoctor, setSelectedDoctor] = useState(null)
+  const [selectedPatientType, setSelectedPatientType] = useState("outpatient")
 
   // new states for datetime inputs
   const [startAt, setStartAt] = useState(formatDateTimeLocal())
@@ -28,7 +26,8 @@ const GeneralInfoForm = ({ stepper, type }) => {
       type: 'UPDATE_MEDICAL_RECORD_CREATION_DATA',
       startAt: formatDateTimeLocal(),
       arrivedAt: formatDateTimeLocal(),
-      registrationAt: formatDateTimeLocal()
+      registrationAt: formatDateTimeLocal(),
+      patientType: 'outpatient'
     })
   }, [])
 
@@ -99,10 +98,7 @@ const GeneralInfoForm = ({ stepper, type }) => {
   }
 
   const selectDoctor = selectedOption => {
-    if (selectedOption) {
-      console.log('Selected UUID:', selectedOption.value)
-      console.log('Selected Name:', selectedOption.label)   
-      console.log(selectedOption)   
+    if (selectedOption) {      
       setSelectedDoctor({
         value: selectedOption.value,
         label: selectedOption.label,
@@ -168,11 +164,28 @@ const GeneralInfoForm = ({ stepper, type }) => {
     stepper.next()
   }
   
+  const handleChangePatientType = (e) => {
+    setSelectedPatientType(e.target.id) // or e.target.value if you pass value
+    dispatch({
+      type: 'UPDATE_MEDICAL_RECORD_CREATION_DATA',
+      patientType: e.target.id
+    })
+    console.log("Selected:", e.target.id)
+  }
+
+
   return (
     <Fragment>      
       <Form onSubmit={e => e.preventDefault()}>
         <Row>
-          <Col md='6'>
+          <Col md='4'>
+            <FormGroup>
+              <Label className='form-label' for={`encounter-type}`}>Encounter Type</Label><br/>
+              <CustomInput type='radio' id='outpatient' name='customRadio' inline label='Outpatient' checked={selectedPatientType === "outpatient"} onChange={handleChangePatientType}/>
+              <CustomInput type='radio' id='inpatient' name='customRadio' inline label='Inpatient' checked={selectedPatientType === "inpatient"} onChange={handleChangePatientType}/>
+            </FormGroup>
+          </Col>
+          <Col md='4'>
             <FormGroup>            
               <Label className='form-label' for={`unit-${type}`}>Unit</Label>
               <AsyncSelect
@@ -187,6 +200,8 @@ const GeneralInfoForm = ({ stepper, type }) => {
                 // theme={selectThemeColors}
               />            
             </FormGroup>
+          </Col>
+          <Col md='4'>
             <FormGroup>            
               <Label className='form-label' for={`doctor-${type}`}>Doctor</Label>
               <AsyncSelect
@@ -200,47 +215,31 @@ const GeneralInfoForm = ({ stepper, type }) => {
                 onChange={selectDoctor}
               />            
             </FormGroup>
+          </Col>
+          <Col md='4'>
             <FormGroup>
               <Label className='form-label' for={`start-at-${type}`}>
                 Start At
               </Label>
               <Input type='datetime-local' name='startAt' id={`start-at`} placeholder='Start At' value={startAt}  onChange={onChangeStartAt}/>
             </FormGroup>
+          </Col>
+          <Col md='4'>
             <FormGroup>
               <Label className='form-label' for={`arrived-at-${type}`}>
                 Arrived At
               </Label>
               <Input type='datetime-local' name='arrivedAt' id={`arrived-at`} placeholder='Arrived At' value={arrivedAt}  onChange={onChangeArrivedAt}/>
             </FormGroup>
+          </Col>
+          <Col md='4'>
             <FormGroup>
               <Label className='form-label' for={`registration-at-${type}`}>
                 Registration At
               </Label>
               <Input type='datetime-local' name='registrationAt' id={`registration-at`} placeholder='Registration At' value={registrationAt}  onChange={onChangeRegistrationAt}/>
             </FormGroup>
-          </Col>    
-
-          {selectedDoctor && (
-            <Col md='3'>
-              <CardPreview
-                title={selectedDoctor.label}
-                imageUrl={selectedDoctor.imageUrl}
-                subtitle={selectedDoctor.sip}
-                buttonText='View Doctor'
-              />
-            </Col>  
-           )}
-
-          {selectedUnit && (
-            <Col md='3'>
-              <CardPreview
-                title={selectedUnit.label}
-                subtitle={selectedUnit.description}
-                buttonText='View Unit'
-              />          
-            </Col>
-          )}
-              
+          </Col>                           
         </Row>
     
         <div className='d-flex justify-content-end'>         

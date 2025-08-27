@@ -276,7 +276,25 @@ const Add = () => {
           <CardTitle tag='h4'>Medical Record</CardTitle>
         </Col>
       </Row>
-      <Row>        
+      <Row>  
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Info size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.medicalRecordEncounterNumber}</h6>
+              <small>Medical Record Number</small>
+            </Media>
+          </Media>           
+        </Col>   
+        <Col md='8'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Info size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.patientType ? storeMedicalRecordEncounterData?.patientType.charAt(0).toUpperCase() + storeMedicalRecordEncounterData?.patientType.slice(1) : ''}</h6>
+              <small>Patient Type</small>
+            </Media>
+          </Media>           
+        </Col>      
         <Col md='4'>
           <Media className='mb-1'>
             <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
@@ -344,7 +362,12 @@ const Add = () => {
         </Col>
       </Row>      
       {
-        storePatient.selectedPatientData ? <PatientInfo data={transformPatientData({patient: storePatient?.selectedPatientData})} />  : <></>    
+        storePatient.selectedPatientData ? <PatientInfo 
+          data={transformPatientData({patient: {
+            patientMedicalRecordNumber: storeMedicalRecordEncounterData?.patientMedicalRecordNumber,
+            ...storePatient?.selectedPatientData
+          }})} 
+        />  : <></>    
       }      
     </Card>
   )
@@ -518,8 +541,8 @@ const Add = () => {
   const steps = [
     {
       id: 'general-info',
-      title: 'General Info',
-      subtitle: 'Information of Medical Record',
+      title: storeMedicalRecordEncounterData?.medicalRecordEncounterNumber,
+      subtitle: 'Medical Record',
       icon :  <Info size={16} />
     },
     {

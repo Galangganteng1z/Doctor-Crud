@@ -30,6 +30,7 @@ const PersonalInfo = ({ stepper, type }) => {
         startAt: formatDate(storeMedicalRecord.medicalRecordCreationData.startAt),
         arrivedAt: formatDate(storeMedicalRecord.medicalRecordCreationData.arrivedAt),
         registrationAt: formatDate(storeMedicalRecord.medicalRecordCreationData.registrationAt),
+        patientType: storeMedicalRecord.medicalRecordCreationData.patientType,
         patient: storeMedicalRecord.newlyPatient
       }   
       setDisabledSubmitButton(true)
@@ -42,7 +43,8 @@ const PersonalInfo = ({ stepper, type }) => {
         doctorUUID: storeMedicalRecord.medicalRecordCreationData.doctorUUID,
         startAt: formatDate(storeMedicalRecord.medicalRecordCreationData.startAt),
         arrivedAt: formatDate(storeMedicalRecord.medicalRecordCreationData.arrivedAt),
-        registrationAt: formatDate(storeMedicalRecord.medicalRecordCreationData.registrationAt)
+        registrationAt: formatDate(storeMedicalRecord.medicalRecordCreationData.registrationAt),
+        patientType: storeMedicalRecord.medicalRecordCreationData.patientType
       }   
       setDisabledSubmitButton(true)
       dispatch(createDataMedicalRecord(data))
