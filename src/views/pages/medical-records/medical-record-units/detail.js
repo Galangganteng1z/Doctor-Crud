@@ -227,7 +227,7 @@ const Add = () => {
       url : `/medical-records/encounter/${history.medicalRecordEncounterUUID}/medical-record-unit/${history.medicalRecordEncounterUnitUUID}`,
       meta: (
         <>   
-          {history.medicalRecordEncounterUnitUUID === mrUnitNumber ? <Badge color='light-success' className='mr-1' pill>{moment(history.createdAt).fromNow()}</Badge> : <span>{moment(history.createdAt).fromNow()}</span>}          
+          {history.medicalRecordEncounterUnitUUID === mrUnitNumber ? <Badge color='light-success' pill>{moment(history.createdAt).fromNow()}</Badge> : <span>{moment(history.createdAt).fromNow()}</span>}          
         </>        
       ),      
       customContent: (
