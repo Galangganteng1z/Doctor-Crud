@@ -62,9 +62,7 @@ const Add = () => {
     }
   }, [storeMedicalRecord.notifyFailedAdd])  
 
-  useEffect(() => {
-    console.log(`storeMedicalRecord.medicalRecordCreationData`)
-    console.log(storeMedicalRecord.medicalRecordCreationData)
+  useEffect(() => {    
   }, [storeMedicalRecord.medicalRecordCreationData]) // runs when localVar changes
 
 
