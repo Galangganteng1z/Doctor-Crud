@@ -37,8 +37,7 @@ const Add = () => {
   const dispatch = useDispatch() 
   const { mrUnitNumber, mrEncounterNumber } = useParams()
   const [activeIndex, setActiveIndex] = useState(0)  
-  const [isAddCPPT, setIsAddCPPT] = useState(false)  
-  const [picker, setPicker] = useState(new Date())
+  const [isAddCPPT, setIsAddCPPT] = useState(false)
   const [activeTab, setActiveTab] = useState('1')
   const storeMedicalRecordEncounterData = useSelector(state => state.medicalRecords?.medicalRecordEncounterData)  
   const storeMedicalRecordUnitData = useSelector(state => state.medicalRecords?.medicalRecordUnitData)  
@@ -46,7 +45,6 @@ const Add = () => {
   const cpptNotifyUpdateCPPT = useSelector(state => state.medicalRecords?.notifyUpdateCPPT)  
   const cpptNotifyFailedAddCPPT = useSelector(state => state.medicalRecords?.notifyFailedAddCPPT)  
   const histories = useSelector(state => state.medicalRecords?.medicalRecordHistories)  
-
   const storePatient = useSelector(state => state.patients)
   const storeDoctor = useSelector(state => state.doctors)
   const storeUnit = useSelector(state => state.units)
@@ -526,19 +524,19 @@ const Add = () => {
     },
     {
       id: 'patient-information',
-      title: 'John Wick',
+      title: storeMedicalRecordEncounterData?.patientFullName,
       subtitle: 'Patient',
       icon :  <User size={16} />
     },
     {
       id: 'doctor-information',
-      title: 'Dr. Angga',
+      title: storeMedicalRecordEncounterData?.doctorName,
       subtitle: 'Doctor',
       icon :  <UserCheck size={16} />
     },
     {
       id: 'current-unit',
-      title: 'Poli Jantung',
+      title: storeMedicalRecordUnitData?.unitName,
       subtitle: 'Unit',
       icon :  <Home size={16} />
     },
