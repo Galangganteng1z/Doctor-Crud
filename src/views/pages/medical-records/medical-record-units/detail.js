@@ -7,7 +7,6 @@ import user1 from '@src/assets/images/portrait/small/avatar-s-25.jpg'
 import user2 from '@src/assets/images/portrait/small/avatar-s-7.jpg'
 import user3 from '@src/assets/images/portrait/small/avatar-s-10.jpg'
 import Avatar from '@components/avatar'
-import AvatarGroup from '@components/avatar-group'
 import classnames from 'classnames'
 import PatientInfo from '@src/@core/components/medical-records/PatientInfo.js'
 import { useParams } from 'react-router-dom'
@@ -48,6 +47,7 @@ const Add = () => {
   const storePatient = useSelector(state => state.patients)
   const storeDoctor = useSelector(state => state.doctors)
   const storeUnit = useSelector(state => state.units)
+  const storeLayout = useSelector(state => state.layout)
 
   const MySwal = withReactContent(Swal)
   
@@ -543,7 +543,7 @@ const Add = () => {
     {
       id: 'cppt',
       title: 'CPPT',
-      subtitle: 'Catatan Perkembangan Pasien Terintegrasi',
+      subtitle: 'Catatan Perkembangan Pasien',
       icon :  <Book size={16} />
     }    
   ]
@@ -667,11 +667,11 @@ const Add = () => {
     <>
       <Breadcrumbs breadCrumbTitle='Medical Record' breadCrumbParent='Medical Record' breadCrumbActive='Medical Record' buttonComponent={buttonOnBreadcumb()}/>  
       <Row>        
-        <Col lg='4'>
+        <Col lg={storeLayout.menuCollapsed ? '3' : '3'}>
           <SideStep className='mb-2'/>          
           <TimelineSideBar/>
         </Col>
-        <Col lg='8'>
+        <Col lg={storeLayout.menuCollapsed ? '9' : '9'}>
           <MainArea openEditCPPT={openEditCPPT}/>
         </Col>
       </Row>
