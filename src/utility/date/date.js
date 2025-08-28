@@ -39,3 +39,9 @@ export const formatDate = (value) => {
     if (isNaN(d)) return null // invalid date
     return d.toISOString()
 }
+
+export const formatDateReadable = (value) => {
+  if (!value) return null // or leave it out if backend allows
+  
+  return new Date(value).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+}

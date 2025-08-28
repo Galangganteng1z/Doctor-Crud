@@ -18,6 +18,7 @@ import '@styles/react/libs/tables/react-dataTable-component.scss'
 
 const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, openEditCPPT }) => {
     const store = useSelector(state => state.medicalRecords)
+    const storeMedicalRecordEncounterData = useSelector(state => state.medicalRecords?.medicalRecordEncounterData)  
     const [picker, setPicker] = useState(null)
     const [currentPage, setCurrentPage] = useState(0)
     const [rowsPerPage, setRowsPerPage] = useState(10)
@@ -203,13 +204,16 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, 
                         <FileText size={15} />
                         <span className='align-middle ml-50'>Details</span>
                         </DropdownItem>                
-                        <DropdownItem tag='a' href='/' className='w-100' onClick={e => { handleDeleteConfirm(e, row.medicalRecordEncounterUnitCPPTUUID) }}>
-                        <Trash size={15} />
-                        <span className='align-middle ml-50'>Delete</span>
+                        <DropdownItem tag='a' href='/' className='w-100' onClick={e => { handleDeleteConfirm(e, row.medicalRecordEncounterUnitCPPTUUID) }} disabled={storeMedicalRecordEncounterData?.finishAt}>
+                            <Trash size={15} />
+                            <span className='align-middle ml-50'>Delete</span>
                         </DropdownItem>
                     </DropdownMenu>
-                    </UncontrolledDropdown>
-                    <Edit size={15} onClick={e => { handleEdit(e, row.medicalRecordEncounterUnitCPPTUUID) }}/>
+                    </UncontrolledDropdown>                    
+                    <Edit size={15}
+                        onClick={storeMedicalRecordEncounterData?.finishAt ? undefined : e => { handleEdit(e, row.medicalRecordEncounterUnitCPPTUUID) }}
+                        className={storeMedicalRecordEncounterData?.finishAt ? 'text-muted' : ''}
+                    />
                 </div>
                 )
             }

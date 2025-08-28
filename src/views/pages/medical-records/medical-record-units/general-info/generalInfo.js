@@ -23,7 +23,8 @@ const GeneralInfoMedicalRecordUnit = () => {
     const dispatch = useDispatch() 
     const storeMedicalRecordUnitData = useSelector(state => state.medicalRecords?.medicalRecordUnitData)    
     const storeMedicalRecord = useSelector(state => state.medicalRecords)
-    
+    const storeMedicalRecordEncounterData = useSelector(state => state.medicalRecords?.medicalRecordEncounterData)  
+
     const [isEdit, setIsEdit] = useState(false)    
     const [registrationAt, setRegistrationAt] = useState(formatDateTimeLocal(storeMedicalRecordUnitData?.registrationAt || null))
     const [carePlan, setCarePlan] = useState(storeMedicalRecordUnitData?.carePlan || null)
@@ -102,9 +103,9 @@ const GeneralInfoMedicalRecordUnit = () => {
             <Row>
                 <Col className='d-flex justify-content-between align-items-start'>
                     <CardTitle tag='h4'>Medical Record on Unit</CardTitle>
-                    <Button color='link' className='p-0'>
+                    { storeMedicalRecordEncounterData?.finishAt ? <></> : <Button color='link' className='p-0'>
                         <Edit size={18} onClick={onEditGeneralInfo}/>
-                    </Button>
+                    </Button>}                    
                 </Col>
             </Row>
             <Row>                    
@@ -147,9 +148,9 @@ const GeneralInfoMedicalRecordUnit = () => {
             <Row>
                 <Col className='d-flex justify-content-between align-items-start'>
                     <CardTitle tag='h4'>Medical Record on Unit</CardTitle>
-                    <Button color='link' className='p-0'>
+                    { storeMedicalRecordEncounterData?.finishAt ? <></> : <Button color='link' className='p-0'>
                         <Save size={18} onClick={onSaveGeneralInfo}/>
-                    </Button>
+                    </Button>}                    
                 </Col>
             </Row>
             <Row>                        

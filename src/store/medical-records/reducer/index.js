@@ -45,7 +45,11 @@ const initialState = {
   notifyTransferToNewUnit: null,
   notifyFailedTransferToNewUnit: null,
   newMedicalRecordEncounterUUID: null,
-  newMedicalRecordEncounterUnitUUID: null
+  newMedicalRecordEncounterUnitUUID: null,
+  
+  // Finish
+  notifyFinishMedicalRecord: null,
+  notifyFailedFinishMedicalRecord: null
 }
 
 const DataTablesReducer = (state = initialState, action) => {
@@ -264,6 +268,22 @@ const DataTablesReducer = (state = initialState, action) => {
         newMedicalRecordEncounterUUID: null,
         newMedicalRecordEncounterUnitUUID: null
       }
+    case 'FINISH_MEDICAL_RECORD': 
+      return { 
+        ...state,    
+        notifyFinishMedicalRecord: action.notifyFinishMedicalRecord
+      }          
+    case 'FAILED_FINISH_MEDICAL_RECORD':
+      return { 
+        ...state,    
+        notifyFailedFinishMedicalRecord: action.notifyFailedFinishMedicalRecord
+      }   
+     case 'CLEAR_FINISH_MEDICAL_RECORD':
+      return { 
+        ...state,   
+        notifyFinishMedicalRecord: null, 
+        notifyFailedFinishMedicalRecord: null
+      }         
     default:
       return state
   }

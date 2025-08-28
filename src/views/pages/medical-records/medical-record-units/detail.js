@@ -19,8 +19,9 @@ import { transformPatientData } from '@src/views/forms/medical-records/utils/uti
 import CPPTListForm from './cppt/CPPTListForm'
 import CPPTForm from './cppt/CPPTForm'
 import TransferUnitForm from './transfer-unit/transferUnitForm'
-import GeneralInfoMedicalRecordUnit from './general-info/general-info'
-import { formatDateTimeLocal, formatDate } from '@src/utility/date/date.js'
+import GeneralInfoMedicalRecordUnit from './general-info/generalInfo'
+import FinishAction from './finish-action/finishAction'
+import { formatDateTimeLocal, formatDate, formatDateReadable} from '@src/utility/date/date.js'
 import { store } from '@src/redux/storeConfig/store.js'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
@@ -47,7 +48,7 @@ const Add = () => {
   const storePatient = useSelector(state => state.patients)
   const storeDoctor = useSelector(state => state.doctors)
   const storeUnit = useSelector(state => state.units)
-  const storeLayout = useSelector(state => state.layout)
+  const storeLayout = useSelector(state => state.layout)  
 
   const MySwal = withReactContent(Swal)
   
@@ -214,11 +215,21 @@ const Add = () => {
 
     setActiveIndex(999)
   }
-  const transferUnit =  {    
+  const transferUnit =  (
+    storeMedicalRecordEncounterData?.finishAt ? {    
+      title: `Finished`,
+      color: 'success',
+      meta: (
+        <>   
+          <Badge color='light-success' pill>{moment(storeMedicalRecordEncounterData.finishAt).fromNow()}</Badge>
+        </>        
+      )
+    } : {    
       title: <Button size='sm' color='success'outline onClick={showTransferForm}>Transfer to New Unit</Button>,
       icon: <FilePlus size={14} />,          
       color: 'success'          
-  }
+  }    
+)
 
   const historyData = [
     ...histories.map(history => ({
@@ -227,7 +238,7 @@ const Add = () => {
       url : `/medical-records/encounter/${history.medicalRecordEncounterUUID}/medical-record-unit/${history.medicalRecordEncounterUnitUUID}`,
       meta: (
         <>   
-          {history.medicalRecordEncounterUnitUUID === mrUnitNumber ? <Badge color='light-success' pill>{moment(history.createdAt).fromNow()}</Badge> : <span>{moment(history.createdAt).fromNow()}</span>}          
+          {history.medicalRecordEncounterUnitUUID === mrUnitNumber ? <Badge color='success' pill>{moment(history.createdAt).fromNow()}</Badge> : <span>{moment(history.createdAt).fromNow()}</span>}          
         </>        
       ),      
       customContent: (
@@ -259,7 +270,7 @@ const Add = () => {
 
   const MainArea = ({ openEditCPPT }) => (
     <>   
-      {activeIndex === 0 && <><GeneralInfoMedicalRecord/> <GeneralInfoMedicalRecordUnit/> </>}        
+      {activeIndex === 0 && <><GeneralInfoMedicalRecord/> <GeneralInfoMedicalRecordUnit/> <FinishAction medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber}/></>}        
       {activeIndex === 1 && <Patient/>}      
       {activeIndex === 2 && <Doctor />}  
       {activeIndex === 3 && <Unit />}
@@ -346,6 +357,15 @@ const Add = () => {
             <Media body>
               <h6 className='mb-0'>{storeMedicalRecordEncounterData?.finishAt ? new Date(storeMedicalRecordEncounterData?.finishAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
               <small>Finish Time</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.checkoutAt ? new Date(storeMedicalRecordEncounterData?.checkoutAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
+              <small>Checkout Time</small>
             </Media>
           </Media>   
         </Col>
@@ -666,9 +686,9 @@ const Add = () => {
     setIsAddCPPT(true)
   }
 
-  const buttonOnBreadcumb = () => {
+  const buttonOnBreadcumb = () => {    
     if (activeIndex === 4 && isAddCPPT === false) {
-      return <Button.Ripple className='md-2' color='primary' onClick={openNewCPPT}>
+      return <Button.Ripple className='md-2' color='primary' onClick={openNewCPPT} disabled={storeMedicalRecordEncounterData?.finishAt}>
         <Plus size={15} />
         <span className='align-middle ml-50'>Add CPPT</span>
       </Button.Ripple>

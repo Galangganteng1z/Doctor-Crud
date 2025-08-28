@@ -10,6 +10,7 @@ import '@styles/react/libs/tables/react-dataTable-component.scss'
 import { getData, deleteData } from '@src/store/medical-records/actions/index.js'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
+import { formatDateReadable } from '@src/utility/date/date.js'
 
 const Tables = () => {
   const MySwal = withReactContent(Swal)
@@ -149,16 +150,16 @@ const Tables = () => {
 
   const columns = [
     {
-      name: 'Medical Record Number',
+      name: 'Medical Record',
       selector: 'encounterNumber',
       sortable: true,
-      minWidth: '250px'
+      minWidth: '150px'
     },
     {
       name: 'Patient',
       // selector: 'patientFullName',
       sortable: true,
-      minWidth: '200px',
+      minWidth: '150px',
       cell: row => (
         <div className='d-flex align-items-center'>          
           <div className='user-info text-truncate'>
@@ -188,19 +189,23 @@ const Tables = () => {
       name: 'Current Unit',
       selector: 'unitName',
       sortable: true,
-      minWidth: '200px'
+      minWidth: '150px'
     },   
     {
       name: 'Doctor',
       selector: 'doctorName',
       sortable: true,
-      minWidth: '200px'     
+      minWidth: '150px'     
     },    
     {
       name: 'Registration',
       selector: 'startAt',
       sortable: true,
-      minWidth: '150px'
+      minWidth: '200px',
+      cell: row => {
+        return formatDateReadable(row?.startAt)
+      }
+      
     },   
     {
       name: 'Status',
@@ -216,9 +221,12 @@ const Tables = () => {
         }
         
         return (
+        <>
           <Badge color={s.color} pill>
-          {s.title}
-        </Badge>
+            {s.title}
+          </Badge>         
+        </>
+          
         )
       }
     },
@@ -254,22 +262,22 @@ const Tables = () => {
     return (
       <div className='expandable-content p-2'>
         <p>
-          <span className='font-weight-bold'>Registration At:</span> {data.registrationAt}
+          <span className='font-weight-bold'>Registration At:</span> {formatDateReadable(data.registrationAt)}
         </p>  
         <p>
-          <span className='font-weight-bold'>Start At:</span> {data.startAt}
+          <span className='font-weight-bold'>Start At:</span> {formatDateReadable(data.startAt)}
         </p>  
         <p>
-          <span className='font-weight-bold'>Arrived At:</span> {data.arrivedAt}
+          <span className='font-weight-bold'>Arrived At:</span> {formatDateReadable(data.arrivedAt)}
         </p>         
         <p>
-          <span className='font-weight-bold'>Inprogress At:</span> {data.inProgressAt}
+          <span className='font-weight-bold'>Inprogress At:</span> {formatDateReadable(data.inProgressAt)}
         </p> 
         <p>
-          <span className='font-weight-bold'>End At:</span> {data.endAt}
+          <span className='font-weight-bold'>End At:</span> {formatDateReadable(data.endAt)}
         </p>                
         <p>
-          <span className='font-weight-bold'>Finish At:</span> {data.finishAt}
+          <span className='font-weight-bold'>Finish At:</span> {formatDateReadable(data.finishAt)}
         </p> 
           
       </div>

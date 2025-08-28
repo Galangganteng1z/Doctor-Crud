@@ -129,10 +129,7 @@ export const getDetailMedicalRecord = ({ medicalRecordEncounterUUID }) => {
             headers: {
                 Authorization: authToken
             }
-        }).then(response => {  
-            console.log('GET_DETAIL_MEDICAL_RECORD_ENCOUNTER_DATA')          
-            console.log(response)
-            console.log(response.data.data)
+        }).then(response => {            
             dispatch({
                 type: 'GET_DETAIL_MEDICAL_RECORD_ENCOUNTER_DATA',
                 medicalRecordEncounterData: response.data.data
@@ -321,7 +318,6 @@ export const getMedicalRecordHistories = ({ medicalRecordEncounterUUID }) => {
     }
 }
 
-
 export const transfer = ({  medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, data }) => {        
     const accessToken = localStorage.getItem('accessToken')
     const authToken = `Bearer ${accessToken}`    
@@ -344,6 +340,30 @@ export const transfer = ({  medicalRecordEncounterUUID, medicalRecordEncounterUn
             dispatch({
                 type: 'FAILED_TRANSFER_TO_NEW_UNIT',
                 notifyFailedTransferToNewUnit: medicalRecordEncounterUUID
+            })
+        })
+    }
+}
+
+
+export const finishMedicalRecord = ({  medicalRecordEncounterUUID, data }) => {        
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.post(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/finish`, data, {                       
+            headers: {
+                Authorization: authToken
+            }
+        }).then(response => {                              
+            dispatch({
+                type: 'FINISH_MEDICAL_RECORD',
+                notifyFinishMedicalRecord: medicalRecordEncounterUUID                
+            })
+        }).catch(error => {            
+            dispatch({
+                type: 'FAILED_FINISH_MEDICAL_RECORD',
+                notifyFailedFinishMedicalRecord: medicalRecordEncounterUUID
             })
         })
     }
