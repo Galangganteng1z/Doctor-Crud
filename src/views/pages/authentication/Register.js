@@ -84,9 +84,7 @@ const RegisterV1 = () => {
                   invalid={!!errors.name}
                   placeholder="Bruce Wayne"  
                   disabled={isProcessing}
-                />
-
-                {console.log(errors)}
+                />               
                 {errors.name && <FormFeedback>{errors.name.message}</FormFeedback>}
               </FormGroup>
 
