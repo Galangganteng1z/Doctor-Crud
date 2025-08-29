@@ -12,6 +12,7 @@ import { ToastContainer } from 'react-toastify'
 import { AbilityContext } from './utility/context/Can'
 import { ThemeContext } from './utility/context/ThemeColors'
 import { IntlProviderWrapper } from './utility/context/Internationalization'
+import { AuthProvider, useAuth } from './utility/context/AuthContext'
 
 // ** Spinner (Splash Screen)
 import Spinner from './@core/components/spinner/Fallback-spinner'
@@ -55,10 +56,12 @@ ReactDOM.render(
     <Suspense fallback={<Spinner />}>
       <AbilityContext.Provider value={ability}>
         <ThemeContext>
-          <IntlProviderWrapper>
-            <LazyApp />
-            <ToastContainer newestOnTop />
-          </IntlProviderWrapper>
+          <AuthProvider>
+            <IntlProviderWrapper>
+              <LazyApp />
+              <ToastContainer newestOnTop />
+            </IntlProviderWrapper>
+          </AuthProvider>
         </ThemeContext>
       </AbilityContext.Provider>
     </Suspense>

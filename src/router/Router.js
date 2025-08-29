@@ -1,18 +1,22 @@
 // ** React Imports
 import { Suspense, useContext, lazy } from 'react'
+import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap'
 
 // ** Utils
 import { isUserLoggedIn } from '@utils'
 import { useLayout } from '@hooks/useLayout'
 import { AbilityContext } from '@src/utility/context/Can'
+import { useAuth } from '@src/utility/context/AuthContext'
 import { useRouterTransition } from '@hooks/useRouterTransition'
 
 // ** Custom Components
 // import Spinner from '@components/spinner/Loading-spinner' // Uncomment if your require content fallback
 import LayoutWrapper from '@layouts/components/layout-wrapper'
 
+import ModalLogoutNotification from '@components/modal-logout-notification'
+
 // ** Router Components
-import { BrowserRouter as AppRouter, Route, Switch, Redirect } from 'react-router-dom'
+import { BrowserRouter as AppRouter, Route, Switch, Redirect, useLocation } from 'react-router-dom'
 
 // ** Routes & Default Routes
 import { DefaultRoute, Routes } from './routes'
@@ -23,7 +27,7 @@ import VerticalLayout from '@src/layouts/VerticalLayout'
 import HorizontalLayout from '@src/layouts/HorizontalLayout'
 
 const Router = () => {
-  // ** Hooks
+  // ** Hooks  
   const [layout, setLayout] = useLayout()
   const [transition, setTransition] = useRouterTransition()
 
@@ -231,10 +235,12 @@ const Router = () => {
           )}
         />
         {ResolveRoutes()}
-
         {/* NotFound Error page */}
         <Route path='*' component={Error} />
       </Switch>
+
+      <ModalLogoutNotification/>
+      
     </AppRouter>
   )
 }
