@@ -2,7 +2,6 @@ import { Fragment, useState, useEffect } from 'react'
 import { ArrowRight } from 'react-feather'
 import { Label, FormGroup, Row, Col, Input, Form, Button, CustomInput } from 'reactstrap'
 import AsyncSelect from 'react-select/async'
-import CardPreview from '@src/views/components/medicalRecord/CardPreview.js'
 import '@styles/base/pages/medical-records/add.scss'
 import { getData as getDataUnit } from '@src/store/units/actions/index.js'
 import { getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.js'
@@ -31,7 +30,7 @@ const GeneralInfoForm = ({ stepper, type }) => {
     })
   }, [])
 
-   const loadUnitOptions = (inputValue, callback) => {    
+  const loadUnitOptions = (inputValue, callback) => {    
     getDataUnit({
       page: 1,
       limit: 100,
