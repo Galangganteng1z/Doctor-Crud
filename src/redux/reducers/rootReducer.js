@@ -18,6 +18,7 @@ import units from '@src/store/units/reducer'
 import doctors from '@src/store/doctors/reducer'
 import patients from '@src/store/patients/reducer'
 import areas from '@src/store/areas/reducer'
+import authentication from '@src/store/authentication/reducer'
 
 const rootReducer = combineReducers({
   auth,
@@ -35,7 +36,8 @@ const rootReducer = combineReducers({
   units,
   doctors,
   patients,
-  areas
+  areas,
+  authentication
 })
 
 export default rootReducer
