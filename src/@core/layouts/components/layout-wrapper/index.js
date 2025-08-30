@@ -62,8 +62,7 @@ const LayoutWrapper = props => {
         'show-overlay': navbarStore.query.length
       })}
     >
-      <div className='content-overlay'></div>
-      <div className='header-navbar-shadow' />
+      <div className='content-overlay'></div>      
       <div
         className={classnames({
           'content-wrapper': !appLayout,
