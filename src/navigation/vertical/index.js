@@ -8,6 +8,7 @@ import dashboards from './dashboards'
 import uiElements from './ui-elements'
 import chartsAndMaps from './charts-maps'
 import medicalRecords from './medical-records'
+import profile from './profile'
 
 // ** Merge & Export
-export default [...medicalRecords, ...dashboards, ...apps, ...pages, ...uiElements, ...forms, ...tables, ...chartsAndMaps, ...others]
+export default [...profile, ...medicalRecords, ...dashboards, ...apps, ...pages, ...uiElements, ...forms, ...tables, ...chartsAndMaps, ...others]

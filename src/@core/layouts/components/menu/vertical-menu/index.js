@@ -1,5 +1,5 @@
 // ** React Imports
-import { Fragment, useState, useRef } from 'react'
+import { Fragment, useState, useRef, useEffect } from 'react'
 
 // ** Vertical Menu Items Array
 import navigation from '@src/navigation/vertical'
@@ -11,6 +11,19 @@ import PerfectScrollbar from 'react-perfect-scrollbar'
 // ** Vertical Menu Components
 import VerticalMenuHeader from './VerticalMenuHeader'
 import VerticalNavMenuItems from './VerticalNavMenuItems'
+
+import { UncontrolledDropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'reactstrap'
+import { User, LogOut } from 'react-feather'
+
+// ** Default Avatar Image
+import defaultAvatar from '@src/assets/images/portrait/small/avatar-s-11.jpg'
+
+// ** Custom Components
+import Avatar from '@components/avatar'
+
+// ** Utils
+import { isUserLoggedIn } from '@utils'
+
 
 const Sidebar = props => {
   // ** Props
@@ -48,7 +61,7 @@ const Sidebar = props => {
   }
 
   return (
-    <Fragment>
+    <Fragment>      
       <div
         className={classnames('main-menu menu-fixed menu-accordion menu-shadow', {
           expanded: menuHover || menuCollapsed === false,
@@ -86,8 +99,8 @@ const Sidebar = props => {
                   menuHover={menuHover}
                   currentActiveItem={currentActiveItem}
                 />
-              </ul>
-            </PerfectScrollbar>
+              </ul>                            
+            </PerfectScrollbar>            
           </Fragment>
         )}
       </div>
