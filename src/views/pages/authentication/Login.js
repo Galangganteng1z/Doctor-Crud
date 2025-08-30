@@ -29,7 +29,7 @@ import {
 
 import '@styles/base/pages/page-auth.scss'
 
-const ToastSuccess = ({ name, role }) => (
+const ToastSuccess = ({ name }) => (
   <Fragment>
     <div className='toastify-header'>
       <div className='title-wrapper'>
@@ -38,7 +38,7 @@ const ToastSuccess = ({ name, role }) => (
       </div>
     </div>
     <div className='toastify-body'>
-      <span>You have successfully logged in as an {role}. Now you can start to explore. Enjoy!</span>
+      <span>You have successfully logged in. Now you can start to explore. Enjoy!</span>
     </div>
   </Fragment>
 )
@@ -118,11 +118,24 @@ const Login = props => {
           subject: 'all'
         }
       ])     
+      toast.success(<ToastSuccess name={data.data.fullName} />, {
+        autoClose: 2000,
+        hideProgressBar: true,
+        closeButton: false,
+        position: "top-left" // 👈 move to the left
+      })
+
       history.push(getHomeRouteForLoggedInUser("admin"))
-      
+          
     })
     .catch(error => {
       console.error(error)
+      toast.error(<ToastError />, {
+        autoClose: 2000,
+        hideProgressBar: true,
+        closeButton: false,
+        position: "top-left" // 👈 move to the left
+      })
     })
   }
 
