@@ -12,8 +12,8 @@ import { useRouterTransition } from '@hooks/useRouterTransition'
 // ** Custom Components
 // import Spinner from '@components/spinner/Loading-spinner' // Uncomment if your require content fallback
 import LayoutWrapper from '@layouts/components/layout-wrapper'
-
 import ModalLogoutNotification from '@components/modal-logout-notification'
+import ModalFacility from '@components/modal-facility'
 
 // ** Router Components
 import { BrowserRouter as AppRouter, Route, Switch, Redirect, useLocation } from 'react-router-dom'
@@ -238,9 +238,8 @@ const Router = () => {
         {/* NotFound Error page */}
         <Route path='*' component={Error} />
       </Switch>
-
       <ModalLogoutNotification/>
-      
+      <ModalFacility/>    
     </AppRouter>
   )
 }

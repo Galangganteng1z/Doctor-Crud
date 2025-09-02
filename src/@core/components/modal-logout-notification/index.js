@@ -16,8 +16,7 @@ export const ModalLogoutNotification = () => {
         >
         <ModalHeader>Session is Expired</ModalHeader>
         <ModalBody>
-            Tart lemon drops macaroon oat cake chocolate toffee chocolate bar icing. Pudding jelly beans carrot cake
-            pastry gummies cheesecake lollipop. I love cookie lollipop cake I love sweet gummi bears cupcake dessert.
+            Your session is expired, we will log you out. But don't worry, you can re-login, see you!
         </ModalBody>
         <ModalFooter>
             <Button color='dark' onClick={() => { window.location.href = '/login' }}>

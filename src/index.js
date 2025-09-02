@@ -13,6 +13,7 @@ import { AbilityContext } from './utility/context/Can'
 import { ThemeContext } from './utility/context/ThemeColors'
 import { IntlProviderWrapper } from './utility/context/Internationalization'
 import { AuthProvider, useAuth } from './utility/context/AuthContext'
+import { FacilityProvider } from './utility/context/FacilityContext'
 
 // ** Spinner (Splash Screen)
 import Spinner from './@core/components/spinner/Fallback-spinner'
@@ -57,10 +58,12 @@ ReactDOM.render(
       <AbilityContext.Provider value={ability}>
         <ThemeContext>
           <AuthProvider>
-            <IntlProviderWrapper>
-              <LazyApp />
-              <ToastContainer newestOnTop />
-            </IntlProviderWrapper>
+            <FacilityProvider>
+              <IntlProviderWrapper>
+                <LazyApp />
+                <ToastContainer newestOnTop />
+              </IntlProviderWrapper>
+            </FacilityProvider>
           </AuthProvider>
         </ThemeContext>
       </AbilityContext.Provider>

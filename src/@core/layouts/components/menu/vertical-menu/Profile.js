@@ -47,7 +47,8 @@ const Profile = () => {
   return (
     <li
       className={classnames({
-        'nav-item': true,
+        'navigation-header': false,
+        'nav-item': false,
         'pl-2': true,
         'pt-2': false,
         'pb-2': false

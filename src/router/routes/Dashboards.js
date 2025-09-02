@@ -3,6 +3,11 @@ import { lazy } from 'react'
 const DashboardRoutes = [
   // Dashboards
   {
+    path: '/dashboard',
+    component: lazy(() => import('../../views/dashboard/clinico')),
+    exact: true
+  },
+  {
     path: '/dashboard/analytics',
     component: lazy(() => import('../../views/dashboard/analytics'))
   },

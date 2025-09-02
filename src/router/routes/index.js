@@ -9,16 +9,18 @@ import UiElementRoutes from './UiElements'
 import ExtensionsRoutes from './Extensions'
 import PageLayoutsRoutes from './PageLayouts'
 import MedicalRecords from './MedicalRecords'
+import Facilities from './Facilities'
 
 // ** Document title
 const TemplateTitle = '%s - Vuexy React Admin Template'
 
 // ** Default Route
-const DefaultRoute = '/dashboard/ecommerce'
+const DefaultRoute = '/dashboard'
 
 // ** Merge Routes
 const Routes = [
   ...MedicalRecords,
+  ...Facilities,
   ...DashboardRoutes,
   ...AppRoutes,
   ...PagesRoutes,

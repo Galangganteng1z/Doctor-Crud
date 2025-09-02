@@ -152,6 +152,23 @@ const VerticalLayout = props => {
       ) : null}
 
      
+      {/* <Navbar
+        expand='lg'
+        light={skin !== 'dark'}
+        dark={skin === 'dark' || bgColorCondition}
+        color={bgColorCondition ? navbarColor : undefined}
+        className={classnames(
+          `header-navbar navbar align-items-center ${navbarClasses[navbarType] || 'floating-nav'} navbar-shadow`
+        )}
+      >
+        <div className='navbar-container d-flex content'>
+          {navbar ? (
+            navbar({ setMenuVisibility, skin, setSkin })
+          ) : (
+            <NavbarComponent setMenuVisibility={setMenuVisibility} skin={skin} setSkin={setSkin} />
+          )}
+        </div>
+      </Navbar> */}
       {children}
 
       {/* Vertical Nav Menu Overlay */}
