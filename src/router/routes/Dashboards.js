@@ -15,6 +15,16 @@ const DashboardRoutes = [
     path: '/dashboard/ecommerce',
     component: lazy(() => import('../../views/dashboard/ecommerce')),
     exact: true
+  },
+  // New Patient
+  {
+    path: '/dashboard/patient/new',
+    component: lazy(() => import('../../views/dashboard/patients/FormPasienLengkap'))
+  },
+  // List Patient
+  {
+    path: '/dashboard/patient/list',
+    component: lazy(() => import('../../views/dashboard/patients/ListPasienLengkap'))
   }
 ]
 

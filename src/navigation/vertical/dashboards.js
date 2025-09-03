@@ -1,4 +1,4 @@
-import { Home, Circle } from 'react-feather'
+import { Home, Circle, Users } from 'react-feather'
 
 export default [
   {
@@ -22,6 +22,25 @@ export default [
         title: 'eCommerce',
         icon: <Circle size={12} />,
         navLink: '/dashboard/ecommerce'
+      },
+      {
+        id: 'patient',
+        title: 'Patient',
+        icon: <Users size={20} />,
+        children: [
+          {
+            id: 'new-patient',
+            title: 'New',
+            icon: <Circle size={12} />,
+            navLink: '/dashboard/patient/new'
+          },
+          {
+            id: 'list-patient',
+            title: 'List',
+            icon: <Circle size={12} />,
+            navLink: '/dashboard/patient/list'
+          }
+        ]
       }
     ]
   }
