@@ -12,6 +12,8 @@ import { ToastContainer } from 'react-toastify'
 import { AbilityContext } from './utility/context/Can'
 import { ThemeContext } from './utility/context/ThemeColors'
 import { IntlProviderWrapper } from './utility/context/Internationalization'
+import { AuthProvider, useAuth } from './utility/context/AuthContext'
+import { FacilityProvider } from './utility/context/FacilityContext'
 
 // ** Spinner (Splash Screen)
 import Spinner from './@core/components/spinner/Fallback-spinner'
@@ -41,6 +43,12 @@ import './assets/scss/style.scss'
 // ** Service Worker
 import * as serviceWorker from './serviceWorker'
 
+import { Buffer } from 'buffer'
+import process from 'process'
+
+window.Buffer = Buffer
+window.process = process
+
 // ** Lazy load app
 const LazyApp = lazy(() => import('./App'))
 
@@ -49,10 +57,14 @@ ReactDOM.render(
     <Suspense fallback={<Spinner />}>
       <AbilityContext.Provider value={ability}>
         <ThemeContext>
-          <IntlProviderWrapper>
-            <LazyApp />
-            <ToastContainer newestOnTop />
-          </IntlProviderWrapper>
+          <AuthProvider>
+            <FacilityProvider>
+              <IntlProviderWrapper>
+                <LazyApp />
+                <ToastContainer newestOnTop />
+              </IntlProviderWrapper>
+            </FacilityProvider>
+          </AuthProvider>
         </ThemeContext>
       </AbilityContext.Provider>
     </Suspense>

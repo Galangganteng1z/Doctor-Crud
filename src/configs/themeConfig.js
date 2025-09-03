@@ -3,7 +3,7 @@
 //Template config options
 const themeConfig = {
   app: {
-    appName: 'Vuexy',
+    appName: 'Clinico',
     appLogoImage: require('@src/assets/images/logo/logo.svg').default
   },
   layout: {
@@ -14,7 +14,7 @@ const themeConfig = {
     contentWidth: 'full', // full, boxed
     menu: {
       isHidden: false,
-      isCollapsed: false
+      isCollapsed: true
     },
     navbar: {
       // ? For horizontal menu, navbar type will work for navMenu type

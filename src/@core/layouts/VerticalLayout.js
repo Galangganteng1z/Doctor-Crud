@@ -151,7 +151,8 @@ const VerticalLayout = props => {
         />
       ) : null}
 
-      <Navbar
+     
+      {/* <Navbar
         expand='lg'
         light={skin !== 'dark'}
         dark={skin === 'dark' || bgColorCondition}
@@ -167,7 +168,7 @@ const VerticalLayout = props => {
             <NavbarComponent setMenuVisibility={setMenuVisibility} skin={skin} setSkin={setSkin} />
           )}
         </div>
-      </Navbar>
+      </Navbar> */}
       {children}
 
       {/* Vertical Nav Menu Overlay */}

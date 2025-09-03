@@ -514,6 +514,27 @@ $search-bar-height: 48px;
     }
   }
 }
+
+.ecommerce-card {
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 25px 0 rgba($black, 0.25);
+  }
+
+  // ratings
+  .item-rating {
+    ul {
+      margin-bottom: 0;
+    }
+    svg,
+    i {
+      height: 1.143rem;
+      width: 1.143rem;
+      font-size: 1.143rem;
+    }
+  }
+}
+
 // Media queries to change grid columns in different Screens and to hide search results below 768px
 @include media-breakpoint-down(lg) {
   .ecommerce-application {

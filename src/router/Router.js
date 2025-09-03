@@ -1,18 +1,22 @@
 // ** React Imports
 import { Suspense, useContext, lazy } from 'react'
+import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap'
 
 // ** Utils
 import { isUserLoggedIn } from '@utils'
 import { useLayout } from '@hooks/useLayout'
 import { AbilityContext } from '@src/utility/context/Can'
+import { useAuth } from '@src/utility/context/AuthContext'
 import { useRouterTransition } from '@hooks/useRouterTransition'
 
 // ** Custom Components
 // import Spinner from '@components/spinner/Loading-spinner' // Uncomment if your require content fallback
 import LayoutWrapper from '@layouts/components/layout-wrapper'
+import ModalLogoutNotification from '@components/modal-logout-notification'
+import ModalFacility from '@components/modal-facility'
 
 // ** Router Components
-import { BrowserRouter as AppRouter, Route, Switch, Redirect } from 'react-router-dom'
+import { BrowserRouter as AppRouter, Route, Switch, Redirect, useLocation } from 'react-router-dom'
 
 // ** Routes & Default Routes
 import { DefaultRoute, Routes } from './routes'
@@ -23,7 +27,7 @@ import VerticalLayout from '@src/layouts/VerticalLayout'
 import HorizontalLayout from '@src/layouts/HorizontalLayout'
 
 const Router = () => {
-  // ** Hooks
+  // ** Hooks  
   const [layout, setLayout] = useLayout()
   const [transition, setTransition] = useRouterTransition()
 
@@ -58,6 +62,7 @@ const Router = () => {
   }
 
   const NotAuthorized = lazy(() => import('@src/views/pages/misc/NotAuthorized'))
+  const GoogleAuth = lazy(() => import('@src/views/pages/google/GoogleAuth'))
 
   // ** Init Error Component
   const Error = lazy(() => import('@src/views/pages/misc/Error'))
@@ -75,6 +80,17 @@ const Router = () => {
       resource = route.meta.resource ? route.meta.resource : null
     }
 
+
+    console.log('isUserLoggedIn() :::')
+    console.log(isUserLoggedIn())
+    console.log(!isUserLoggedIn())
+    console.log('route.meta')
+    console.log(route.meta)
+    console.log('action')
+    console.log(action || 'read')
+    console.log('resource')
+    console.log(resource)
+
     if (
       (!isUserLoggedIn() && route.meta === undefined) ||
       (!isUserLoggedIn() && route.meta && !route.meta.authRoute && !route.meta.publicRoute)
@@ -85,15 +101,20 @@ const Router = () => {
        ** If user is not Logged in & route.meta.authRoute, !route.meta.publicRoute are undefined
        ** Then redirect user to login
        */
+      console.log("STEP 1")
 
       return <Redirect to='/login' />
     } else if (route.meta && route.meta.authRoute && isUserLoggedIn()) {
+      console.log("STEP 2")
       // ** If route has meta and authRole and user is Logged in then redirect user to home page (DefaultRoute)
       return <Redirect to='/' />
     } else if (isUserLoggedIn() && !ability.can(action || 'read', resource)) {
-      // ** If user is Logged in and doesn't have ability to visit the page redirect the user to Not Authorized
+      console.log("STEP 3")
+      // ** If user is Logged in and doesn't have ability to visit the page redirect the user to Not Authorized     
       return <Redirect to='/misc/not-authorized' />
+      // return <route.component {...props} />
     } else {
+      console.log("STEP 4")
       // ** If none of the above render component
       return <route.component {...props} />
     }
@@ -204,11 +225,21 @@ const Router = () => {
             </Layouts.BlankLayout>
           )}
         />
+        <Route
+          exact
+          path='/google/auth/api'
+          render={props => (
+            <Layouts.BlankLayout>
+              <GoogleAuth />
+            </Layouts.BlankLayout>
+          )}
+        />
         {ResolveRoutes()}
-
         {/* NotFound Error page */}
         <Route path='*' component={Error} />
       </Switch>
+      <ModalLogoutNotification/>
+      <ModalFacility/>    
     </AppRouter>
   )
 }

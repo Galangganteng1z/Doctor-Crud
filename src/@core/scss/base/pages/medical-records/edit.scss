@@ -1,0 +1,17 @@
+.bs-stepper-header {
+    .step-trigger:hover {
+        .bs-stepper-box {
+            background-color: #9a93eb !important;
+            color: #ffffff !important;
+            box-shadow: 0 3px 6px 0 rgba(115, 103, 240, 0.4);
+        }
+
+        .bs-stepper-title {
+            color: #9a93eb !important;
+        }
+    }
+}
+
+.step-trigger {
+    padding: 0.1rem 0 !important;
+}

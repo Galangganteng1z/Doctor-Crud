@@ -59,7 +59,7 @@ const LoginV1 = () => {
                   </g>
                 </g>
               </svg>
-              <h2 className='brand-text text-primary ml-1'>Vuexy</h2>
+              <h2 className='brand-text text-primary ml-1'>Clinico</h2>
             </Link>
             <CardTitle tag='h4' className='mb-1'>
               Welcome to Vuexy! 👋
@@ -91,7 +91,7 @@ const LoginV1 = () => {
               </Button.Ripple>
             </Form>
             <p className='text-center mt-2'>
-              <span className='mr-25'>New on our platform?</span>
+              <span className='mr-25'>New on our platform (2)?</span>
               <Link to='/pages/register-v1'>
                 <span>Create an account</span>
               </Link>

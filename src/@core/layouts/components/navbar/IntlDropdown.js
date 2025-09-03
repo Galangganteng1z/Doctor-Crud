@@ -15,9 +15,7 @@ const IntlDropdown = () => {
   // ** Vars
   const langObj = {
     en: 'English',
-    de: 'German',
-    fr: 'French',
-    pt: 'Portuguese'
+    id: 'Indonesia'
   }
 
   // ** Function to switch Language
@@ -41,18 +39,10 @@ const IntlDropdown = () => {
           <ReactCountryFlag className='country-flag' countryCode='us' svg />
           <span className='ml-1'>English</span>
         </DropdownItem>
-        <DropdownItem href='/' tag='a' onClick={e => handleLangUpdate(e, 'fr')}>
-          <ReactCountryFlag className='country-flag' countryCode='fr' svg />
-          <span className='ml-1'>French</span>
-        </DropdownItem>
-        <DropdownItem href='/' tag='a' onClick={e => handleLangUpdate(e, 'de')}>
-          <ReactCountryFlag className='country-flag' countryCode='de' svg />
-          <span className='ml-1'>German</span>
-        </DropdownItem>
-        <DropdownItem href='/' tag='a' onClick={e => handleLangUpdate(e, 'pt')}>
-          <ReactCountryFlag className='country-flag' countryCode='pt' svg />
-          <span className='ml-1'>Portuguese</span>
-        </DropdownItem>
+        <DropdownItem href='/' tag='a' onClick={e => handleLangUpdate(e, 'id')}>
+          <ReactCountryFlag className='country-flag' countryCode='id' svg />
+          <span className='ml-1'>Indoensia</span>
+        </DropdownItem>        
       </DropdownMenu>
     </UncontrolledDropdown>
   )

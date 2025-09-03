@@ -63,7 +63,7 @@ const LoginV2 = () => {
               </g>
             </g>
           </svg>
-          <h2 className='brand-text text-primary ml-1'>Vuexy</h2>
+          <h2 className='brand-text text-primary ml-1'>Clinico</h2>
         </Link>
         <Col className='d-none d-lg-flex align-items-center p-5' lg='8' sm='12'>
           <div className='w-100 d-lg-flex align-items-center justify-content-center px-5'>
@@ -102,7 +102,7 @@ const LoginV2 = () => {
               </Button.Ripple>
             </Form>
             <p className='text-center mt-2'>
-              <span className='mr-25'>New on our platform?</span>
+              <span className='mr-25'>New on our platform (3)?</span>
               <Link to='/pages/register-v2'>
                 <span>Create an account</span>
               </Link>

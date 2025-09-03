@@ -29,10 +29,7 @@ const ThemeNavbar = props => {
   }
 
   return (
-    <Fragment>
-      <div className='bookmark-wrapper d-flex align-items-center'>
-        <NavbarBookmarks setMenuVisibility={setMenuVisibility} />
-      </div>
+    <Fragment>     
       <ul className='nav navbar-nav align-items-center ml-auto'>
         <IntlDropdown />
         <NavItem className='d-none d-lg-block'>
@@ -40,9 +37,7 @@ const ThemeNavbar = props => {
             <ThemeToggler />
           </NavLink>
         </NavItem>
-        <NavbarSearch />
-        <CartDropdown />
-        <NotificationDropdown />
+        <NavbarSearch />        
         <UserDropdown />
       </ul>
     </Fragment>

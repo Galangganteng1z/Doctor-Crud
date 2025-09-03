@@ -5,6 +5,7 @@ import { useContext } from 'react'
 import VerticalNavMenuLink from './VerticalNavMenuLink'
 import VerticalNavMenuGroup from './VerticalNavMenuGroup'
 import VerticalNavMenuSectionHeader from './VerticalNavMenuSectionHeader'
+import Profile from './Profile'
 
 // ** Ability Context
 import { AbilityContext } from '@src/utility/context/Can'
@@ -24,7 +25,8 @@ const VerticalMenuNavItems = props => {
   const Components = {
     VerticalNavMenuSectionHeader,
     VerticalNavMenuGroup,
-    VerticalNavMenuLink
+    VerticalNavMenuLink,
+    Profile
   }
 
   // ** Render Nav Menu Items

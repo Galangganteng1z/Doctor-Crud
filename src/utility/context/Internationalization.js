@@ -9,19 +9,22 @@ import messagesEn from '@assets/data/locales/en.json'
 import messagesDe from '@assets/data/locales/de.json'
 import messagesFr from '@assets/data/locales/fr.json'
 import messagesPt from '@assets/data/locales/pt.json'
+import messagesId from '@assets/data/locales/id.json'
 
 // ** User Language Data
 import userMessagesEn from '@src/assets/data/locales/en.json'
 import userMessagesDe from '@src/assets/data/locales/de.json'
 import userMessagesFr from '@src/assets/data/locales/fr.json'
 import userMessagesPt from '@src/assets/data/locales/pt.json'
+import userMessagesId from '@src/assets/data/locales/id.json'
 
 // ** Menu msg obj
 const menuMessages = {
   en: { ...messagesEn, ...userMessagesEn },
   de: { ...messagesDe, ...userMessagesDe },
   fr: { ...messagesFr, ...userMessagesFr },
-  pt: { ...messagesPt, ...userMessagesPt }
+  pt: { ...messagesPt, ...userMessagesPt },
+  id: { ...messagesId, ...userMessagesId }
 }
 
 // ** Create Context

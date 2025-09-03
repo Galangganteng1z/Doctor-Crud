@@ -36,7 +36,7 @@ const CardContentTypes = () => {
               <CardTitle tag='h4'>Card Title</CardTitle>
               <CardSubtitle className='text-muted mb-1'>Support card subtitle</CardSubtitle>
               <CardText>
-                Some quick example text to build on the card title and make up the bulk of the card's content.
+                1Some quick example text to build on the card title and make up the bulk of the card's content.
               </CardText>
               <CardLink href='/' onClick={e => e.preventDefault()}>
                 Card Link
@@ -61,7 +61,7 @@ const CardContentTypes = () => {
             <img className='img-fluid' src={img1} alt='Card cap' />
             <CardBody>
               <CardText>
-                Some quick example text to build on the card title and make up the bulk of the card's content.
+                1Some quick example text to build on the card title and make up the bulk of the card's content.
               </CardText>
               <CardText>
                 Cookie topping caramels jujubes gingerbread. Lollipop apple pie cupcake candy canes cookie ice cream.

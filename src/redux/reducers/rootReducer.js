@@ -13,6 +13,13 @@ import invoice from '@src/views/apps/invoice/store/reducer'
 import calendar from '@src/views/apps/calendar/store/reducer'
 import ecommerce from '@src/views/apps/ecommerce/store/reducer'
 import dataTables from '@src/views/tables/data-tables/store/reducer'
+import medicalRecords from '@src/store/medical-records/reducer'
+import units from '@src/store/units/reducer'
+import doctors from '@src/store/doctors/reducer'
+import patients from '@src/store/patients/reducer'
+import areas from '@src/store/areas/reducer'
+import authentication from '@src/store/authentication/reducer'
+import facilities from '@src/store/facilities/reducer'
 
 const rootReducer = combineReducers({
   auth,
@@ -25,7 +32,14 @@ const rootReducer = combineReducers({
   invoice,
   calendar,
   ecommerce,
-  dataTables
+  dataTables,
+  medicalRecords,  
+  units,
+  doctors,
+  patients,
+  areas,
+  authentication,
+  facilities
 })
 
 export default rootReducer
