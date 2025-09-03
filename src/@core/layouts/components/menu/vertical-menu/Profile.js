@@ -19,11 +19,12 @@ import defaultAvatar from '@src/assets/images/portrait/small/avatar-s-11.jpg'
 // ** Store & Actions
 import { useDispatch } from 'react-redux'
 import { handleLogout } from '@store/actions/auth'
+import { useAuth } from '@src/utility/context/AuthContext'
 
 const Profile = () => {
   // ** Store Vars
   const dispatch = useDispatch()
-
+  const { user } = useAuth()
 
   // ** State
   const [userData, setUserData] = useState(null)
@@ -33,7 +34,6 @@ const Profile = () => {
   //** ComponentDidMount
   useEffect(() => {
     if (isUserLoggedIn() !== null) {
-      setUserData(JSON.parse(localStorage.getItem('userData')))      
       setCurrentFacility(JSON.parse(localStorage.getItem('currentFacility')))
     }
   }, [])
@@ -65,7 +65,7 @@ const Profile = () => {
       >
         <Avatar img={userAvatar} imgHeight='40' imgWidth='40' status='online' />
         <div className="profile-info d-flex flex-column ml-2">
-          <span className="fw-bold">{userData?.fullName}</span>
+          <span className="fw-bold">{user?.name}</span>
           <small className="text-muted pr-1">{currentFacility?.name}</small>
         </div>
       </DropdownToggle>

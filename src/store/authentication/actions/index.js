@@ -84,3 +84,47 @@ export const resetPassword = data => {
         })
     }
 }
+
+export const updateProfile = ({ data }) => {        
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.put(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/accounts`, data, {                       
+            headers: {
+                Authorization: authToken
+            }            
+        }).then(response => {              
+            dispatch({
+                type: 'SUCCESS_UPDATE_PROFILE'            
+            })         
+        }).catch(error => {  
+            dispatch({
+                type: 'FAILED_UPDATE_PROFILE'            
+            })                        
+        })
+    }
+}
+
+export const getProfile = () => {        
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.get(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/accounts`, {                       
+            headers: {
+                Authorization: authToken
+            }            
+        }).then(response => {             
+            dispatch({
+                type: 'SUCCESS_GET_PROFILE',
+                account: response.data.data          
+            })
+            return response.data.data 
+        }).catch(error => {  
+            dispatch({
+                type: 'FAILED_GET_PROFILE'            
+            })                        
+        })
+    }
+}

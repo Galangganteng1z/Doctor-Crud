@@ -15,15 +15,9 @@ const Tabs = ({ activeTab, toggleTab }) => {
           <Lock size={18} className='mr-1' />
           <span className='font-weight-bold'>Change Password</span>
         </NavLink>
-      </NavItem>
+      </NavItem>      
       <NavItem>
         <NavLink active={activeTab === '3'} onClick={() => toggleTab('3')}>
-          <Info size={18} className='mr-1' />
-          <span className='font-weight-bold'>Information</span>
-        </NavLink>
-      </NavItem>    
-      <NavItem>
-        <NavLink active={activeTab === '4'} onClick={() => toggleTab('4')}>
           <Home size={18} className='mr-1' />
           <span className='font-weight-bold'>Facilities</span>
         </NavLink>

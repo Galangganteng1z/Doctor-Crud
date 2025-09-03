@@ -11,7 +11,10 @@ const initialState = {
   notifySuccessForgotPassword: null,
   notifyFailedForgotPassword: null,
   notifySuccessResetPassword: null,
-  notifyFailedResetPassword: null        
+  notifyFailedResetPassword: null,
+  notifySuccessUpdateProfile: null,
+  notifyFailedUpdateProfile: null,
+  account: null
 }
 
 const AuthReducer = (state = initialState, action) => {
@@ -89,6 +92,29 @@ const AuthReducer = (state = initialState, action) => {
         notifySuccessResetPassword: null,
         notifyFailedResetPassword: null        
       }
+    case 'SUCCESS_UPDATE_PROFILE':
+      return { 
+        ...state,
+        notifySuccessUpdateProfile: true
+      }
+    case 'FAILED_UPDATE_PROFILE':
+      return { 
+        ...state,
+        notifyFailedUpdateProfile: true
+      }
+    case 'CLEAR_UPDATE_PROFILE':
+      return { 
+        ...state,
+        notifySuccessUpdateProfile: null,
+        notifyFailedUpdateProfile: null
+      }
+    case 'SUCCESS_GET_PROFILE':
+      return {
+        ...state,
+        account: action.account
+      }
+    case 'FAILED_GET_PROFILE':
+      return state
     default:
       return state
   }
