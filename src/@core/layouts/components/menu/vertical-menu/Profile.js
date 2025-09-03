@@ -28,11 +28,13 @@ const Profile = () => {
   // ** State
   const [userData, setUserData] = useState(null)
   const [isOpen, setIsOpen] = useState(false)
+  const [currentFacility, setCurrentFacility] = useState(null)
 
   //** ComponentDidMount
   useEffect(() => {
     if (isUserLoggedIn() !== null) {
-      setUserData(JSON.parse(localStorage.getItem('userData')))
+      setUserData(JSON.parse(localStorage.getItem('userData')))      
+      setCurrentFacility(JSON.parse(localStorage.getItem('currentFacility')))
     }
   }, [])
 
@@ -62,9 +64,9 @@ const Profile = () => {
         style={{ position: 'relative', zIndex: 1050 }}
       >
         <Avatar img={userAvatar} imgHeight='40' imgWidth='40' status='online' />
-        <div className="profile-info d-flex flex-column ml-1">
+        <div className="profile-info d-flex flex-column ml-2">
           <span className="fw-bold">{userData?.fullName}</span>
-          <small className="text-muted">{userData?.email}</small>
+          <small className="text-muted pr-1">{currentFacility?.name}</small>
         </div>
       </DropdownToggle>
 

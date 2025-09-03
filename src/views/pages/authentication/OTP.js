@@ -83,27 +83,13 @@ export const OTPForm = () => {
 
   useEffect(() => {
     if (storeAuthentication.notifySuccessRegisterVerifyOTP) {
-      // Assign Token
-      const accessToken = storeAuthentication.userData.accessToken
-      const refreshToken = storeAuthentication.userData.refreshToken        
-      const dataPass = {
-        id: 1,
-        fullName: storeAuthentication.userData.name,
-        username: storeAuthentication.userData.name,
-        avatar: "/static/media/avatar-s-11.1d46cc62.jpg",
+      // Handle Login
+      const dataPass = {        
+        accessToken: storeAuthentication.userData.accessToken,
+        refreshToken: storeAuthentication.userData.refreshToken,
+        name: storeAuthentication.userData.name,
         email: storeAuthentication.userData.email,
-        role: "admin",
-        ability: [
-            {
-                action: "manage",
-                subject: "all"
-            }
-        ],
-        extras: {
-            eCommerceCartItemsCount: 5
-        },
-        accessToken,
-        refreshToken
+        picture: storeAuthentication.userData.picture
       }
       const handleData = handleLogin(dataPass)      
       dispatch(handleData)      
@@ -112,7 +98,8 @@ export const OTPForm = () => {
           action: 'manage',
           subject: 'all'
         }
-      ])                
+      ])
+
       // Show toast
       toast.success(<SuccessVerifyOTP />, { hideProgressBar: true })
       dispatch({ type: 'CLEAR_REGISTER_OTP_VERIFY' })
