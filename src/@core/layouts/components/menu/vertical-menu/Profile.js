@@ -72,7 +72,7 @@ const Profile = () => {
 
       {/* 👇 render outside the sidebar */}
       <DropdownMenu container="body">
-        <DropdownItem className="w-200 d-flex align-items-center" tag={Link} to='/pages/profile'>
+        <DropdownItem className="w-200 d-flex align-items-center" tag={Link} to='/account-settings'>
           <User size={20} />
           <span className="align-middle pl-0">Go To Profile</span>
         </DropdownItem>
