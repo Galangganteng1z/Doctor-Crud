@@ -109,8 +109,6 @@ export const updateProfile = ({ data }) => {
 export const getProfile = () => {
     const accessToken = localStorage.getItem('accessToken')
     const authToken = `Bearer ${accessToken}`
-
-    console.log(`GET PROFILE ${accessToken}`)
   
     return async (dispatch) => {
       try {
@@ -126,6 +124,29 @@ export const getProfile = () => {
         return response.data.data   // ✅ return so .then() works
       } catch (error) {
         dispatch({ type: 'FAILED_GET_PROFILE' })
+        throw error
+      }
+    }
+}
+  
+
+export const updatePassword = ({ data }) => {
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`
+  
+    return async (dispatch) => {
+      try {
+        const response = await axios.put(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/auth/password`, data, {
+          headers: { Authorization: authToken }
+        })
+  
+        dispatch({
+          type: 'SUCCESS_UPDATE_PASSWORD'       
+        })
+  
+        return response.data.data   // ✅ return so .then() works
+      } catch (error) {
+        dispatch({ type: 'FAILED_UPDATE_PASSWORD' })
         throw error
       }
     }

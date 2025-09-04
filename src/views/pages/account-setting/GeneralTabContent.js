@@ -1,13 +1,31 @@
 import { Fragment, useState, useEffect } from 'react'
 import { Button, Media, Label, Row, Col, Input, FormGroup, Form } from 'reactstrap'
 import { updateProfile } from '@src/store/authentication/actions/index.js'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { toast } from 'react-toastify'
+import { ToastSuccess } from '@components/toast'
 
 const GeneralTabs = ({ data }) => {  
   const dispatch = useDispatch()
   const [avatar, setAvatar] = useState('/static/media/avatar-s-11.1d46cc62.jpg')
   const [name, setName] = useState('')
+  const authentication = useSelector(state => state.authentication)
   
+  useEffect(() => {
+    if (authentication.notifySuccessUpdateProfile) {
+      toast.success(<ToastSuccess 
+        title='Success Update Profile'
+        message='You have successfully update your profile!'
+      />, {
+        autoClose: 2000,
+        hideProgressBar: true,
+        closeButton: false,
+        position: "top-right"
+      })
+
+      dispatch({ type: 'CLEAR_UPDATE_PROFILE' })
+    }
+  }, [authentication.notifySuccessUpdateProfile])
   
   useEffect(() => {
     if (data?.name) {

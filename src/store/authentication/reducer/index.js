@@ -14,6 +14,8 @@ const initialState = {
   notifyFailedResetPassword: null,
   notifySuccessUpdateProfile: null,
   notifyFailedUpdateProfile: null,
+  notifySuccessUpdatePassword: null,
+  notifyFailedUpdatePassword: null,
   account: null
 }
 
@@ -115,6 +117,23 @@ const AuthReducer = (state = initialState, action) => {
       }
     case 'FAILED_GET_PROFILE':
       return state
+      
+    case 'SUCCESS_UPDATE_PASSWORD':
+      return { 
+        ...state,
+        notifySuccessUpdatePassword: true
+      }
+    case 'FAILED_UPDATE_PASSWORD':
+      return { 
+        ...state,
+        notifyFailedUpdatePassword: true
+      }
+    case 'CLEAR_UPDATE_PASSWORD':
+        return { 
+          ...state,
+          notifySuccessUpdatePassword: null,
+          notifyFailedUpdatePassword: null
+        }
     default:
       return state
   }

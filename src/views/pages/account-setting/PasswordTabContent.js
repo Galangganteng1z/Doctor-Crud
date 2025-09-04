@@ -1,25 +1,55 @@
+import { useEffect } from 'react'
 import * as yup from 'yup'
 import classnames from 'classnames'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Form, FormGroup, Row, Col, Button } from 'reactstrap'
 import InputPasswordToggle from '@components/input-password-toggle'
+import { updatePassword } from '@src/store/authentication/actions/index.js'
+import { useSelector, useDispatch } from 'react-redux'
+import { toast } from 'react-toastify'
+import { ToastSuccess } from '@components/toast'
 
 const PasswordTabContent = () => {
-  const SignupSchema = yup.object().shape({
-    'old-password': yup.string().required(),
-    'new-password': yup.string().required(),
-    'retype-new-password': yup
+  const dispatch = useDispatch()
+  const authentication = useSelector(state => state.authentication)
+    
+  useEffect(() => {
+    if (authentication.notifySuccessUpdatePassword) {
+      toast.success(<ToastSuccess 
+        title='Success Update Password'
+        message='You have successfully update your password!'
+      />, {
+        autoClose: 2000,
+        hideProgressBar: true,
+        closeButton: false,
+        position: "top-right"
+      })
+
+      dispatch({ type: 'CLEAR_UPDATE_PASSWORD' })
+    }
+  }, [authentication.notifySuccessUpdatePassword])
+  
+  const ResetPasswordSchema = yup.object().shape({
+    oldPassword: yup.string(),
+    newPassword: yup.string().min(8).required(),
+    retypeNewPassword: yup
       .string()
       .required()
-      .oneOf([yup.ref(`new-password`), null], 'Passwords must match')
+      .oneOf([yup.ref(`newPassword`), null], 'Passwords must match')
   })
 
   const { register, errors, handleSubmit, trigger } = useForm({
-    resolver: yupResolver(SignupSchema)
+    resolver: yupResolver(ResetPasswordSchema)
   })
 
-  const onSubmit = () => trigger()
+  const onSubmit = data => {
+    console.log(data)
+    dispatch(updatePassword({ data : {
+      oldPassword: data.oldPassword,
+      newPassword: data.newPassword
+    }}))    
+  }
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
@@ -28,11 +58,11 @@ const PasswordTabContent = () => {
           <FormGroup>
             <InputPasswordToggle
               label='Old Password'
-              htmlFor='old-password'
-              name='old-password'
+              htmlFor='oldPassword'
+              name='oldPassword'
               innerRef={register({ required: true })}
               className={classnames('input-group-merge', {
-                'is-invalid': errors['old-password']
+                'is-invalid': errors['oldPassword']
               })}
             />
           </FormGroup>
@@ -43,11 +73,11 @@ const PasswordTabContent = () => {
           <FormGroup>
             <InputPasswordToggle
               label='New Password'
-              htmlFor='new-password'
-              name='new-password'
+              htmlFor='newPassword'
+              name='newPassword'
               innerRef={register({ required: true })}
               className={classnames('input-group-merge', {
-                'is-invalid': errors['new-password']
+                'is-invalid': errors['newPassword']
               })}
             />
           </FormGroup>
@@ -56,11 +86,11 @@ const PasswordTabContent = () => {
           <FormGroup>
             <InputPasswordToggle
               label='Retype New Password'
-              htmlFor='retype-new-password'
-              name='retype-new-password'
+              htmlFor='retypeNewPassword'
+              name='retypeNewPassword'
               innerRef={register({ required: true })}
               className={classnames('input-group-merge', {
-                'is-invalid': errors['retype-new-password']
+                'is-invalid': errors['retypeNewPassword']
               })}
             />
           </FormGroup>
