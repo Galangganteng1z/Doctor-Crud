@@ -111,7 +111,9 @@ const Login = props => {
         position: "top-left" // 👈 move to the left
       })
 
-      history.push(getHomeRouteForLoggedInUser("admin"))
+      setTimeout(() => {
+        window.location.href = '/dashboard'
+      }, 500)    
           
     })
     .catch(error => {

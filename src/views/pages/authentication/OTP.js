@@ -103,7 +103,10 @@ export const OTPForm = () => {
       // Show toast
       toast.success(<SuccessVerifyOTP />, { hideProgressBar: true })
       dispatch({ type: 'CLEAR_REGISTER_OTP_VERIFY' })
-      history.push('/')
+      
+      setTimeout(() => {
+        window.location.href = '/dashboard'
+      }, 500)    
     }
   }, [storeAuthentication.notifySuccessRegisterVerifyOTP])
 

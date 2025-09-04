@@ -106,25 +106,28 @@ export const updateProfile = ({ data }) => {
     }
 }
 
-export const getProfile = () => {        
+export const getProfile = () => {
     const accessToken = localStorage.getItem('accessToken')
-    const authToken = `Bearer ${accessToken}`    
+    const authToken = `Bearer ${accessToken}`
 
-    return async dispatch => {
-        await axios.get(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/accounts`, {                       
-            headers: {
-                Authorization: authToken
-            }            
-        }).then(response => {             
-            dispatch({
-                type: 'SUCCESS_GET_PROFILE',
-                account: response.data.data          
-            })
-            return response.data.data 
-        }).catch(error => {  
-            dispatch({
-                type: 'FAILED_GET_PROFILE'            
-            })                        
+    console.log(`GET PROFILE ${accessToken}`)
+  
+    return async (dispatch) => {
+      try {
+        const response = await axios.get(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/accounts`, {
+          headers: { Authorization: authToken }
         })
+  
+        dispatch({
+          type: 'SUCCESS_GET_PROFILE',
+          account: response.data.data
+        })
+  
+        return response.data.data   // ✅ return so .then() works
+      } catch (error) {
+        dispatch({ type: 'FAILED_GET_PROFILE' })
+        throw error
+      }
     }
 }
+  

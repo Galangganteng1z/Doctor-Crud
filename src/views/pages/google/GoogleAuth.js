@@ -61,8 +61,10 @@ const GoogleAuth = () => {
             subject: 'all'
           }
         ])     
-        history.push('/')
 
+        setTimeout(() => {
+          window.location.href = '/dashboard'
+        }, 500)          
       } 
      
     } catch (error) {

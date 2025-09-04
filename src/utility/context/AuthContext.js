@@ -12,14 +12,20 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null)    
     const authentication = useSelector(state => state.authentication)
 
-    useEffect(() => {
-        if (authentication.account) {            
+    useEffect(() => {        
+        if (authentication.account) {                
             setUser(authentication.account)
         }        
     }, [authentication.account]) 
 
     useEffect(() => {
-        dispatch(getProfile())
+        dispatch(getProfile()) // no .then needed
+    }, [dispatch])
+
+    useEffect(() => {
+        dispatch(getProfile()).then(data => {            
+            setUser({ data })
+          })
 
         let timerId
 
