@@ -1,11 +1,13 @@
 import { Fragment, useState, useEffect, useRef } from 'react'
-import { Button, Media, Label, Row, Col, Input, FormGroup, Form, Progress } from 'reactstrap'
+import { Button, Media, Label, Row, Col, Input, FormGroup, Form, Progress, CustomInput, CardText } from 'reactstrap'
 import { startFileUpload, pauseFileUpload, resumeFileUpload } from '@src/store/files/actions/index.js'
 import { updateProfile  } from '@src/store/authentication/actions/index.js'
 import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { ToastSuccess } from '@components/toast'
 import { useAuth } from '@src/utility/context/AuthContext'
+import { Moon, Sun } from 'react-feather'
+import { useSkin } from '@hooks/useSkin'
 // upload is handled via redux actions
 
 const GeneralTabs = ({ data }) => {
@@ -14,6 +16,7 @@ const GeneralTabs = ({ data }) => {
   const fileStore = useSelector(state => state.files)
 
   const { user } = useAuth()
+  const [skin, setSkin] = useSkin()
 
   const [avatar, setAvatar] = useState((user && user.photoProfileUrl) ?? '/static/media/avatar-s-11.1d46cc62.jpg')
   const [name, setName] = useState('')
@@ -92,6 +95,15 @@ const GeneralTabs = ({ data }) => {
     setUploading(true)
   }
 
+  // ** Function to toggle Theme (Light/Dark)
+  const ThemeToggler = () => {
+    if (skin === 'dark') {
+      return <Sun className='ficon' onClick={() => setSkin('light')} />
+    } else {
+      return <Moon className='ficon' onClick={() => setSkin('dark')} />
+    }
+  }
+
   return (
     <Fragment>
       <Form className='mt-2'>
@@ -153,6 +165,13 @@ const GeneralTabs = ({ data }) => {
                 value={name}
                 onChange={e => setName(e.target.value)}
               />
+            </FormGroup>
+          </Col>
+
+          <Col>
+            <FormGroup>               
+              <Label for='username'>Theme</Label><br></br>
+              <ThemeToggler/>
             </FormGroup>
           </Col>
 
