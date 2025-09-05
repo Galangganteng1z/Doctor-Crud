@@ -39,7 +39,7 @@ const Profile = () => {
   }, [])
 
   //** Vars
-  const userAvatar = (userData && userData.avatar) || defaultAvatar
+  const userAvatar = (user && user.photoProfileUrl) || defaultAvatar
 
   // ** On Group Item Click
   const onCollapseClick = () => {    

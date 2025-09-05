@@ -16,7 +16,7 @@ const initialState = {
   notifyFailedUpdateProfile: null,
   notifySuccessUpdatePassword: null,
   notifyFailedUpdatePassword: null,
-  account: null
+  account: null  
 }
 
 const AuthReducer = (state = initialState, action) => {
@@ -133,7 +133,7 @@ const AuthReducer = (state = initialState, action) => {
           ...state,
           notifySuccessUpdatePassword: null,
           notifyFailedUpdatePassword: null
-        }
+        }   
     default:
       return state
   }

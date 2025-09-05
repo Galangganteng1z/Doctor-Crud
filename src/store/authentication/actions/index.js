@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { Upload } from 'tus-js-client'
 
 export const register = data => {        
     return async dispatch => {
@@ -151,4 +152,3 @@ export const updatePassword = ({ data }) => {
       }
     }
 }
-  
