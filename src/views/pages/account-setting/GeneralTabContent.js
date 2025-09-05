@@ -124,20 +124,7 @@ const GeneralTabs = ({ data }) => {
                 <Button.Ripple tag={Label} className='mr-75' size='sm' color='primary'>
                   Upload
                   <Input type='file' hidden accept='image/*' onChange={handleFileSelect} />
-                </Button.Ripple>
-                <Button.Ripple
-                  color='secondary'
-                  size='sm'
-                  outline
-                  onClick={() => {
-                    setAvatar('/static/media/avatar-s-11.1d46cc62.jpg')
-                    setProgress(0)
-                    setStatus('')
-                    setUploading(false)
-                  }}
-                >
-                  Reset
-                </Button.Ripple>
+                </Button.Ripple>               
               </Media>
             </Media>
           </Col>
