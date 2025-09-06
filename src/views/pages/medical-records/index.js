@@ -16,15 +16,18 @@ import { getData as getDataUnit } from '@src/store/units/actions/index.js'
 import { getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.js'
 import Select from 'react-select'
 import Flatpickr from 'react-flatpickr'
+import { useFacility } from '@src/utility/context/FacilityContext'
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 
 const Tables = () => {
   const MySwal = withReactContent(Swal)
 
   // ** Store Vars
-  const dispatch = useDispatch()
-  const store = useSelector(state => state.medicalRecords)
+  const dispatch = useDispatch()  
   const history = useHistory()
+  const { currentFacility } = useFacility()
+
+  const store = useSelector(state => state.medicalRecords)
    
   // ** State
   const [picker, setPicker] = useState(null)
@@ -53,7 +56,8 @@ const Tables = () => {
       limit: rowsPerPage,
       q: searchValue,
       unit: selectedUnit?.value,
-      doctor: selectedDoctor?.value
+      doctor: selectedDoctor?.value,
+      facility: currentFacility?.uuid
     }
     setFilter(filterData)
     dispatch(
@@ -78,7 +82,8 @@ const Tables = () => {
           limit: rowsPerPage,
           q: searchValue,
           unit: selectedUnit?.value,
-          doctor: selectedDoctor?.value
+          doctor: selectedDoctor?.value,
+          facility: currentFacility?.uuid
         }
         setFilter(filterData)
 
@@ -116,7 +121,7 @@ const Tables = () => {
     setSearchValue(e.target.value)
     const filterData = {
       ...filter, 
-      q: e.target.value
+      q: e.target.value      
     }
     setFilter(filterData)
     dispatch(getData(filterData))
@@ -365,11 +370,12 @@ const Tables = () => {
   }
 
   // Unit
-  const loadUnitOptions = (inputValue, callback) => {    
+  const loadUnitOptions = (inputValue, callback) => {        
     getDataUnit({
       page: 1,
       limit: 100,
-      q: inputValue
+      q: inputValue,
+      facility: currentFacility?.uuid
     })
     .then(list => {
       callback([...list])
@@ -412,7 +418,8 @@ const Tables = () => {
     getDataDoctor({
       page: 1,
       limit: 100,
-      q: inputValue
+      q: inputValue,
+      facility: currentFacility?.uuid
     })
     .then(list => {
       callback([...list])

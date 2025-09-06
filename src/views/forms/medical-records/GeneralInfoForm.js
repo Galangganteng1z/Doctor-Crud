@@ -5,8 +5,9 @@ import AsyncSelect from 'react-select/async'
 import '@styles/base/pages/medical-records/add.scss'
 import { getData as getDataUnit } from '@src/store/units/actions/index.js'
 import { getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.js'
-import { useSelector, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { formatDateTimeLocal } from '@src/utility/date/date.js'
+import { useFacility } from '@src/utility/context/FacilityContext'
 
 const GeneralInfoForm = ({ stepper, type }) => { 
   // ** Store Vars
@@ -14,6 +15,9 @@ const GeneralInfoForm = ({ stepper, type }) => {
   const [selectedUnit, setSelectedUnit] = useState(null)
   const [selectedDoctor, setSelectedDoctor] = useState(null)
   const [selectedPatientType, setSelectedPatientType] = useState("outpatient")
+
+  // ** Hooks
+  const { currentFacility } = useFacility()
 
   // new states for datetime inputs
   const [startAt, setStartAt] = useState(formatDateTimeLocal())
@@ -34,7 +38,8 @@ const GeneralInfoForm = ({ stepper, type }) => {
     getDataUnit({
       page: 1,
       limit: 100,
-      q: inputValue
+      q: inputValue,
+      facility: currentFacility?.uuid
     })
     .then(list => {
       callback([...list])
@@ -84,7 +89,8 @@ const GeneralInfoForm = ({ stepper, type }) => {
     getDataDoctor({
       page: 1,
       limit: 100,
-      q: inputValue
+      q: inputValue,
+      facility: currentFacility?.uuid
     })
     .then(list => {
       callback([...list])

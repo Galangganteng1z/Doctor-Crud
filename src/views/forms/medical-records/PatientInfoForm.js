@@ -8,6 +8,7 @@ import '@styles/react/libs/react-select/_react-select.scss'
 import { useSelector, useDispatch } from 'react-redux'
 import { getData, getDataDetail as getDataDetailPatient } from '@src/store/patients/actions/index.js'
 import { getData as getDataAreas } from '@src/store/areas/actions/index.js'
+import { useFacility } from '@src/utility/context/FacilityContext'
 
 const PatientInfoForm = ({ stepper, type }) => {
   const [isDeceased, setIsDeceased] = useState(false)
@@ -27,6 +28,9 @@ const PatientInfoForm = ({ stepper, type }) => {
   const [selectedCity, setSelectedCity] = useState(null)
   const [selectedDistrict, setSelectedDistrict] = useState(null)
   const [selectedVillage, setSelectedVillage] = useState(null)  
+
+   // ** Hooks
+   const { currentFacility } = useFacility()
 
   useEffect(() => {
     if (storeMedicalRecord.newlyPatient && 
@@ -48,7 +52,8 @@ const PatientInfoForm = ({ stepper, type }) => {
         getData({
           page: currentPage + 1, // API is 1-based
           limit: rowsPerPage,
-          q: e.target.value
+          q: e.target.value,
+          facility: currentFacility?.uuid
         })
       )  
     } else {
