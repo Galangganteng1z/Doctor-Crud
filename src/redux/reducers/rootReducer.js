@@ -21,6 +21,7 @@ import areas from '@src/store/areas/reducer'
 import authentication from '@src/store/authentication/reducer'
 import facilities from '@src/store/facilities/reducer'
 import files from '@src/store/files/reducer'
+import members from '@src/store/members/reducer'
 
 const rootReducer = combineReducers({
   auth,
@@ -41,7 +42,8 @@ const rootReducer = combineReducers({
   areas,
   authentication,
   facilities,
-  files
+  files,
+  members
 })
 
 export default rootReducer

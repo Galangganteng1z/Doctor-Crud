@@ -10,8 +10,6 @@ import { Link } from 'react-router-dom'
 // ** Third Party Components
 import classnames from 'classnames'
 
-// ** Utils
-import { isUserLoggedIn } from '@utils'
 
 // Default Avatar Image
 import defaultAvatar from '@src/assets/images/portrait/small/avatar-s-11.jpg'
@@ -20,23 +18,17 @@ import defaultAvatar from '@src/assets/images/portrait/small/avatar-s-11.jpg'
 import { useDispatch } from 'react-redux'
 import { handleLogout } from '@store/actions/auth'
 import { useAuth } from '@src/utility/context/AuthContext'
+import { useFacility } from '@src/utility/context/FacilityContext'
 
 const Profile = () => {
   // ** Store Vars
   const dispatch = useDispatch()
   const { user } = useAuth()
+  const { currentFacility } = useFacility()
 
   // ** State
   const [userData, setUserData] = useState(null)
-  const [isOpen, setIsOpen] = useState(false)
-  const [currentFacility, setCurrentFacility] = useState(null)
-
-  //** ComponentDidMount
-  useEffect(() => {
-    if (isUserLoggedIn() !== null) {
-      setCurrentFacility(JSON.parse(localStorage.getItem('currentFacility')))
-    }
-  }, [])
+  const [isOpen, setIsOpen] = useState(false)  
 
   //** Vars
   const userAvatar = (user && user.photoProfileUrl) || defaultAvatar

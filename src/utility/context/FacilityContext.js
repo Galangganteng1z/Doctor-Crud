@@ -8,6 +8,7 @@ const FacilityContext = createContext()
 
 export const FacilityProvider = ({ children }) => {
   const [isHaveFacility, setIsHaveFacility] = useState(true)
+  const [currentFacility, setCurrentFacility] = useState(null)
 
   const authStore = useSelector(state => state.auth)
 
@@ -22,7 +23,8 @@ export const FacilityProvider = ({ children }) => {
       const decoded = jwtDecode(accessToken)      
 
       if (decoded?.facilities?.length > 0) {        
-        setIsHaveFacility(true)
+        setIsHaveFacility(true)        
+        setCurrentFacility(JSON.parse(localStorage.getItem('currentFacility')))
       } else {        
         setIsHaveFacility(false)
       }
@@ -32,7 +34,7 @@ export const FacilityProvider = ({ children }) => {
   }, [authStore.userData]) // 👈 only run once (on mount)
 
   return (
-    <FacilityContext.Provider value={{ isHaveFacility }}>
+    <FacilityContext.Provider value={{ isHaveFacility, currentFacility }}>
       {children}
     </FacilityContext.Provider>
   )
