@@ -43,43 +43,28 @@ const GoogleAuth = () => {
       if (!response.ok) {
         throw new Error('Failed to authenticate with Google')
       }
-
       const data = await response.json()
-
-      if (response.status === 200) {        
-        const accessToken = data.data.accessToken
-        const refreshToken = data.data.refreshToken        
-        const dataPass = {
-          id: 1,
-          fullName: data.data.name,
-          username: data.data.name,
-          avatar: "/static/media/avatar-s-11.1d46cc62.jpg",
+      if (response.status === 200) {         
+        // Handle Login
+        const dataPass = {          
+          accessToken: data.data.accessToken,
+          refreshToken: data.data.refreshToken,
+          name: data.data.name,
           email: data.data.email,
-          role: "admin",
-          ability: [
-              {
-                  action: "manage",
-                  subject: "all"
-              }
-          ],
-          extras: {
-              eCommerceCartItemsCount: 5
-          },
-          accessToken,
-          refreshToken
-        }
-  
+          picture: data.data.picture
+        }  
         const handleData = handleLogin(dataPass)      
-        dispatch(handleData)
-        
+        dispatch(handleData)        
         ability.update([
           {
             action: 'manage',
             subject: 'all'
           }
         ])     
-        history.push('/')
 
+        setTimeout(() => {
+          window.location.href = '/dashboard'
+        }, 500)          
       } 
      
     } catch (error) {

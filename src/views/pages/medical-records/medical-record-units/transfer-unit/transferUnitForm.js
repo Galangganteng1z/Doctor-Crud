@@ -1,29 +1,25 @@
-import { ArrowLeft, Calendar, Edit, Save, UserCheck } from 'react-feather'
-import { Row, Col, Card, CardTitle, FormFeedback, Button, FormGroup, Label, Form } from 'reactstrap'
-import Avatar from '@components/avatar'
+import { Save } from 'react-feather'
+import { Row, Col, Card, CardTitle, Button, FormGroup, Label } from 'reactstrap'
 import 'bs-stepper/dist/css/bs-stepper.min.css'
 import '@src/@core/scss/base/plugins/forms/form-wizard.scss'
 import '@styles/base/pages/medical-records/edit.scss'
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 import '@styles/react/libs/tables/react-dataTable-component.scss'
 import { useSelector, useDispatch } from 'react-redux'
-import { Fragment, useState, useEffect } from 'react'
-import { store } from '@src/redux/storeConfig/store.js'
-import Textarea from '../cppt/textarea'
-import { formatDateTimeLocal, formatDate } from '@src/utility/date/date.js'
+import { useState, useEffect } from 'react'
 import AsyncSelect from 'react-select/async'
 import { getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.js'
 import { transfer } from '@src/store/medical-records/actions/index.js'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 import { getData as getDataUnit } from '@src/store/units/actions/index.js'
-import * as yup from 'yup'
-import { useForm } from 'react-hook-form'
-import { yupResolver } from '@hookform/resolvers/yup'
+import { useFacility } from '@src/utility/context/FacilityContext'
 
 const TransferUnit = ({medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID}) => {    
   const MySwal = withReactContent(Swal)
     const dispatch = useDispatch()
+    const { currentFacility } = useFacility()
+
     const storeMedicalRecordUnitData = useSelector(state => state.medicalRecords?.medicalRecordUnitData)    
     const notifyTransferToNewUnit = useSelector(state => state.medicalRecords?.notifyTransferToNewUnit)    
 
@@ -36,7 +32,8 @@ const TransferUnit = ({medicalRecordEncounterUUID, medicalRecordEncounterUnitUUI
     getDataUnit({
       page: 1,
       limit: 100,
-      q: inputValue
+      q: inputValue,
+      facility: currentFacility?.uuid
     })
     .then(list => {
       callback([...list])
@@ -66,7 +63,8 @@ const TransferUnit = ({medicalRecordEncounterUUID, medicalRecordEncounterUnitUUI
     getDataDoctor({
         page: 1,
         limit: 100,
-        q: inputValue
+        q: inputValue,
+        facility: currentFacility?.uuid
     })
     .then(list => {
         callback([...list])

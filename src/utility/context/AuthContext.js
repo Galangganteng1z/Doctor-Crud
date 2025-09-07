@@ -1,15 +1,32 @@
 import { createContext, useContext, useEffect, useState } from "react"
 import { jwtDecode } from "jwt-decode"
 import { handleLogout } from '@store/actions/auth'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { getProfile } from '@src/store/authentication/actions/index.js'
 
 const AuthContext = createContext()
 
 export const AuthProvider = ({ children }) => {
     const dispatch = useDispatch()
     const [isLoggedIn, setLoggedIn] = useState(true)    
+    const [user, setUser] = useState(null)    
+    const authentication = useSelector(state => state.authentication)
+
+    useEffect(() => {        
+        if (authentication.account) {                
+            setUser(authentication.account)
+        }        
+    }, [authentication.account]) 
 
     useEffect(() => {
+        dispatch(getProfile()) // no .then needed
+    }, [dispatch])
+
+    useEffect(() => {
+        dispatch(getProfile()).then(data => {            
+            setUser({ data })
+          })
+
         let timerId
 
         const scheduledLoopAction = () => {
@@ -46,7 +63,7 @@ export const AuthProvider = ({ children }) => {
     }, []) // Empty dependency array ensures this effect runs once on mount and cleans up on unmount.
 
     return (
-        <AuthContext.Provider value={{ isLoggedIn }}>
+        <AuthContext.Provider value={{ isLoggedIn, user }}>
             {children}
         </AuthContext.Provider>
     )

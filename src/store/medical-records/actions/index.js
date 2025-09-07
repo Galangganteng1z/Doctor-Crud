@@ -165,7 +165,7 @@ export const createNewCPPT = data => {
     }
 }
 
-export const getDataCPPTs = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, page, limit, q, startDate, endDate }) => {        
+export const getDataCPPTs = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, page, limit, q, startDate, endDate, facility }) => {        
     const accessToken = localStorage.getItem('accessToken')
     const authToken = `Bearer ${accessToken}`    
 
@@ -176,7 +176,8 @@ export const getDataCPPTs = ({ medicalRecordEncounterUUID, medicalRecordEncounte
                 limit, 
                 q,
                 startDate, 
-                endDate 
+                endDate,
+                facility
             },
             headers: {
                 Authorization: authToken

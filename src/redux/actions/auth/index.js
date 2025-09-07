@@ -1,11 +1,32 @@
 // ** UseJWT import to get config
 import useJwt from '@src/auth/jwt/useJwt'
+import { jwtDecode } from "jwt-decode"
 
 const config = useJwt.jwtConfig
 
 // ** Handle User Login
 export const handleLogin = data => {
   return dispatch => {
+
+    data = {
+      ...data,
+      id: 1,
+      fullName: data.name,
+      username: data.name,
+      avatar: data.picture,
+      email: data.email,
+      role: "admin",
+      ability: [
+          {
+              action: "manage",
+              subject: "all"
+          }
+      ],
+      extras: {
+          eCommerceCartItemsCount: 5
+      }
+    }
+
     dispatch({
       type: 'LOGIN',
       data,
@@ -13,6 +34,15 @@ export const handleLogin = data => {
       [config.storageTokenKeyName]: data[config.storageTokenKeyName],
       [config.storageRefreshTokenKeyName]: data[config.storageRefreshTokenKeyName]
     })
+
+    const decoded = jwtDecode(data.accessToken)      
+    if (decoded?.facilities?.length > 0) {    
+      console.log('decoded.facilities[0]')    
+      console.log(decoded.facilities[0])
+      localStorage.setItem('currentFacility', JSON.stringify(decoded.facilities[0]))
+    } else {
+      localStorage.setItem('currentFacility', null)  
+    }
 
     // ** Add to user, accessToken & refreshToken to localStorage
     localStorage.setItem('userData', JSON.stringify(data))

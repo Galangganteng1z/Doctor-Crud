@@ -9,6 +9,7 @@ import Avatar from '@components/avatar'
 import { getDataCPPTs, deleteDataCPPT, getDetailCPPT } from '@src/store/medical-records/actions/index.js'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
+import { useFacility } from '@src/utility/context/FacilityContext'
 
 import 'bs-stepper/dist/css/bs-stepper.min.css'
 import '@src/@core/scss/base/plugins/forms/form-wizard.scss'
@@ -25,16 +26,20 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, 
     const [searchValue, setSearchValue] = useState('')
     const dispatch = useDispatch()
     const MySwal = withReactContent(Swal)
+    const { currentFacility } = useFacility()
 
     // ** Get data on mount
     useEffect(() => {
+        console.log('currentFacility')
+        console.log(currentFacility)
         dispatch(
             getDataCPPTs({
                 medicalRecordEncounterUUID,
                 medicalRecordEncounterUnitUUID,
                 page: currentPage + 1, // API is 1-based
                 limit: rowsPerPage,
-                q: searchValue
+                q: searchValue,
+                facility: currentFacility?.uuid
             })
         )  
     }, [dispatch, currentPage, rowsPerPage, searchValue])
@@ -59,7 +64,8 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, 
                     medicalRecordEncounterUnitUUID,
                     page: currentPage + 1, // convert to 1-based for API
                     limit: rowsPerPage,
-                    q: searchValue
+                    q: searchValue,
+                    facility: currentFacility?.uuid
                 })
             )
           })
@@ -76,7 +82,8 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, 
             medicalRecordEncounterUnitUUID,
             page: currentPage,
             limit: rowsPerPage,
-            q: e.target.value
+            q: e.target.value,
+            facility: currentFacility?.uuid
         })
         )
     }
@@ -90,7 +97,8 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, 
                 medicalRecordEncounterUnitUUID,
                 page: page.selected + 1, // convert to 1-based for API
                 limit: rowsPerPage,
-                q: searchValue
+                q: searchValue,
+                facility: currentFacility?.uuid
             })
         )
     }
@@ -144,7 +152,8 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, 
                 medicalRecordEncounterUnitUUID,
                 page: currentPage,
                 limit: parseInt(e.target.value),
-                q: searchValue
+                q: searchValue,
+                facility: currentFacility?.uuid
             })
         )
         setRowsPerPage(parseInt(e.target.value))
@@ -307,7 +316,8 @@ const CPPTList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, 
                 page: currentPage,                
                 q: searchValue,
                 startDate: formattedStartDate,
-                endDate: formattedEndDate
+                endDate: formattedEndDate,
+                facility: currentFacility?.uuid
             })
         )
     }

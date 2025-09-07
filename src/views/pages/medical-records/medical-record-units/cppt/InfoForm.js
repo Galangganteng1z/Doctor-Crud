@@ -5,9 +5,11 @@ import { getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.j
 import { formatDateTimeLocal, formatDate } from '@src/utility/date/date.js'
 import { useDispatch, useSelector } from 'react-redux'
 import { store } from '@src/redux/storeConfig/store.js'
+import { useFacility } from '@src/utility/context/FacilityContext'
 
 const InfoForm = () => {   
   const dispatch = useDispatch() 
+  const { currentFacility } = useFacility()
 
   const doctorUUID = useSelector(state => state.medicalRecords?.currentCPPT?.doctorUUID)
   const doctorName = useSelector(state => state.medicalRecords?.currentCPPT?.doctorName)
@@ -27,7 +29,8 @@ const InfoForm = () => {
     getDataDoctor({
       page: 1,
       limit: 100,
-      q: inputValue
+      q: inputValue,
+      facility: currentFacility?.uuid
     })
     .then(list => {
       callback([...list])

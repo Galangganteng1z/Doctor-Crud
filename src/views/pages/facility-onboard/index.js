@@ -1,31 +1,46 @@
-import { Fragment, useEffect } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Col, FormGroup, Input, Button, Row, Form, FormFeedback } from 'reactstrap'
 import * as yup from 'yup'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useSelector, useDispatch } from 'react-redux'
-import { createNewFacility } from '@src/store/facilities/actions/index.js'
+import { createNewFacility, getDataFacilityType } from '@src/store/facilities/actions/index.js'
 import { useHistory } from 'react-router-dom' 
+import Select from 'react-select'
 
 const LayoutFacilityNew = () => {
   const dispatch = useDispatch()
   const storeFacility = useSelector(state => state.facilities)
   const history = useHistory()
+  const [facilityTypeOptions, setFacilityTypeOptions] = useState([])
+  const [selectedFacilityType, setSelectedFacilityType] = useState(null)
 
   // Verify Form
   const RegisterNewFacility = yup.object().shape({
     name: yup.string().required(),
     phone: yup.string().required(),
     email: yup.string().email().required(),    
-    address: yup.string().required()
+    address: yup.string().required(),
+    facilityType: yup.string().required()
   })
   const { register, errors, handleSubmit } = useForm({ mode: 'onSubmit', resolver: yupResolver(RegisterNewFacility) })
 
   const onSubmit = data => {
     console.log('onSubmit')
+    data = {
+      ...data,
+      facilityType: parseInt(data.facilityType)
+    }
     console.log(data)
     dispatch(createNewFacility(data))
   }
+
+  useEffect(() => {    
+    getDataFacilityType({limit: 100}).then(resp => {
+      const data = resp.map(el => ({value: el.id, label: el.name}))
+      setFacilityTypeOptions(data)
+    })
+  }, [])
 
   useEffect(() => {
     if (storeFacility.notifySuccessNewFacility) {      
@@ -94,6 +109,43 @@ const LayoutFacilityNew = () => {
                 invalid={!!errors.address}
                 />
               {errors.address && <FormFeedback>{errors.address.message}</FormFeedback>}
+            </FormGroup>
+
+            <FormGroup>
+              <Select                    
+                className='react-select'
+                classNamePrefix='select'    
+                value={selectedFacilityType}          
+                onChange={(option) => setSelectedFacilityType(option)}
+                options={facilityTypeOptions}
+                isClearable={true}
+                styles={{
+                  control: (base) => ({
+                    ...base,
+                    minHeight: '45px', // increase height
+                    fontSize: '1.1rem' // increase text size
+                  }),
+                  valueContainer: (base) => ({
+                    ...base,
+                    padding: '0 8px'
+                  }),
+                  dropdownIndicator: (base) => ({
+                    ...base,
+                    padding: '0 8px'
+                  })
+                }}
+              />
+              {errors.facilityType && (
+                <FormFeedback className="d-block">{errors.facilityType.message}</FormFeedback>
+              )}
+              {/* Hidden registered input */}
+              <input
+                type="hidden"
+                name="facilityType"
+                ref={register({ required: true })}
+                value={selectedFacilityType?.value || ''}
+              />
+
             </FormGroup>
 
             <FormGroup>

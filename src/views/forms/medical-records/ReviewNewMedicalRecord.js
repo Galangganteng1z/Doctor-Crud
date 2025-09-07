@@ -7,12 +7,16 @@ import PatientInfo from '@src/@core/components/medical-records/PatientInfo.js'
 import { createData as createDataMedicalRecord, createDataWithNewPatient } from '@src/store/medical-records/actions/index.js'
 import { transformPatientData } from './utils/utils'
 import { useSelector, useDispatch } from 'react-redux'
+import { useFacility } from '@src/utility/context/FacilityContext'
 
 const PersonalInfo = ({ stepper, type }) => { 
   const dispatch = useDispatch() 
   const storePatient = useSelector(state => state.patients)
   const storeMedicalRecord = useSelector(state => state.medicalRecords)
   const [isDisabledSubmitButton, setDisabledSubmitButton] = useState(false)
+
+  // ** Hooks
+  const { currentFacility } = useFacility()
 
   const formatDate = (value) => {
     if (!value) return null // or leave it out if backend allows
@@ -31,7 +35,10 @@ const PersonalInfo = ({ stepper, type }) => {
         arrivedAt: formatDate(storeMedicalRecord.medicalRecordCreationData.arrivedAt),
         registrationAt: formatDate(storeMedicalRecord.medicalRecordCreationData.registrationAt),
         patientType: storeMedicalRecord.medicalRecordCreationData.patientType,
-        patient: storeMedicalRecord.newlyPatient
+        patient: {
+          ...storeMedicalRecord.newlyPatient,
+          registeredOnFacility: currentFacility?.uuid
+        }
       }   
       setDisabledSubmitButton(true)
       dispatch(createDataWithNewPatient(data))

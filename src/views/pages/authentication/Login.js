@@ -86,38 +86,24 @@ const Login = props => {
       }
       return response.json()
     })
-    .then(data => {      
-      const accessToken = data.data.accessToken
-      const refreshToken = data.data.refreshToken      
-      const dataPass = {
-        id: 1,
-        fullName: "John Doe",
-        username: "johndoe",
-        avatar: "/static/media/avatar-s-11.1d46cc62.jpg",
-        email: "admin@demo.com",
-        role: "admin",
-        ability: [
-            {
-                action: "manage",
-                subject: "all"
-            }
-        ],
-        extras: {
-            eCommerceCartItemsCount: 5
-        },
-        accessToken,
-        refreshToken
+    .then(data => {            
+      // Handle Login
+      const dataPass = {       
+        accessToken: data.data.accessToken,
+        refreshToken: data.data.refreshToken,
+        name: data.data.name,
+        email: data.data.email,
+        picture: data.data.picture
       }
-
       const handleData = handleLogin(dataPass)      
-      dispatch(handleData)
-      
+      dispatch(handleData)      
       ability.update([
         {
           action: 'manage',
           subject: 'all'
         }
-      ])     
+      ])
+
       toast.success(<ToastSuccess name={data.data.fullName} />, {
         autoClose: 2000,
         hideProgressBar: true,
@@ -125,7 +111,9 @@ const Login = props => {
         position: "top-left" // 👈 move to the left
       })
 
-      history.push(getHomeRouteForLoggedInUser("admin"))
+      setTimeout(() => {
+        window.location.href = '/dashboard'
+      }, 500)    
           
     })
     .catch(error => {

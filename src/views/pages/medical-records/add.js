@@ -10,17 +10,15 @@ import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 
 const Add = () => {
+  const MySwal = withReactContent(Swal)
+
   const dispatch = useDispatch() 
   const [stepper, setStepper] = useState(null)
-  const ref = useRef(null)
-  const storeMedicalRecord = useSelector(state => state.medicalRecords)
-  const MySwal = withReactContent(Swal)
-  
+  const ref = useRef(null)  
+  const storeMedicalRecord = useSelector(state => state.medicalRecords)  
 
   useEffect(() => {
-    if (storeMedicalRecord.notifySuccessAdd) {
-      console.log('storeMedicalRecord.notifySuccessAdd')
-      console.log(storeMedicalRecord.notifySuccessAdd)    
+    if (storeMedicalRecord.notifySuccessAdd) {      
       MySwal.fire({
         title: 'Success!',
         text: 'New Medical Record Created',
