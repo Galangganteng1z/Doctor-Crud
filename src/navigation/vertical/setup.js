@@ -1,4 +1,4 @@
-import { BookOpen, Circle, Settings, Users } from 'react-feather'
+import { BookOpen, Circle, Home, Settings, Users } from 'react-feather'
 
 export default [
   {
@@ -9,6 +9,12 @@ export default [
     title: 'Organization',
     icon: <Settings size={20} />,
     children: [
+      {
+        id: 'facility',
+        title: 'Facility',
+        icon: <Home size={12} />,
+        navLink: '/setup/facility'
+      },
       {
         id: 'member',
         title: 'Member',
