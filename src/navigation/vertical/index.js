@@ -9,4 +9,5 @@ import uiElements from './ui-elements'
 import chartsAndMaps from './charts-maps'
 
 // ** Merge & Export
-export default [...dashboards, ...apps, ...pages, ...uiElements, ...forms, ...tables, ...chartsAndMaps, ...others]
+// Dashboards already include Medicine group
+export default [...dashboards, ...apps.filter(m => m.id !== 'medicine'), ...pages, ...uiElements, ...forms, ...tables, ...chartsAndMaps, ...others]

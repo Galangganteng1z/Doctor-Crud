@@ -9,6 +9,7 @@ const AppRoutes = [
     className: 'email-application',
     component: lazy(() => import('../../views/apps/email'))
   },
+  
   {
     path: '/apps/email/:folder',
     exact: true,

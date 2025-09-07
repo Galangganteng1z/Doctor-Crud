@@ -4,6 +4,7 @@ export default [
   {
     header: 'Apps & Pages'
   },
+  
   {
     id: 'email',
     title: 'Email',

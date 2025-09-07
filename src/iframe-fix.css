@@ -1,0 +1,4 @@
+/* Disable pointer events for full-screen injected iframes that block UI */
+iframe[style*='position: fixed'][style*='top: 0px'][style*='left: 0px'][style*='width: 100%'][style*='height: 100%'] {
+  pointer-events: none !important;
+}
