@@ -76,7 +76,9 @@ const DataTablesReducer = (state = initialState, action) => {
       return { ...state, notifyDelete: null }
     case 'CLEAR_FAILED_NOTIFY_DELETE_MEDICAL_RECORD':
       return { ...state, notifyFailedDelete: null }
-    case 'UPDATE_MEDICAL_RECORD_CREATION_DATA':      
+    case 'UPDATE_MEDICAL_RECORD_CREATION_DATA':    
+    console.log('UPDATE_MEDICAL_RECORD_CREATION_DATA')  
+    console.log(action)
       return { 
         ...state, 
         medicalRecordCreationData: {

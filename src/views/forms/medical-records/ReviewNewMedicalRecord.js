@@ -35,6 +35,11 @@ const PersonalInfo = ({ stepper, type }) => {
         arrivedAt: formatDate(storeMedicalRecord.medicalRecordCreationData.arrivedAt),
         registrationAt: formatDate(storeMedicalRecord.medicalRecordCreationData.registrationAt),
         patientType: storeMedicalRecord.medicalRecordCreationData.patientType,
+        encounterClassID: storeMedicalRecord.medicalRecordCreationData.encounterClassID,
+        admitSourceID: storeMedicalRecord.medicalRecordCreationData.admitSourceID,
+        dietPreferenceID: storeMedicalRecord.medicalRecordCreationData.dietPreferenceID,
+        specialArrangementID: storeMedicalRecord.medicalRecordCreationData.specialArrangementID,
+        serviceClassID: storeMedicalRecord.medicalRecordCreationData.serviceClassID,
         patient: {
           ...storeMedicalRecord.newlyPatient,
           registeredOnFacility: currentFacility?.uuid
@@ -51,7 +56,12 @@ const PersonalInfo = ({ stepper, type }) => {
         startAt: formatDate(storeMedicalRecord.medicalRecordCreationData.startAt),
         arrivedAt: formatDate(storeMedicalRecord.medicalRecordCreationData.arrivedAt),
         registrationAt: formatDate(storeMedicalRecord.medicalRecordCreationData.registrationAt),
-        patientType: storeMedicalRecord.medicalRecordCreationData.patientType
+        patientType: storeMedicalRecord.medicalRecordCreationData.patientType,
+        encounterClassID: storeMedicalRecord.medicalRecordCreationData.encounterClassID,
+        admitSourceID: storeMedicalRecord.medicalRecordCreationData.admitSourceID,
+        dietPreferenceID: storeMedicalRecord.medicalRecordCreationData.dietPreferenceID,
+        specialArrangementID: storeMedicalRecord.medicalRecordCreationData.specialArrangementID,
+        serviceClassID: storeMedicalRecord.medicalRecordCreationData.serviceClassID
       }   
       setDisabledSubmitButton(true)
       dispatch(createDataMedicalRecord(data))

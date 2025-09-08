@@ -360,12 +360,67 @@ const Add = () => {
             </Media>
           </Media>   
         </Col>
-        <Col md='4'>
+        <Col md='12'>
           <Media className='mb-1'>
             <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
             <Media body>
               <h6 className='mb-0'>{storeMedicalRecordEncounterData?.checkoutAt ? new Date(storeMedicalRecordEncounterData?.checkoutAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
               <small>Checkout Time</small>
+            </Media>
+          </Media>   
+        </Col>
+
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationClass ? storeMedicalRecordEncounterData?.hospitalizationClass : '-'}</h6>
+              <small>Class</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationAdmitSource ? storeMedicalRecordEncounterData?.hospitalizationAdmitSource : '-'}</h6>
+              <small>Admit Source</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationDietPreference ? storeMedicalRecordEncounterData?.hospitalizationDietPreference : '-'}</h6>
+              <small>Diet Preference</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationSpecialArrangement ? storeMedicalRecordEncounterData?.hospitalizationSpecialArrangement : '-'}</h6>
+              <small>Special Arrangement</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationServiceClass ? storeMedicalRecordEncounterData?.hospitalizationServiceClass : '-'}</h6>
+              <small>Service Class</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationDischargeDisposition ? storeMedicalRecordEncounterData?.hospitalizationDischargeDisposition : '-'}</h6>
+              <small>Discharge Disposition</small>
             </Media>
           </Media>   
         </Col>
