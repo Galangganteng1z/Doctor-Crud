@@ -113,15 +113,27 @@ const GeneralTabs = ({ data }) => {
           <Col sm='12' className="mb-2">
             <Media>
               <Media className='mr-25' left>
-                <div style={{ width: 80 }}>
-                  <Media
-                    object
-                    className='rounded mr-50'
-                    src={avatar}
-                    alt='avatar'
-                    height='80'
-                    width='80'
-                  />
+                <div style={{ width: 80 }}>                  
+                  {avatar && avatar !== "" ? (
+                    <Media
+                      object
+                      className='rounded mr-50'
+                      src={avatar}
+                      alt='avatar'
+                      height='80'
+                      width='80'
+                    />
+                  ) : (
+                    <Media
+                      object
+                      className='rounded mr-50'
+                      src={require('@src/assets/images/portrait/small/avatar-s-11.jpg').default} // Placeholder image
+                      alt='placeholder avatar'
+                      height='80'
+                      width='80'
+                    />
+                  )}
+                 
                   {/* Progress Bar under the avatar, same width */}
                   {(progress > 0 && progress < 100) && (
                     <Progress
