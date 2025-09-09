@@ -19,6 +19,7 @@ const GeneralTabs = ({ data }) => {
   const [skin, setSkin] = useSkin()
 
   const [avatar, setAvatar] = useState((user && user.photoProfileUrl) ?? '/static/media/avatar-s-11.1d46cc62.jpg')
+  const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [progress, setProgress] = useState(0)
   const [status, setStatus] = useState('')
@@ -46,6 +47,7 @@ const GeneralTabs = ({ data }) => {
   useEffect(() => {
     if (data?.name) {
       setName(data.name)
+      setEmail(data.email)
     }
   }, [data])
 
@@ -150,6 +152,7 @@ const GeneralTabs = ({ data }) => {
                 id='email'
                 placeholder='Email'
                 disabled
+                value={email}
               />
             </FormGroup>
           </Col>
