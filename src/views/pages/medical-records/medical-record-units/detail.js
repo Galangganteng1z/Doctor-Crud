@@ -424,6 +424,15 @@ const Add = () => {
             </Media>
           </Media>   
         </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.encounterPatientType ? storeMedicalRecordEncounterData?.encounterPatientType : '-'}</h6>
+              <small>Patient Type</small>
+            </Media>
+          </Media>   
+        </Col>
       </Row>
     </Card>
   )

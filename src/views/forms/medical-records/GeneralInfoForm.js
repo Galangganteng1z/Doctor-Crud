@@ -4,7 +4,7 @@ import { Label, FormGroup, Row, Col, Input, Form, Button, CustomInput } from 're
 import AsyncSelect from 'react-select/async'
 import '@styles/base/pages/medical-records/add.scss'
 import { getData as getDataUnit } from '@src/store/units/actions/index.js'
-import { getData as getDataReference } from '@src/store/references/actions/index.js'
+import { getData as getDataReference, getDataEncounterPatientTypeOptions } from '@src/store/references/actions/index.js'
 import { getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.js'
 import { useDispatch } from 'react-redux'
 import { formatDateTimeLocal } from '@src/utility/date/date.js'
@@ -22,6 +22,7 @@ const GeneralInfoForm = ({ stepper, type }) => {
   const [dietPreference, setDietPreference] = useState(null)
   const [specialArrangement, setSpecialArrangement] = useState(null)
   const [serviceClass, setServiceClass] = useState(null)
+  const [encounterPatientType, setEncounterPatientType] = useState(null)
 
   // ** Hooks
   const { currentFacility } = useFacility()
@@ -404,6 +405,49 @@ const GeneralInfoForm = ({ stepper, type }) => {
   }
 
 
+  // Encounter Patient Type
+   // Special Arrangement
+   const loadEncounterPatientTypeOptions = (inputValue, callback) => {    
+    getDataEncounterPatientTypeOptions({
+      page: 1,
+      limit: 100,
+      q: inputValue   
+    })
+    .then(list => {
+      list = list?.data?.map(el => ({
+        ...el,
+        value: el.id,
+        label: el.name
+      }))
+      callback([...list])
+    })
+  }
+
+  const selectEncounterPatientType = selectedOption => {
+    if (selectedOption) {
+      setEncounterPatientType({
+        value: selectedOption.value,
+        label: selectedOption.label,
+        code: selectedOption.code,
+        description: selectedOption.description
+      })
+      
+      // Update data on store
+      dispatch({
+        type: 'UPDATE_MEDICAL_RECORD_CREATION_DATA',
+        encounterPatientTypeID: selectedOption.value
+      })
+     
+    } else {
+      setEncounterPatientType(null)
+    }
+  }
+
+  const handleInputEncounterPatientType = newValue => {
+    const val = newValue
+    return val
+  }
+
   const onChangeStartAt = (e) => {
     setStartAt(e.target.value)
     // Update data on store
@@ -518,6 +562,21 @@ const GeneralInfoForm = ({ stepper, type }) => {
             </FormGroup>
           </Col>
 
+          <Col md='4'>
+            <FormGroup>            
+              <Label className='form-label' for={`patientType`}>Patient Type</Label>
+              <AsyncSelect
+                isClearable={true}
+                className='react-select'
+                classNamePrefix='select'
+                name='callback-react-select'
+                loadOptions={loadEncounterPatientTypeOptions}
+                defaultOptions
+                onInputChange={handleInputEncounterPatientType}
+                onChange={selectEncounterPatientType}
+              />            
+            </FormGroup>
+          </Col>
 
           <Col md='4'>
             <FormGroup>            
@@ -594,8 +653,7 @@ const GeneralInfoForm = ({ stepper, type }) => {
               />            
             </FormGroup>
           </Col>
-
-
+      
         </Row>
     
         <div className='d-flex justify-content-end'>         
@@ -608,7 +666,8 @@ const GeneralInfoForm = ({ stepper, type }) => {
               !selectedDoctor ||
               !startAt ||
               !arrivedAt ||
-              !registrationAt
+              !registrationAt ||
+              !encounterPatientType
             }
           >
             <span className='align-middle d-sm-inline-block d-none'>Next</span>

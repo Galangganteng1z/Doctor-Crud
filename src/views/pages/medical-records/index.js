@@ -213,16 +213,22 @@ const Tables = () => {
       name: 'Patient',
       // selector: 'patientFullName',
       sortable: true,
-      minWidth: '150px',
+      minWidth: '180px',
       cell: row => (
         <div className='d-flex align-items-center'>          
           <div className='user-info text-truncate'>
-            <span className='d-block font-weight-bold text-truncate'>{row.patientFullName}</span>
+            <span className='d-block font-weight-bold'>{row.patientFullName}</span>
             <small>{row.patientMedicalRecordNumber}</small>
           </div>
         </div>
       )
-    },
+    },    
+    {
+      name: 'Current Unit',
+      selector: 'unitName',
+      sortable: true,
+      minWidth: '150px'
+    },   
     {
       name: 'Type',
       selector: 'patientType',
@@ -231,12 +237,6 @@ const Tables = () => {
       cell: row => {
         return getPatientTye(row.patientType)    
       }
-    },   
-    {
-      name: 'Current Unit',
-      selector: 'unitName',
-      sortable: true,
-      minWidth: '150px'
     },   
     {
       name: 'Doctor',
