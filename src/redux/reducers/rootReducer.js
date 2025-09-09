@@ -22,6 +22,7 @@ import authentication from '@src/store/authentication/reducer'
 import facilities from '@src/store/facilities/reducer'
 import files from '@src/store/files/reducer'
 import members from '@src/store/members/reducer'
+import treatments from '@src/store/treatments/reducer'
 
 const rootReducer = combineReducers({
   auth,
@@ -43,7 +44,8 @@ const rootReducer = combineReducers({
   authentication,
   facilities,
   files,
-  members
+  members,
+  treatments
 })
 
 export default rootReducer

@@ -16,6 +16,22 @@ const DashboardRoutes = [
     component: lazy(() => import('../../views/dashboard/ecommerce')),
     exact: true
   },
+  // Treatment (Biaya Perawatan)
+  {
+    path: '/dashboard/treatment/list',
+    component: lazy(() => import('../../views/dashboard/treatments/ListTreatment')),
+    exact: true
+  },
+  {
+    path: '/dashboard/treatment/new',
+    component: lazy(() => import('../../views/dashboard/treatments/FormTreatment')),
+    exact: true
+  },
+  {
+    path: '/dashboard/treatment/edit/:id',
+    component: lazy(() => import('../../views/dashboard/treatments/FormTreatment')),
+    exact: true
+  },
   // New Patient
   {
     path: '/dashboard/patient/new',
