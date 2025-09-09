@@ -181,7 +181,7 @@ const FinishAction = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUU
                     <Col>
                         <FormGroup>                            
                             <Button.Ripple className='mt-2' color='warning' type='submit'>
-                                Procesed to Finish Medical Record
+                                Finish Medical Record
                             </Button.Ripple>                            
                         </FormGroup>
                     </Col>                        
