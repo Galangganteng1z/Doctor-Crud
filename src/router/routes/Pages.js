@@ -47,6 +47,14 @@ const PagesRoutes = [
     }
   },
   {
+    path: '/reset-password',
+    component: lazy(() => import('../../views/pages/authentication/ResetPassword')),
+    layout: 'BlankLayout',
+    meta: {
+      authRoute: true
+    }
+  },
+  {
     path: '/pages/forgot-password-v1',
     component: lazy(() => import('../../views/pages/authentication/ForgotPasswordV1')),
     layout: 'BlankLayout'
@@ -55,7 +63,7 @@ const PagesRoutes = [
     path: '/pages/forgot-password-v2',
     component: lazy(() => import('../../views/pages/authentication/ForgotPasswordV2.js')),
     layout: 'BlankLayout'
-  },
+  }, 
   {
     path: '/pages/reset-password-v1',
     component: lazy(() => import('../../views/pages/authentication/ResetPasswordV1')),

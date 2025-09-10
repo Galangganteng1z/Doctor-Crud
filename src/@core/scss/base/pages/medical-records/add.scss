@@ -1,0 +1,33 @@
+@import '../../bootstrap-extended/include'; // Bootstrap includes
+@import '../../components/include'; // Components includes
+
+.ecommerce-card {
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 25px 0 rgba($black, 0.25);
+    }
+
+    // ratings
+    .item-rating {
+        ul {
+         margin-bottom: 0;
+        }
+        svg,
+            i {
+                height: 1.143rem;
+                width: 1.143rem;
+                font-size: 1.143rem;
+            }
+    }
+}
+
+.item-name a {
+    font-weight: 600;
+}
+
+.user-info-wrapper {
+    .user-info-title {
+      width: 11.785rem;
+    }
+  }
+  

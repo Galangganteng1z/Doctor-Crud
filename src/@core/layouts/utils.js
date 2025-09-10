@@ -7,6 +7,7 @@ import { AbilityContext } from '@src/utility/context/Can'
  * @param {Object} item nav menu item
  */
 export const resolveVerticalNavMenuItemComponent = item => {
+  if (item.profile) return 'Profile'
   if (item.header) return 'VerticalNavMenuSectionHeader'
   if (item.children) return 'VerticalNavMenuGroup'
   return 'VerticalNavMenuLink'
