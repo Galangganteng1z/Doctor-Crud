@@ -304,6 +304,17 @@ const treatmentReducer = (state = initialState, action) => {
         }
       }
       
+    // Clear success states
+    case TREATMENT_ACTIONS.CLEAR_TREATMENT_SUCCESS:
+      return {
+        ...state,
+        success: {
+          createTreatment: false,
+          updateTreatment: false,
+          deleteTreatment: false
+        }
+      }
+      
     // Reset state
     case TREATMENT_ACTIONS.RESET_TREATMENT_STATE:
       return {

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState, Fragment } from 'react'
 import {
   Card,
   CardHeader,
@@ -18,16 +18,48 @@ import {
   DropdownMenu,
   DropdownItem
 } from 'reactstrap'
-import { Edit2, Trash2, MoreVertical, Plus, Search } from 'react-feather'
+import { Edit2, Trash2, MoreVertical, Plus, Search, Check, X } from 'react-feather'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
+import { toast } from 'react-toastify'
 import Swal from 'sweetalert2'
+import Avatar from '@components/avatar'
 import Breadcrumbs from '@components/breadcrumbs'
 import { 
   fetchTreatments, 
   deleteTreatment, 
-  clearTreatmentErrors 
+  clearTreatmentErrors,
+  clearTreatmentSuccess
 } from '@src/store/treatments/actions'
+
+// Toast Components
+const SuccessToast = ({ message }) => (
+  <Fragment>
+    <div className='toastify-header'>
+      <div className='title-wrapper'>
+        <Avatar size='sm' color='success' icon={<Check size={12} />} />
+        <h6 className='toast-title'>Success!</h6>
+      </div>
+    </div>
+    <div className='toastify-body'>
+      <span>{message}</span>
+    </div>
+  </Fragment>
+)
+
+const ErrorToast = ({ message }) => (
+  <Fragment>
+    <div className='toastify-header'>
+      <div className='title-wrapper'>
+        <Avatar size='sm' color='danger' icon={<X size={12} />} />
+        <h6 className='toast-title'>Error!</h6>
+      </div>
+    </div>
+    <div className='toastify-body'>
+      <span>{message}</span>
+    </div>
+  </Fragment>
+)
 
 const pageSizeOptions = [5, 10, 25, 50]
 
@@ -51,31 +83,95 @@ const ListTreatment = () => {
     limit, 
     search: currentSearch,
     loading, 
-    errors 
+    errors,
+    success
   } = useSelector(state => state.treatments)
 
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search, 500)
-
-  const totalPages = useMemo(() => Math.max(1, Math.ceil(total / limit)), [total, limit])
 
   // Fetch treatments using Redux
   const fetchTreatmentsData = (params = {}) => {
     dispatch(fetchTreatments(params))
   }
 
+  // Client-side filtering as fallback if backend doesn't filter properly
+  const filteredItems = useMemo(() => {
+    if (!debouncedSearch || debouncedSearch.trim().length === 0) {
+      return items
+    }
+    
+    const searchTerm = debouncedSearch.toLowerCase().trim()
+    const filtered = items.filter(item => {
+      const treatmentName = (item.treatmentName || item.name || '').toLowerCase()
+      const notes = (item.notes || '').toLowerCase()
+      
+      return treatmentName.includes(searchTerm) || notes.includes(searchTerm)
+    })
+    
+    console.log('Client-side filtering:', {
+      searchTerm,
+      originalItems: items.length,
+      filteredItems: filtered.length,
+      limit,
+      items: filtered
+    })
+    
+    return filtered
+  }, [items, debouncedSearch, limit])
+
+  const totalPages = useMemo(() => {
+    if (debouncedSearch && debouncedSearch.trim().length > 0) {
+      return Math.max(1, Math.ceil(filteredItems.length / limit))
+    }
+    return Math.max(1, Math.ceil(items.length / limit))
+  }, [items.length, limit, filteredItems.length, debouncedSearch])
+  
+  // Reset to page 1 when search changes
+  useEffect(() => {
+    if (page !== 1) {
+      fetchTreatmentsData({ page: 1, limit, search: debouncedSearch })
+    }
+  }, [debouncedSearch])
+
   // Load treatments on component mount and when search/limit changes
   useEffect(() => {
+    console.log('Fetching treatments with search:', debouncedSearch, 'limit:', limit)
     fetchTreatmentsData({ page: 1, limit, search: debouncedSearch })
-  }, [debouncedSearch, limit, dispatch])
+  }, [debouncedSearch, limit])
+
+  // Debug log to see current state
+  useEffect(() => {
+    console.log('Current Redux state:', { items, total, page, limit, search: currentSearch })
+  }, [items, total, page, limit, currentSearch])
+
+  // Apply pagination to items (both filtered and non-filtered)
+  const paginatedItems = useMemo(() => {
+    const itemsToPaginate = (debouncedSearch && debouncedSearch.trim().length > 0) ? filteredItems : items
+    
+    const startIndex = (page - 1) * limit
+    const endIndex = startIndex + limit
+    const paginated = itemsToPaginate.slice(startIndex, endIndex)
+    
+    console.log('Pagination applied:', {
+      page,
+      limit,
+      startIndex,
+      endIndex,
+      totalItems: itemsToPaginate.length,
+      paginatedItems: paginated.length,
+      hasSearch: !!(debouncedSearch && debouncedSearch.trim().length > 0)
+    })
+    
+    return paginated
+  }, [items, filteredItems, page, limit, debouncedSearch])
 
   // Handle errors
   useEffect(() => {
     if (errors.fetchTreatments) {
-      Swal.fire({ 
-        title: 'Error', 
-        text: errors.fetchTreatments, 
-        icon: 'error' 
+      toast.error(<ErrorToast message={errors.fetchTreatments} />, { 
+        autoClose: 5000, 
+        hideProgressBar: true 
       })
     }
   }, [errors.fetchTreatments])
@@ -83,13 +179,24 @@ const ListTreatment = () => {
   // Handle delete success
   useEffect(() => {
     if (errors.deleteTreatment) {
-      Swal.fire({ 
-        title: 'Failed to delete', 
-        text: errors.deleteTreatment, 
-        icon: 'error' 
+      toast.error(<ErrorToast message={errors.deleteTreatment} />, { 
+        autoClose: 5000, 
+        hideProgressBar: true 
       })
     }
   }, [errors.deleteTreatment])
+
+  // Handle delete success
+  useEffect(() => {
+    if (success.deleteTreatment) {
+      toast.success(<SuccessToast message="Treatment deleted successfully!" />, { 
+        autoClose: 3000, 
+        hideProgressBar: true 
+      })
+      // Clear success state to prevent re-triggering
+      dispatch(clearTreatmentSuccess())
+    }
+  }, [success.deleteTreatment, dispatch])
 
   const handleDelete = async id => {
     const confirm = await Swal.fire({
@@ -104,15 +211,6 @@ const ListTreatment = () => {
     
     if (confirm.isConfirmed) {
       dispatch(deleteTreatment(id))
-      // Show success message after successful deletion
-      setTimeout(() => {
-        Swal.fire({ 
-          title: 'Deleted!', 
-          icon: 'success', 
-          timer: 1200, 
-          showConfirmButton: false 
-        })
-      }, 100)
     }
   }
 
@@ -162,11 +260,16 @@ const ListTreatment = () => {
               <span className='ml-1'>entries</span>
             </Col>
             <Col md='6' className='d-flex justify-content-end align-items-center'>
-              <div className='position-relative' style={{ width: '180px', marginRight: '8px' }}>
+              <div className='position-relative' style={{ width: '200px' }}>
                 <Input 
                   placeholder='Search...' 
                   value={search} 
                   onChange={e => setSearch(e.target.value)}
+                  onKeyPress={e => {
+                    if (e.key === 'Enter') {
+                      fetchTreatmentsData({ page: 1, limit, search: search.trim() })
+                    }
+                  }}
                   style={{ 
                     paddingRight: '35px',
                     borderRadius: '6px',
@@ -187,25 +290,6 @@ const ListTreatment = () => {
                   }} 
                 />
               </div>
-              <Button 
-                color='warning' 
-                size='sm'
-                style={{ 
-                  backgroundColor: '#ff9f43',
-                  borderColor: '#ff9f43',
-                  borderRadius: '6px',
-                  width: '38px',
-                  height: '38px',
-                  padding: '0',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-                }}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="6,9 12,15 18,9"></polyline>
-                </svg>
-              </Button>
             </Col>
           </Row>
 
@@ -227,16 +311,16 @@ const ListTreatment = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {items.length === 0 && (
+                  {paginatedItems.length === 0 && (
                     <tr>
                       <td colSpan='6' className='text-center text-muted py-5'>
                         <div style={{ fontSize: '16px', color: '#5a5a5a', fontWeight: '400' }}>
-                          There are no records to display
+                          {debouncedSearch ? `No results found for "${debouncedSearch}"` : 'There are no records to display'}
                         </div>
                       </td>
                     </tr>
                   )}
-                  {items.map((it, idx) => (
+                  {paginatedItems.map((it, idx) => (
                     <tr key={it.id || it.uuid || idx}>
                       <td>{((page - 1) * limit) + idx + 1}</td>
                       <td>{it.treatmentName || it.name}</td>
@@ -267,7 +351,9 @@ const ListTreatment = () => {
 
           <Row className='mt-3'>
             <Col sm='12' className='d-flex justify-content-between align-items-center'>
-              <div className='text-muted' style={{ fontSize: '14px' }}>Total: {total}</div>
+              <div className='text-muted' style={{ fontSize: '14px' }}>
+                {debouncedSearch ? `Showing ${paginatedItems.length} of ${filteredItems.length} results` : `Showing ${paginatedItems.length} of ${items.length} results`}
+              </div>
               <Pagination className='mb-0'>
                 <PaginationItem disabled={page <= 1}>
                   <PaginationLink first onClick={() => fetchTreatmentsData({ page: 1, limit, search: debouncedSearch })} />

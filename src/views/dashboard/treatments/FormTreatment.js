@@ -1,15 +1,47 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, Fragment } from 'react'
 import { Card, CardHeader, CardTitle, CardBody, Row, Col, Form, FormGroup, Label, Input, Button } from 'reactstrap'
 import { useHistory, useParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import Breadcrumbs from '@components/breadcrumbs'
-import Swal from 'sweetalert2'
+import { toast } from 'react-toastify'
+import Avatar from '@components/avatar'
+import { Check, X, AlertTriangle } from 'react-feather'
 import { 
   fetchTreatment, 
   createTreatment, 
   updateTreatment, 
-  clearTreatmentErrors 
+  clearTreatmentErrors,
+  clearTreatmentSuccess
 } from '@src/store/treatments/actions'
+
+// Toast Components
+const SuccessToast = ({ message }) => (
+  <Fragment>
+    <div className='toastify-header'>
+      <div className='title-wrapper'>
+        <Avatar size='sm' color='success' icon={<Check size={12} />} />
+        <h6 className='toast-title'>Success!</h6>
+      </div>
+    </div>
+    <div className='toastify-body'>
+      <span>{message}</span>
+    </div>
+  </Fragment>
+)
+
+const ErrorToast = ({ message }) => (
+  <Fragment>
+    <div className='toastify-header'>
+      <div className='title-wrapper'>
+        <Avatar size='sm' color='danger' icon={<X size={12} />} />
+        <h6 className='toast-title'>Error!</h6>
+      </div>
+    </div>
+    <div className='toastify-body'>
+      <span>{message}</span>
+    </div>
+  </Fragment>
+)
 
 const FormTreatment = () => {
   const history = useHistory()
@@ -32,8 +64,11 @@ const FormTreatment = () => {
     notes: ''
   })
 
-  // Load treatment data for editing
+  // Load treatment data for editing and clear success states
   useEffect(() => {
+    // Clear any existing success states when component mounts
+    dispatch(clearTreatmentSuccess())
+    
     if (isEdit && params.id) {
       dispatch(fetchTreatment(params.id))
     }
@@ -54,49 +89,46 @@ const FormTreatment = () => {
   // Handle success states
   useEffect(() => {
     if (success.createTreatment) {
-      Swal.fire({ 
-        title: 'Created', 
-        icon: 'success', 
-        timer: 1200, 
-        showConfirmButton: false 
+      toast.success(<SuccessToast message="Treatment created successfully!" />, { 
+        autoClose: 3000, 
+        hideProgressBar: true 
       })
+      // Clear success state to prevent re-triggering
+      dispatch(clearTreatmentSuccess())
       history.push('/dashboard/treatment/list')
     }
     
     if (success.updateTreatment) {
-      Swal.fire({ 
-        title: 'Updated', 
-        icon: 'success', 
-        timer: 1200, 
-        showConfirmButton: false 
+      toast.success(<SuccessToast message="Treatment updated successfully!" />, { 
+        autoClose: 3000, 
+        hideProgressBar: true 
       })
+      // Clear success state to prevent re-triggering
+      dispatch(clearTreatmentSuccess())
       history.push('/dashboard/treatment/list')
     }
-  }, [success.createTreatment, success.updateTreatment, history])
+  }, [success.createTreatment, success.updateTreatment, history, dispatch])
 
   // Handle errors
   useEffect(() => {
     if (errors.fetchTreatment) {
-      Swal.fire({ 
-        title: 'Failed to load', 
-        text: errors.fetchTreatment, 
-        icon: 'error' 
+      toast.error(<ErrorToast message={errors.fetchTreatment} />, { 
+        autoClose: 5000, 
+        hideProgressBar: true 
       })
     }
     
     if (errors.createTreatment) {
-      Swal.fire({ 
-        title: 'Failed to save', 
-        text: errors.createTreatment, 
-        icon: 'error' 
+      toast.error(<ErrorToast message={errors.createTreatment} />, { 
+        autoClose: 5000, 
+        hideProgressBar: true 
       })
     }
     
     if (errors.updateTreatment) {
-      Swal.fire({ 
-        title: 'Failed to save', 
-        text: errors.updateTreatment, 
-        icon: 'error' 
+      toast.error(<ErrorToast message={errors.updateTreatment} />, { 
+        autoClose: 5000, 
+        hideProgressBar: true 
       })
     }
   }, [errors.fetchTreatment, errors.createTreatment, errors.updateTreatment])

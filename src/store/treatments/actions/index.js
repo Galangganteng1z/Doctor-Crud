@@ -34,6 +34,9 @@ export const TREATMENT_ACTIONS = {
   // Clear errors
   CLEAR_TREATMENT_ERRORS: 'CLEAR_TREATMENT_ERRORS',
   
+  // Clear success states
+  CLEAR_TREATMENT_SUCCESS: 'CLEAR_TREATMENT_SUCCESS',
+  
   // Reset state
   RESET_TREATMENT_STATE: 'RESET_TREATMENT_STATE'
 }
@@ -58,14 +61,17 @@ export const fetchTreatments = (params = {}) => {
       const offset = Math.max(0, (Number(page) - 1) * Number(limit))
       
       const queryParams = new URLSearchParams({
-        limit: String(limit),
-        offset: String(offset)
+        limit: String(1000), // Get all data, we'll paginate on frontend
+        offset: String(0)
       })
       
-      if (search && search.trim()) {
+      // Only add search parameter if search term is not empty
+      if (search && search.trim().length > 0) {
+        // Try multiple common search parameter names
         queryParams.set('search', search.trim())
-        queryParams.append('q', search.trim())
-        queryParams.append('keyword', search.trim())
+        queryParams.set('q', search.trim())
+        queryParams.set('keyword', search.trim())
+        queryParams.set('filter', search.trim())
       }
       
       const response = await axios.get(`${API_BASE}?${queryParams.toString()}`, {
@@ -73,8 +79,39 @@ export const fetchTreatments = (params = {}) => {
       })
       
       const data = response.data
-      const treatments = data.data || data?.data?.data || []
-      const total = data.total || data?.data?.total || data?.data?.totalItems || 0
+      console.log('Full API Response:', data)
+      console.log('Query params sent:', queryParams.toString())
+      
+      // Try different possible response structures
+      let treatments = []
+      let total = 0
+      
+      if (data.data) {
+        if (Array.isArray(data.data)) {
+          treatments = data.data
+        } else if (data.data.data && Array.isArray(data.data.data)) {
+          treatments = data.data.data
+        } else if (data.data.treatments && Array.isArray(data.data.treatments)) {
+          treatments = data.data.treatments
+        }
+      } else if (Array.isArray(data)) {
+        treatments = data
+      }
+      
+      total = data.total || data?.data?.total || data?.data?.totalItems || data?.data?.count || treatments.length
+      
+      // Debug log to check search results
+      console.log('=== SEARCH DEBUG ===')
+      console.log('Search term:', search.trim())
+      console.log('Limit requested:', limit)
+      console.log('Page requested:', page)
+      console.log('API URL:', `${API_BASE}?${queryParams.toString()}`)
+      console.log('Raw response:', response.data)
+      console.log('Parsed treatments:', treatments)
+      console.log('Treatments count:', treatments.length)
+      console.log('Total count:', total)
+      console.log('Expected limit:', limit, 'Actual results:', treatments.length)
+      console.log('===================')
       
       dispatch({
         type: TREATMENT_ACTIONS.FETCH_TREATMENTS_SUCCESS,
@@ -213,6 +250,13 @@ export const deleteTreatment = (id) => {
 export const clearTreatmentErrors = () => {
   return {
     type: TREATMENT_ACTIONS.CLEAR_TREATMENT_ERRORS
+  }
+}
+
+// Clear success states
+export const clearTreatmentSuccess = () => {
+  return {
+    type: TREATMENT_ACTIONS.CLEAR_TREATMENT_SUCCESS
   }
 }
 
