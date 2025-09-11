@@ -46,6 +46,17 @@ const initialState = {
   notifyFailedTransferToNewUnit: null,
   newMedicalRecordEncounterUUID: null,
   newMedicalRecordEncounterUnitUUID: null,
+ 
+  // Treatment
+  createOrUpdateModeTreatment: 'CREATE',
+  currentTreatment: null,
+  newlyAddedTreatment: null,
+  notifySuccessAddTreatment: null,
+  notifyFailedAddTreatment: null,
+  failedMessageAddTreatment: null,
+  notifySuccessUpdateTreatment: null,
+  notifyFailedUpdateTreatment: null,
+  failedMessageUpdateTreatment: null,
   
   // Finish
   notifyFinishMedicalRecord: null,
@@ -186,6 +197,26 @@ const DataTablesReducer = (state = initialState, action) => {
         notifyFailedAddCPPT: false,
         failedMessageAddCPPT: null
       }    
+    case 'SUCCESS_ADD_NEW_TREATMENT':
+      return { 
+        ...state,
+        notifySuccessAddTreatment: true, 
+        newlyAddedTreatment: action.newlyAddedTreatment
+      }   
+    case 'FAILED_ADD_NEW_TREATMENT':
+      return { 
+        ...state,
+        notifyFailedAddTreatment: true,
+        failedMessageAddTreatment: action.failedMessageAddTreatment
+      }  
+    case 'RESET_NOTIFY_ADD_TREATMENT':
+      return { 
+        ...state,
+        currentTreatment: null,
+        notifySuccessAddTreatment: false, 
+        notifyFailedAddTreatment: false,
+        failedMessageAddTreatment: null
+      }    
     case 'GET_DATA_CPPTs':
       return {
         ...state,
@@ -270,6 +301,34 @@ const DataTablesReducer = (state = initialState, action) => {
         newMedicalRecordEncounterUUID: null,
         newMedicalRecordEncounterUnitUUID: null
       }
+    case 'UPDATE_MODE_TREATMENT_TO_CREATE':
+      return { 
+        ...state, 
+        createOrUpdateModeTreatment: 'CREATE',
+        currentTreatment: null
+      }
+    case 'UPDATE_MODE_TREATMENT_TO_UPDATE':     
+      return { 
+        ...state, 
+        createOrUpdateModeTreatment: 'UPDATE',
+        currentTreatment: {
+          ...state.currentTreatment,  
+          encounterTreatmentUUID: action.encounterTreatmentUUID 
+        }        
+      }
+        
+    case 'UPDATE_TREATMENT_DATA_FORM': {
+      const { performer, reference, ...rest } = action
+      return {
+        ...state,
+        currentTreatment: {
+          ...state.currentTreatment,
+          performer: performer ? { ...state.currentTreatment?.performer, ...performer } : state.currentTreatment?.performer,
+          reference: reference ? { ...state.currentTreatment?.reference, ...reference } : state.currentTreatment?.reference,
+          ...rest
+        }
+      }
+    }
     case 'FINISH_MEDICAL_RECORD': 
       return { 
         ...state,    
@@ -285,7 +344,25 @@ const DataTablesReducer = (state = initialState, action) => {
         ...state,   
         notifyFinishMedicalRecord: null, 
         notifyFailedFinishMedicalRecord: null
-      }         
+      }    
+    case 'GET_DETAIL_DATA_TREATMENT':
+      return { ...state, currentTreatment: action.currentTreatment }     
+    case 'SUCCESS_UPDATE_TREATMENT':
+      return {
+        ...state, 
+        notifySuccessUpdateTreatment: true
+      }
+    case 'FAILED_UPDATE_TREATMENT':
+      return {
+        ...state, 
+        notifyFailedUpdateTreatment: true
+      }
+    case 'CLEAR_UPDATE_TREATMENT':
+      return {
+        ...state, 
+        notifySuccessUpdateTreatment: null,
+        notifyFailedUpdateTreatment: null
+      }
     default:
       return state
   }
