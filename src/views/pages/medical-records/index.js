@@ -97,9 +97,9 @@ const Tables = () => {
   useEffect(() => {    
     if (store.notifyFailedDelete) {
       MySwal.fire({
-        icon: 'failed',
+        icon: 'error',
         title: 'Failed to Deleted!',
-        text: 'Something went wrong on dlete',
+        text: 'Something went wrong on delete',
         customClass: {
           confirmButton: 'btn btn-outline-danger'
         }

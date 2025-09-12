@@ -82,6 +82,34 @@ const Tables = () => {
     }
   }, [store.notifySuccessInviteMember])
 
+
+  useEffect(() => {    
+    if (store.notifyFailedInviteMember) {
+      setFormModal(!formModal)
+      setIsSubmitting(false) // Re-enable button
+      MySwal.fire({
+        icon: 'error',
+        title: 'Failed to Send Invitation',
+        text: 'Invitation failed to send',
+        customClass: {
+          confirmButton: 'btn btn-outline-danger'
+        }
+      })
+
+      dispatch({ type: 'CLEAR_INVITE_MEMBER' })      
+      const filterData  = {
+        page: currentPage + 1, // API is 1-based
+        limit: rowsPerPage,
+        q: searchValue
+      }
+      setFilter(filterData)
+      dispatch(
+        getData({ facilityUUID: currentFacility.uuid, params: filterData})
+      )  
+    }
+  }, [store.notifyFailedInviteMember])
+
+  
   useEffect(() => {    
     if (store.notifySuccessResendInviteMember) {
       setResendingInvitation(null) // Stop rotation animation
@@ -234,14 +262,15 @@ const Tables = () => {
             <FormGroup>
               <Label for='email'>Email</Label>
               <Input 
-              type='email' 
-              id='email'
-              name='email' 
-              placeholder='Email Address' 
-              innerRef={register({ required: true })}
-              className={classnames('input-group-merge', {
-                'is-invalid': errors['email']
-              })}
+                type='email' 
+                id='email'
+                name='email' 
+                placeholder='Email Address' 
+                innerRef={register({ required: true })}
+                className={classnames('input-group-merge', {
+                  'is-invalid': errors['email']
+                })}
+                readonly={isSubmitting}
               />
             </FormGroup>         
           </ModalBody>
