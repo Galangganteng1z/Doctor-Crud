@@ -57,6 +57,18 @@ const initialState = {
   notifySuccessUpdateTreatment: null,
   notifyFailedUpdateTreatment: null,
   failedMessageUpdateTreatment: null,
+
+
+  // Medicine
+  createOrUpdateModeMedicine: 'CREATE',
+  currentMedicine: null,
+  newlyAddedMedicine: null,
+  notifySuccessAddMedicine: null,
+  notifyFailedAddMedicine: null,
+  failedMessageAddMedicine: null,
+  notifySuccessUpdateMedicine: null,
+  notifyFailedUpdateMedicine: null,
+  failedMessageUpdateMedicine: null,
   
   // Finish
   notifyFinishMedicalRecord: null,
@@ -363,6 +375,35 @@ const DataTablesReducer = (state = initialState, action) => {
         notifySuccessUpdateTreatment: null,
         notifyFailedUpdateTreatment: null
       }
+
+    case 'UPDATE_MODE_MEDICINE_TO_CREATE':
+      return { 
+        ...state, 
+        createOrUpdateModeMedicine: 'CREATE',
+        currentMedicine: null
+      }
+    case 'UPDATE_MODE_MEDICINE_TO_UPDATE':     
+      return { 
+        ...state, 
+        createOrUpdateModeMedicine: 'UPDATE',
+        currentMedicine: {
+          ...state.currentMedicine,  
+          encounterMedicineUUID: action.encounterMedicineUUID 
+        }        
+      }
+       
+    case 'UPDATE_MEDICINE_DATA_FORM': {
+      const { reasons, ingredients, ...rest } = action
+      return {
+        ...state,
+        currentMedicine: {
+          ...state.currentMedicine,
+          reasons: reasons ? { ...state.currentMedicine?.reasons, ...reasons } : state.currentMedicine?.reasons,
+          ingredients: ingredients ? { ...state.currentMedicine?.ingredients, ...ingredients } : state.currentMedicine?.ingredients,
+          ...rest
+        }
+      }
+    }
     default:
       return state
   }

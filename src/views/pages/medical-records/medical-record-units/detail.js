@@ -1,6 +1,6 @@
 import Breadcrumbs from '@components/breadcrumbs'
 import { Fragment, useState, useEffect, useRef } from 'react'
-import { ChevronDown, Calendar, FileText, MapPin, List, Share2, MessageSquare, PhoneCall, PenTool, ShoppingBag, Server, Check,  Plus, Flag, Phone, Home, User, ChevronRight, UserCheck, Book, Info, ArrowLeft, Save, Edit, FilePlus, File } from 'react-feather'
+import { ChevronDown, Calendar, FileText, MapPin, List, Share2, MessageSquare, PhoneCall, PenTool, ShoppingBag, Server, Check,  Plus, Flag, Phone, Home, User, ChevronRight, UserCheck, Book, Info, ArrowLeft, Save, Edit, FilePlus, File, PlusCircle } from 'react-feather'
 import Timeline from '@components/timeline-history'
 import { Form, Input, TabContent, TabPane, Nav, NavItem, NavLink, Label, CardImg, CardText, Row, Col, Card, CardBody, CardHeader, CardTitle, Media, Button, UncontrolledCollapse, ListGroup, ListGroupItem, Badge, FormGroup } from 'reactstrap'
 import user1 from '@src/assets/images/portrait/small/avatar-s-25.jpg'
@@ -20,6 +20,8 @@ import CPPTListForm from './cppt/CPPTListForm'
 import CPPTForm from './cppt/CPPTForm'
 import TreatmentListForm from './treatment/TreatmentListForm'
 import TreatmentForm from './treatment/TreatmentForm'
+import MedicineListForm from './medicine/MedicineListForm'
+import MedicineForm from './medicine/MedicineForm'
 import TransferUnitForm from './transfer-unit/transferUnitForm'
 import GeneralInfoMedicalRecordUnit from './general-info/generalInfo'
 import FinishAction from './finish-action/finishAction'
@@ -38,11 +40,13 @@ const Add = () => {
   // Grab params from the URL
   const dispatch = useDispatch() 
   const { mrUnitNumber, mrEncounterNumber } = useParams()
-  const [activeIndex, setActiveIndex] = useState(0)  
+  const [activeIndex, setActiveIndex] = useState(6)  
   const [isAddCPPT, setIsAddCPPT] = useState(false)
   const [isAddTreatment, setIsAddTreatment] = useState(false)
+  const [isAddMedicine, setIsAddMedicine] = useState(true)
   const [activeTab, setActiveTab] = useState('1')
   const treatmentFormRef = useRef()
+  const medicineFormRef = useRef()
   const storeMedicalRecordEncounterData = useSelector(state => state.medicalRecords?.medicalRecordEncounterData)  
   const storeMedicalRecordUnitData = useSelector(state => state.medicalRecords?.medicalRecordUnitData)  
   const cpptNotifySuccessAddCPPT = useSelector(state => state.medicalRecords?.notifySuccessAddCPPT)  
@@ -313,7 +317,7 @@ const Add = () => {
   )
 
 
-  const MainArea = ({ openEditCPPT, openEditTreatment }) => (
+  const MainArea = ({ openEditCPPT, openEditTreatment, openEditMedicine }) => (
     <>   
       {activeIndex === 0 && <><GeneralInfoMedicalRecord/> <GeneralInfoMedicalRecordUnit/> <FinishAction medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber}/></>}        
       {activeIndex === 1 && <Patient/>}      
@@ -323,6 +327,10 @@ const Add = () => {
       {activeIndex === 4 && isAddCPPT === true && <CPPTForm key="cppt-form" activeTab={activeTab} setActiveTab={setActiveTab}/>}
       {activeIndex === 5 && isAddTreatment === false && <TreatmentListForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber} openEditTreatment={openEditTreatment} /> }
       {activeIndex === 5 && isAddTreatment === true && <TreatmentForm ref={treatmentFormRef} key="treatment-form" activeTab={activeTab} setActiveTab={setActiveTab}/>}
+
+      {activeIndex === 6 && isAddMedicine === false && <MedicineListForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber} openEditMedicine={openEditMedicine} /> }
+      {activeIndex === 6 && isAddMedicine === true && <MedicineForm ref={medicineFormRef} key="medicine-form" activeTab={activeTab} setActiveTab={setActiveTab}/>}
+
       {activeIndex === 999 && <TransferUnitForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber}/>}
     </>
   )
@@ -705,6 +713,12 @@ const Add = () => {
       title: 'Treatment',
       subtitle: 'Biaya dan Tindakan',
       icon :  <File size={16} />
+    },
+    {
+      id: 'medicine',
+      title: 'Medicine',
+      subtitle: 'Medicine & Medication',
+      icon :  <PlusCircle size={16} />
     }   
   ]
 
@@ -810,6 +824,14 @@ const Add = () => {
     setIsAddTreatment(true)
   }
 
+  const openEditMedicine = (encounterMedicineUUID) => {    
+    dispatch({ 
+      type: 'UPDATE_MODE_MEDICINE_TO_UPDATE',
+      encounterMedicineUUID
+    })  
+    setIsAddMedicine(true)
+  }
+
 
   const openNewTreatment = e => {
     setIsAddTreatment(true)
@@ -819,6 +841,20 @@ const Add = () => {
     })  
     dispatch({ 
       type: 'UPDATE_TREATMENT_DATA_FORM', 
+      recordedAt: formatDate(formatDateTimeLocal()), 
+      medicalRecordEncounterUUID: mrEncounterNumber,
+      medicalRecordEncounterUnitUUID: mrUnitNumber      
+    })    
+  }
+  
+  const openNewMedicine = e => {
+    setIsAddMedicine(true)
+    e.currentTarget.blur()  
+    dispatch({ 
+      type: 'UPDATE_MODE_MEDICINE_TO_CREATE'      
+    })  
+    dispatch({ 
+      type: 'UPDATE_MEDICINE_DATA_FORM', 
       recordedAt: formatDate(formatDateTimeLocal()), 
       medicalRecordEncounterUUID: mrEncounterNumber,
       medicalRecordEncounterUnitUUID: mrUnitNumber      
@@ -861,17 +897,47 @@ const Add = () => {
       
       setActiveTab('1')
       // e.currentTarget.blur()
-    }, 0)
-    
-    // // Validate form first
-    // const isValid = treatmentFormRef.current?.validate()
-    // console.log('Form validation result:', isValid)
-    
-    // if (!isValid) {
-    //   console.log('Form validation failed, not saving')
-    //   e.currentTarget.blur()
-    //   return
-    // }  
+    }, 0)      
+  }
+
+
+  const saveNewMedicine = e => {  
+    console.log('saveNewMedicine called')
+    setTimeout(() => {
+      const isValidInit = medicineFormRef.current?.validate()
+      const isValid = medicineFormRef.current?.validate()
+      if (!isValid) {
+        console.log('Form validation failed, not saving')
+        // e.currentTarget.blur()
+        return
+      }
+
+      console.log('currentMedicine')
+      const state = store.getState()
+      const currentMedicine = state.medicalRecords.currentMedicine
+      const mode = state.medicalRecords.createOrUpdateModeMedicine
+  
+      // CHECK SAVNG
+      if (mode === 'CREATE') {
+        console.log('Saving...', currentMedicine)
+        const payload =  {
+          medicalRecordEncounterUnitUUID: mrUnitNumber,
+          ...currentMedicine
+        }
+        // dispatch(createNewTreatment({ medicalRecordEncounterUUID: mrEncounterNumber, data: payload }))
+      } else {
+        console.log('Updating...', currentMedicine)         
+
+        // dispatch(updateDataTreatment({
+        //   medicalRecordEncounterUUID: currentMedicine.medicalRecordEncounterUUID,          
+        //   medicalRecordTreatmentUUID: currentMedicine.UUID,
+        //   data: currentMedicine
+        // }))
+      }                
+      
+      setActiveTab('1')
+      // e.currentTarget.blur()
+    }, 0)      
   }
 
   const buttonOnBreadcumb = () => {    
@@ -907,6 +973,22 @@ const Add = () => {
           <span className='align-middle ml-50'>Save</span>
         </Button.Ripple>
       </>
+    }  else if (activeIndex === 6 && isAddMedicine === false) {
+      return <Button.Ripple className='md-2' color='primary' onClick={openNewMedicine}>
+        <Plus size={15} />
+        <span className='align-middle ml-50'>Add Medicine</span>
+      </Button.Ripple>
+    } else if (activeIndex === 6 && isAddMedicine === true) {
+      return <>
+        <Button.Ripple color='primary'  className="rounded-lg mr-1" onClick={ e => { setIsAddMedicine(false); e.currentTarget.blur() }} outline>
+          <ArrowLeft size={15} />
+          <span className='align-middle ml-50'>Back</span>
+        </Button.Ripple>
+        <Button.Ripple color='success'  className="rounded-lg" onClick={saveNewMedicine}>
+          <Save size={15} />
+          <span className='align-middle ml-50'>Save</span>
+        </Button.Ripple>
+      </>
     }    
   }
 
@@ -919,7 +1001,7 @@ const Add = () => {
           <TimelineSideBar/>
         </Col>
         <Col lg={storeLayout.menuCollapsed ? '9' : '9'}>
-          <MainArea openEditCPPT={openEditCPPT} openEditTreatment={openEditTreatment}/>
+          <MainArea openEditCPPT={openEditCPPT} openEditTreatment={openEditTreatment} openEditMedicine={openEditMedicine}/>
         </Col>
       </Row>
     </>
