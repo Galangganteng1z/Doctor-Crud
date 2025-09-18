@@ -19,17 +19,17 @@ const DashboardRoutes = [
   {
     path: '/dashboard/medicine',
     exact: true,
-    component: lazy(() => import('../../views/dashboard/medicine/list'))
+    component: lazy(() => import('../../views/apps/medicine/list'))
   },
   {
     path: '/dashboard/medicine/create',
     exact: true,
-    component: lazy(() => import('../../views/dashboard/medicine/create'))
+    component: lazy(() => import('../../views/apps/medicine/create'))
   },
   {
     path: '/dashboard/medicine/edit/:uuid',
     exact: true,
-    component: lazy(() => import('../../views/dashboard/medicine/edit')),
+    component: lazy(() => import('../../views/apps/medicine/edit')),
     meta: {
       navLink: '/dashboard/medicine/edit'
     }
@@ -37,17 +37,56 @@ const DashboardRoutes = [
   {
     path: '/dashboard/medicine/types',
     exact: true,
-    component: lazy(() => import('../../views/dashboard/medicine/types'))
+    component: lazy(() => import('../../views/apps/medicine/types'))
+  },
+  {
+    path: '/dashboard/medicine/types/create',
+    exact: true,
+    component: lazy(() => import('../../views/apps/medicine/types/create'))
+  },
+  {
+    path: '/dashboard/medicine/types/edit/:uuid',
+    exact: true,
+    component: lazy(() => import('../../views/apps/medicine/types/edit')),
+    meta: {
+      navLink: '/dashboard/medicine/types/edit'
+    }
   },
   {
     path: '/dashboard/medicine/classifications',
     exact: true,
-    component: lazy(() => import('../../views/dashboard/medicine/classifications'))
+    component: lazy(() => import('../../views/apps/medicine/classifications'))
+  },
+  {
+    path: '/dashboard/medicine/classifications/create',
+    exact: true,
+    component: lazy(() => import('../../views/apps/medicine/classifications/create'))
+  },
+  {
+    path: '/dashboard/medicine/classifications/edit/:uuid',
+    exact: true,
+    component: lazy(() => import('../../views/apps/medicine/classifications/edit')),
+    meta: {
+      navLink: '/dashboard/medicine/classifications/edit'
+    }
   },
   {
     path: '/dashboard/medicine/dosage-forms',
     exact: true,
-    component: lazy(() => import('../../views/dashboard/medicine/dosage-forms'))
+    component: lazy(() => import('../../views/apps/medicine/dosage-forms'))
+  },
+  {
+    path: '/dashboard/medicine/dosage-forms/create',
+    exact: true,
+    component: lazy(() => import('../../views/apps/medicine/dosage-forms/create'))
+  },
+  {
+    path: '/dashboard/medicine/dosage-forms/edit/:uuid',
+    exact: true,
+    component: lazy(() => import('../../views/apps/medicine/dosage-forms/edit')),
+    meta: {
+      navLink: '/dashboard/medicine/dosage-forms/edit'
+    }
   }
 ]
 

@@ -32,6 +32,7 @@ const GoogleAuth = () => {
   }, [location.search])
 
   const handleGoogleAuthCallback = async () => {
+    console.log(`dsaksjdlkdsa ini link googlenya: ${process.env.REACT_APP_BE_BASE_URL}`)
     try {
       const response = await fetch(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/auth/google/callback?code=${code}&state=${state}`, {
         method: 'GET',

@@ -1,4 +1,4 @@
-import { Home, Circle, Users } from 'react-feather'
+import { Home, Circle, Users, Package } from 'react-feather'
 
 export default [
   {
