@@ -12,4 +12,4 @@ import profile from './profile'
 import setups from './setup'
 
 // ** Merge & Export
-export default [...dashboards, ...apps.filter(m => m.id !== 'medicine'), ...apps, ...pages, ...uiElements, ...forms, ...tables, ...chartsAndMaps, ...others]
+export default [...profile, ...medicalRecords, ...setups, ...apps.filter(m => m.id !== 'medicine'), ...apps, ...pages, ...uiElements, ...forms, ...tables, ...chartsAndMaps, ...others]
