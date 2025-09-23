@@ -6,8 +6,7 @@ import DataTable from 'react-data-table-component'
 import { useSelector, useDispatch } from 'react-redux'
 import ReactPaginate from 'react-paginate'
 import Avatar from '@components/avatar'
-import { getDataEncounterTreatments, deleteDataTreatment } from '@src/store/treatments/actions/index.js'
-import { getDetailTreatment } from '@src/store/medical-records/actions/index.js'
+import { getDataEncounterMedicines, deleteDataMedicine, getDetailMedicine } from '@src/store/medicines/actions/index.js'
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 import { useFacility } from '@src/utility/context/FacilityContext'
@@ -18,8 +17,8 @@ import '@styles/base/pages/medical-records/edit.scss'
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 import '@styles/react/libs/tables/react-dataTable-component.scss'
 
-const MedicineList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, openEditTreatment }) => {
-    const store = useSelector(state => state.treatments)
+const MedicineList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, openEditMedicine }) => {
+    const store = useSelector(state => state.medicines)
     const storeMedicalRecordEncounterData = useSelector(state => state.medicalRecords?.medicalRecordEncounterData)  
     const [picker, setPicker] = useState(null)
     const [currentPage, setCurrentPage] = useState(0)
@@ -32,7 +31,7 @@ const MedicineList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUU
     // ** Get data on mount
     useEffect(() => {        
         dispatch(
-            getDataEncounterTreatments({
+            getDataEncounterMedicines({
                 medicalRecordEncounterUUID,
                 params: {
                     page: currentPage + 1, // API is 1-based
@@ -46,20 +45,20 @@ const MedicineList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUU
 
 
     useEffect(() => {    
-        if (store.notifySuccessDeleteEncounterTreatment) {
+        if (store.notifySuccessDeleteEncounterMedicine) {
           MySwal.fire({
             icon: 'success',
             title: 'Deleted!',
-            text: 'Treatment has been deleted.',
+            text: 'Medicine has been deleted.',
             customClass: {
               confirmButton: 'btn btn-success'
             }
           }).then(() => {
             dispatch({
-                type : 'RESET_DELETE_ENCOUNTER_TREATMENT'
+                type : 'RESET_DELETE_ENCOUNTER_MEDICINE'
             })
             dispatch(
-                getDataEncounterTreatments({
+                getDataEncounterMedicines({
                     medicalRecordEncounterUUID,
                     params: {
                         page: currentPage + 1, // convert to 1-based for API
@@ -71,14 +70,14 @@ const MedicineList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUU
             )
           })
         }
-    }, [store.notifySuccessDeleteEncounterTreatment]) 
+    }, [store.notifySuccessDeleteEncounterMedicine]) 
     
 
     // ** Function to handle Pagination and get data
     const handlePagination = page => {
         setCurrentPage(page.selected) // keep zero-based for pagination UI
         dispatch(
-            getDataEncounterTreatments({
+            getDataEncounterMedicines({
                 medicalRecordEncounterUUID,
                 params: {
                     page: page.selected + 1, // convert to 1-based for API
@@ -106,7 +105,7 @@ const MedicineList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUU
         }).then(function (result) {         
             if (result.isConfirmed) {
             dispatch(
-                deleteDataTreatment({
+                deleteDataMedicine({
                     medicalRecordEncounterUUID, 
                     uuid
                 })
@@ -115,23 +114,23 @@ const MedicineList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUU
         })
     }
 
-    const handleEdit = (e, encounterTreatmentUUID) => {
+    const handleEdit = (e, encounterMedicineUUID) => {
         e.preventDefault()            
         
         dispatch(
-            getDetailTreatment({
+            getDetailMedicine({
                 medicalRecordEncounterUUID,
-                encounterTreatmentUUID                
+                encounterMedicineUUID                
             })
         )  
 
-        openEditTreatment(encounterTreatmentUUID)
+        openEditMedicine(encounterMedicineUUID)
     }
 
     // ** Function to handle per page
     const handlePerPage = e => {
         dispatch(
-            getDataEncounterTreatments({
+            getDataEncounterMedicines({
                 medicalRecordEncounterUUID,
                 params: {
                     page: currentPage,
@@ -146,15 +145,14 @@ const MedicineList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUU
 
     const columns = [            
         {
-            name: 'Treatment/Action',
+            name: 'Medicine',
             selector: 'treatment',
             sortable: true,
             minWidth: '200px',
             cell: row => (
                 <div className='d-flex align-items-center'>          
                     <div className='user-info text-truncate'>
-                    <span className='d-block font-weight-bold text-truncate'>{row.name}</span>
-                    <small>{row.treatmentType}</small>
+                        <span className='d-block font-weight-bold text-truncate'>{row.medicineName}</span>                    
                     </div>
                 </div>
             )
@@ -274,7 +272,7 @@ const MedicineList = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUU
         const formattedEndDate = formatLocalDate(date[1])        
 
         dispatch(
-            getDataEncounterTreatments({
+            getDataEncounterMedicines({
                 medicalRecordEncounterUUID,
                 params: {
                     page: currentPage,                

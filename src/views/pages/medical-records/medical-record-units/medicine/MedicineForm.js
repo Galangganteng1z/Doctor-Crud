@@ -9,13 +9,13 @@ import '@src/@core/scss/base/plugins/forms/form-wizard.scss'
 import '@styles/base/pages/medical-records/edit.scss'
 import '@styles/react/libs/flatpickr/flatpickr.scss'
 import { useDispatch, useSelector } from 'react-redux'
-import { getMedicines } from '@src/store/treatments/actions/index.js'
+import { getMedicines } from '@src/store/medicines/actions/index.js'
 import { getData as getDataReference } from '@src/store/references/actions/index.js'
 import { useFacility } from '@src/utility/context/FacilityContext'
 
 const MedicineForm = forwardRef(({ activeTab, setActiveTab }, ref) => {
     // State
-    const medicineData = useSelector(state => state.medicalRecords.currentTreatment)
+    const medicineData = useSelector(state => state.medicalRecords.currentMedicine)
 
     const [selectedMedicine, setSelectedMedicine] = useState(null)
     const [qty, setQty] = useState(medicineData?.qty || '')
@@ -33,8 +33,8 @@ const MedicineForm = forwardRef(({ activeTab, setActiveTab }, ref) => {
     const [route, setRoute] = useState(null)
     const [method, setMethod] = useState(null)
 
-    const [reasons, setReasons] = useState(Array.isArray(medicineData?.reasons) ? medicineData.reasons : [{ note: '', reasonReference: null }])
-    const [ingredients, setIngredients] = useState(Array.isArray(medicineData?.ingredients) ? medicineData.ingredients : [{ note: '', ingredientReference: null, numeratorValue: '', numeratorReference: null, denominatorValue: '', denominatorReference: null }])
+    const [reasons, setReasons] = useState(medicineData?.reasons ? medicineData.reasons : [{ note: '', reasonReference: null }])
+    const [ingredients, setIngredients] = useState(medicineData?.ingredients ? medicineData.ingredients : [{ note: '', ingredientReference: null, numeratorValue: '', numeratorReference: null, denominatorValue: '', denominatorReference: null }])
 
     // Validation states
     const [errors, setErrors] = useState({})
@@ -62,10 +62,10 @@ const MedicineForm = forwardRef(({ activeTab, setActiveTab }, ref) => {
 
     useEffect(() => {
         if (medicineData) {
-            setSelectedMedicine(medicineData.treatmentUUID ? {
-                value: medicineData.treatmentUUID,
-                label: medicineData.treatmentName,
-                name: medicineData.treatmentName                
+            setSelectedMedicine(medicineData.medicineUUID ? {
+                value: medicineData.medicineUUID,
+                label: medicineData.medicineName,
+                name: medicineData.medicineName                
             } : null)
             setQty(medicineData.qty || '')
             setNotes(medicineData.notes || '')
@@ -83,14 +83,17 @@ const MedicineForm = forwardRef(({ activeTab, setActiveTab }, ref) => {
             setSite(formatReferenceOption(medicineData.site))
             setRoute(formatReferenceOption(medicineData.route))
             setMethod(formatReferenceOption(medicineData.method))
-
-            setReasons(Array.isArray(medicineData.reasons) ? medicineData.reasons : [{ note: '', reasonReference: null }])
-            setIngredients(Array.isArray(medicineData.ingredients) ? medicineData.ingredients : [{ note: '', ingredientReference: null, numeratorValue: '', numeratorReference: null, denominatorValue: '', denominatorReference: null }])
+           
+            setReasons(medicineData.reasons ? Array.from(Object.values(medicineData.reasons)) : [{ note: '', reasonReference: null }])
+            setIngredients(medicineData.ingredients ? Array.from(Object.values(medicineData.ingredients)) : [{ note: '', ingredientReference: null, numeratorValue: '', numeratorReference: null, denominatorValue: '', denominatorReference: null }])
         }
     }, [medicineData])
 
     // Repeater functions for Reasons
     const addReason = () => {
+        console.log('reasons :::')
+        console.log(reasons)
+        
         const updated = [...reasons, { note: '', reasonReference: null }]
         setReasons(updated)
         dispatch({ type: 'UPDATE_MEDICINE_DATA_FORM', reasons: updated })
@@ -101,6 +104,10 @@ const MedicineForm = forwardRef(({ activeTab, setActiveTab }, ref) => {
         dispatch({ type: 'UPDATE_MEDICINE_DATA_FORM', reasons: updated })
     }
     const updateReasonField = (index, field, value, refField = null, refValue = null) => {
+        console.log(`INDEX : ${index}`)
+        console.log(`FIELD : ${field}`)
+        console.log(`VALUE : ${value}`)
+
         const updated = reasons.map((item, i) => {
             if (i === index) {
                 const newItem = { ...item, [field]: value }
@@ -111,6 +118,9 @@ const MedicineForm = forwardRef(({ activeTab, setActiveTab }, ref) => {
             }
             return item
         })
+
+        console.log(updated)
+        
         setReasons(updated)
         dispatch({ type: 'UPDATE_MEDICINE_DATA_FORM', reasons: updated })
     }
@@ -174,15 +184,15 @@ const MedicineForm = forwardRef(({ activeTab, setActiveTab }, ref) => {
             })
             dispatch({
                 type: 'UPDATE_MEDICINE_DATA_FORM',
-                treatmentUUID: selectedOption.value,
-                treatmentName: selectedOption.name                
+                medicineUUID: selectedOption.value,
+                medicineName: selectedOption.name                
             })
         } else {
             setSelectedMedicine(null)
             dispatch({
                 type: 'UPDATE_MEDICINE_DATA_FORM',
-                treatmentUUID: null,
-                treatmentName: null                
+                medicineUUID: null,
+                medicineName: null                
             })
         }
     }

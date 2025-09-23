@@ -10,7 +10,7 @@ import Avatar from '@components/avatar'
 import classnames from 'classnames'
 import PatientInfo from '@src/@core/components/medical-records/PatientInfo.js'
 import { useParams } from 'react-router-dom'
-import { getDetailMedicalRecordUnit, getDetailMedicalRecord, createNewCPPT, updateDataCPPT, getMedicalRecordHistories, createNewTreatment, updateDataTreatment } from '@src/store/medical-records/actions/index.js'
+import { getDetailMedicalRecordUnit, getDetailMedicalRecord, createNewCPPT, updateDataCPPT, getMedicalRecordHistories, createNewTreatment, updateDataTreatment, createNewMedicine } from '@src/store/medical-records/actions/index.js'
 import { getDataDetail as getDataDetailPatient } from '@src/store/patients/actions/index.js'
 import { getDataDetail as getDataDetailDoctor } from '@src/store/doctors/actions/index.js'
 import { getDataDetail as getDataDetailUnit } from '@src/store/units/actions/index.js'
@@ -50,10 +50,13 @@ const Add = () => {
   const storeMedicalRecordEncounterData = useSelector(state => state.medicalRecords?.medicalRecordEncounterData)  
   const storeMedicalRecordUnitData = useSelector(state => state.medicalRecords?.medicalRecordUnitData)  
   const cpptNotifySuccessAddCPPT = useSelector(state => state.medicalRecords?.notifySuccessAddCPPT)  
-  const cpptNotifySuccessAddTreatment = useSelector(state => state.medicalRecords?.notifySuccessAddTreatment)  
-  const cpptNotifySuccessUpdateTreatment = useSelector(state => state.medicalRecords?.notifySuccessUpdateTreatment)  
-  const cpptNotifyUpdateCPPT = useSelector(state => state.medicalRecords?.notifyUpdateCPPT)  
-  const cpptNotifyFailedAddCPPT = useSelector(state => state.medicalRecords?.notifyFailedAddCPPT)  
+  const notifySuccessAddTreatment = useSelector(state => state.medicalRecords?.notifySuccessAddTreatment)  
+  const notifySuccessUpdateTreatment = useSelector(state => state.medicalRecords?.notifySuccessUpdateTreatment)  
+  const notifyUpdateCPPT = useSelector(state => state.medicalRecords?.notifyUpdateCPPT)  
+  const notifyFailedAddCPPT = useSelector(state => state.medicalRecords?.notifyFailedAddCPPT)  
+
+  const notifySuccessAddMedicine = useSelector(state => state.medicalRecords?.notifySuccessAddMedicine)  
+
   const histories = useSelector(state => state.medicalRecords?.medicalRecordHistories)  
   const storePatient = useSelector(state => state.patients)
   const storeDoctor = useSelector(state => state.doctors)
@@ -87,7 +90,7 @@ const Add = () => {
   }, [cpptNotifySuccessAddCPPT])
 
   useEffect(() => {
-    if (cpptNotifySuccessAddTreatment) {      
+    if (notifySuccessAddTreatment) {      
       MySwal.fire({
         title: 'Success!',
         text: 'New Treatment Added',
@@ -105,10 +108,32 @@ const Add = () => {
         type: 'RESET_NOTIFY_ADD_TREATMENT'       
       })            
     }
-  }, [cpptNotifySuccessAddTreatment])
+  }, [notifySuccessAddTreatment])
+
 
   useEffect(() => {
-    if (cpptNotifySuccessUpdateTreatment) {      
+    if (notifySuccessAddMedicine) {      
+      MySwal.fire({
+        title: 'Success!',
+        text: 'New Medicine Added',
+        icon: 'success',
+        customClass: {
+          confirmButton: 'btn btn-primary'
+        },
+        buttonsStyling: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          setIsAddMedicine(false)
+        }
+      })
+      dispatch({
+        type: 'RESET_NOTIFY_ADD_MEDICINE'       
+      })            
+    }
+  }, [notifySuccessAddMedicine])
+
+  useEffect(() => {
+    if (notifySuccessUpdateTreatment) {      
       MySwal.fire({
         title: 'Success!',
         text: 'Treatment Updated',
@@ -126,12 +151,12 @@ const Add = () => {
         type: 'CLEAR_UPDATE_TREATMENT'       
       })            
     }
-  }, [cpptNotifySuccessUpdateTreatment])
+  }, [notifySuccessUpdateTreatment])
 
   useEffect(() => {
-    if (cpptNotifyUpdateCPPT) {
-      console.log('cpptNotifyUpdateCPPT')
-      console.log(cpptNotifyUpdateCPPT)    
+    if (notifyUpdateCPPT) {
+      console.log('notifyUpdateCPPT')
+      console.log(notifyUpdateCPPT)    
       MySwal.fire({
         title: 'Success!',
         text: 'CPPT Record Updated',
@@ -149,13 +174,13 @@ const Add = () => {
         type: 'CLEAR_NOTIFY_UPDATE_CPPT'       
       })            
     }
-  }, [cpptNotifyUpdateCPPT])
+  }, [notifyUpdateCPPT])
 
 
   useEffect(() => {
-    if (cpptNotifyFailedAddCPPT) {
-      console.log('cpptNotifyFailedAddCPPT')
-      console.log(cpptNotifyFailedAddCPPT)    
+    if (notifyFailedAddCPPT) {
+      console.log('notifyFailedAddCPPT')
+      console.log(notifyFailedAddCPPT)    
       MySwal.fire({
         title: 'Failed!',
         text: `Failed to create new CPPT `,
@@ -169,7 +194,7 @@ const Add = () => {
         type: 'RESET_NOTIFY_ADD_CPPT'
       })
     }
-  }, [cpptNotifyFailedAddCPPT])  
+  }, [notifyFailedAddCPPT])  
 
   useEffect(() => {  
     if (mrUnitNumber && mrEncounterNumber) {
@@ -922,9 +947,27 @@ const Add = () => {
         console.log('Saving...', currentMedicine)
         const payload =  {
           medicalRecordEncounterUnitUUID: mrUnitNumber,
-          ...currentMedicine
+          medicineUUID: currentMedicine.medicineUUID,
+          qty: currentMedicine.qty, 
+          daySupply: currentMedicine.daySupply, 
+          dosageInstruction: currentMedicine.dosageInstruction, 
+          frequency: currentMedicine.frequency, 
+          period: currentMedicine.period, 
+          periodUnit: currentMedicine.periodUnit,
+          intentID : currentMedicine.intent ? currentMedicine.intent.id : null,
+          priorityID : currentMedicine.priority ? currentMedicine.priority.id : null,
+          courseOfTherapyID : currentMedicine.courseOfTherapy ? currentMedicine.courseOfTherapy.id : null,
+          additionalInstructionID : currentMedicine.additionalInstruction ? currentMedicine.additionalInstruction.id : null,
+          siteID : currentMedicine.site ? currentMedicine.site.id : null,
+          routeID : currentMedicine.route ? currentMedicine.route.id : null,
+          methodID : currentMedicine.method ? currentMedicine.method.id : null,
+          notes: currentMedicine.notes,
+          reasons : currentMedicine.reasons ? Array.from(Object.values(currentMedicine.reasons)).map(el => ({note: el.note, id: el.reasonReference.id})) : null,
+          ingredients : currentMedicine.ingredients ? Array.from(Object.values(currentMedicine.ingredients)).map(el => ({note: el.note, numeratorValue: el.numeratorValue, denominatorValue: el.denominatorValue, ingredientReferenceID: el.ingredientReference.id, numeratorReferenceID: el.numeratorReference.id, denominatorReferenceID: el.denominatorReference.id})) : null
         }
-        // dispatch(createNewTreatment({ medicalRecordEncounterUUID: mrEncounterNumber, data: payload }))
+
+        console.log('payload', payload)
+        dispatch(createNewMedicine({ medicalRecordEncounterUUID: mrEncounterNumber, data: payload }))
       } else {
         console.log('Updating...', currentMedicine)         
 

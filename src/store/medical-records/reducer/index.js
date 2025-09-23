@@ -404,6 +404,26 @@ const DataTablesReducer = (state = initialState, action) => {
         }
       }
     }
+    case 'SUCCESS_ADD_NEW_MEDICINE':
+      return { 
+        ...state,
+        notifySuccessAddMedicine: true, 
+        newlyAddedMedicine: action.newlyAddedMedicine
+      }   
+    case 'FAILED_ADD_NEW_MEDICINE':
+      return { 
+        ...state,
+        notifyFailedAddMedicine: true,
+        failedMessageAddMedicine: action.failedMessageAddMedicine
+      }  
+    case 'RESET_NOTIFY_ADD_MEDICINE':
+      return { 
+        ...state,
+        currentMedicine: null,
+        notifySuccessAddMedicine: false, 
+        notifyFailedAddMedicine: false,
+        failedMessageAddMedicine: null
+      }    
     default:
       return state
   }

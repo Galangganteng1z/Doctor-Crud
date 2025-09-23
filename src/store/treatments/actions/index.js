@@ -290,7 +290,6 @@ export const getDataEncounterTreatments = ({ medicalRecordEncounterUUID, params 
     }
 }
 
-
 export const deleteDataTreatment = ({ medicalRecordEncounterUUID, uuid }) => {        
     const accessToken = localStorage.getItem('accessToken')
     const authToken = `Bearer ${accessToken}`    
@@ -320,22 +319,6 @@ export const getTreatments = async params => {
 
     try {
         const response = await axios.get(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/treatments`, {
-            params,
-            headers: { Authorization: authToken }
-        })
-      
-        return  response.data.data
-    } catch (err) {
-        return null
-    }
-}
-
-export const getMedicines = async params => {        
-    const accessToken = localStorage.getItem('accessToken')
-    const authToken = `Bearer ${accessToken}`    
-
-    try {
-        const response = await axios.get(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medicines`, {
             params,
             headers: { Authorization: authToken }
         })
