@@ -1,6 +1,15 @@
 import { TREATMENT_ACTIONS } from '../actions'
 
 const initialState = {
+  // List
+  data: [],
+  total: 1,
+  params: {},
+  allData: [],
+
+  notifySuccessDeleteEncounterTreatment: null,
+  notifyFailedDeleteEncounterTreatment: null,
+  
   // Treatments list
   treatments: [],
   total: 0,
@@ -37,7 +46,8 @@ const initialState = {
   }
 }
 
-const treatmentReducer = (state = initialState, action) => {
+
+const TreatmentReducer = (state = initialState, action) => {
   switch (action.type) {
     // Fetch treatments
     case TREATMENT_ACTIONS.FETCH_TREATMENTS_REQUEST:
@@ -320,10 +330,33 @@ const treatmentReducer = (state = initialState, action) => {
       return {
         ...initialState
       }
-      
+    case 'GET_DATA_ENCOUNTER_TREATMENTS':
+      return {
+        ...state,
+        allData: action.allData,
+        data: action.data,
+        total: action.totalPages,
+        params: action.params
+      }      
+    case 'SUCCESS_DELETE_ENCOUNTER_TREATMENT':
+      return {
+        ...state, 
+        notifySuccessDeleteEncounterTreatment: true
+      }
+    case 'FAILED_DELETE_ENCOUNTER_TREATMENT':
+      return {
+        ...state, 
+        notifyFailedDeleteEncounterTreatment: true
+      }
+    case 'RESET_DELETE_ENCOUNTER_TREATMENT':
+      return {
+        ...state, 
+        notifySuccessDeleteEncounterTreatment: null,
+        notifyFailedDeleteEncounterTreatment: null
+      }
     default:
       return state
   }
 }
-
-export default treatmentReducer
+      
+export default TreatmentReducer

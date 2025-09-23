@@ -165,6 +165,59 @@ export const createNewCPPT = data => {
     }
 }
 
+
+export const createNewTreatment = ({ medicalRecordEncounterUUID, data }) => {       
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.post(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/treatments`, data, {            
+            headers: {
+                Authorization: authToken
+            }
+        }).then(response => {             
+            dispatch({
+                type: 'SUCCESS_ADD_NEW_TREATMENT',
+                notifySuccessAddTreatment: true,
+                newlyAddedTreatment: response.data.data
+            })
+
+            return response.data
+        }).catch(error => {              
+            dispatch({
+                type: 'FAILED_ADD_NEW_TREATMENT',
+                notifyFailedAddTreatment: true,
+                failedMessageAddTreatment: error?.response?.data?.message
+            })
+        })
+    }
+}
+
+
+export const getDetailTreatment = ({  medicalRecordEncounterUUID, encounterTreatmentUUID }) => {        
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.get(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/treatments/${encounterTreatmentUUID}`, {            
+            headers: {
+                Authorization: authToken
+            }
+        }).then(response => {   
+            console.log('getDetailTreatment response.data.data')         
+            console.log(response.data.data)
+            dispatch({
+                type: 'GET_DETAIL_DATA_TREATMENT',
+                currentTreatment: response.data.data
+            })
+        }).catch(error => {            
+            dispatch({
+                type: 'FAILED_GET_DETAIL_DATA_TREATMENT'
+            })
+        })
+    }
+}
+
 export const getDataCPPTs = ({ medicalRecordEncounterUUID, medicalRecordEncounterUnitUUID, page, limit, q, startDate, endDate, facility }) => {        
     const accessToken = localStorage.getItem('accessToken')
     const authToken = `Bearer ${accessToken}`    
@@ -365,6 +418,33 @@ export const finishMedicalRecord = ({  medicalRecordEncounterUUID, data }) => {
             dispatch({
                 type: 'FAILED_FINISH_MEDICAL_RECORD',
                 notifyFailedFinishMedicalRecord: medicalRecordEncounterUUID
+            })
+        })
+    }
+}
+
+
+export const updateDataTreatment = ({ medicalRecordEncounterUUID, medicalRecordTreatmentUUID, data }) => {       
+    const accessToken = localStorage.getItem('accessToken')
+    const authToken = `Bearer ${accessToken}`    
+
+    return async dispatch => {
+        await axios.put(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/medical-records/${medicalRecordEncounterUUID}/treatments/${medicalRecordTreatmentUUID}`, data, {            
+            headers: {
+                Authorization: authToken
+            }
+        }).then(response => {             
+            dispatch({
+                type: 'SUCCESS_UPDATE_TREATMENT',
+                notifySuccessUpdateTreatment: true                
+            })
+
+            return response.data
+        }).catch(error => {              
+            dispatch({
+                type: 'FAILED_UPDATE_TREATMENT',
+                notifyFailedUpdateTreatment: true,
+                failedMessageUpdateTreatment: error?.response?.data?.message
             })
         })
     }

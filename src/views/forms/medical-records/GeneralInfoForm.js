@@ -4,6 +4,7 @@ import { Label, FormGroup, Row, Col, Input, Form, Button, CustomInput } from 're
 import AsyncSelect from 'react-select/async'
 import '@styles/base/pages/medical-records/add.scss'
 import { getData as getDataUnit } from '@src/store/units/actions/index.js'
+import { getData as getDataReference, getDataEncounterPatientTypeOptions } from '@src/store/references/actions/index.js'
 import { getDataOnly as getDataDoctor } from '@src/store/doctors/actions/index.js'
 import { useDispatch } from 'react-redux'
 import { formatDateTimeLocal } from '@src/utility/date/date.js'
@@ -15,6 +16,13 @@ const GeneralInfoForm = ({ stepper, type }) => {
   const [selectedUnit, setSelectedUnit] = useState(null)
   const [selectedDoctor, setSelectedDoctor] = useState(null)
   const [selectedPatientType, setSelectedPatientType] = useState("outpatient")
+
+  const [encounterClass, setEncounterClass] = useState(null)
+  const [admitSource, setAdmitSource] = useState(null)
+  const [dietPreference, setDietPreference] = useState(null)
+  const [specialArrangement, setSpecialArrangement] = useState(null)
+  const [serviceClass, setServiceClass] = useState(null)
+  const [encounterPatientType, setEncounterPatientType] = useState(null)
 
   // ** Hooks
   const { currentFacility } = useFacility()
@@ -85,6 +93,7 @@ const GeneralInfoForm = ({ stepper, type }) => {
     }
   }
 
+  // Doctor
   const loadDoctorOptions = (inputValue, callback) => {    
     getDataDoctor({
       page: 1,
@@ -130,6 +139,313 @@ const GeneralInfoForm = ({ stepper, type }) => {
       setSelectedDoctor(null)
       console.log('Selection cleared')
     }
+  }
+
+
+  // Encounter Class
+  const loadClassOptions = (inputValue, callback) => {    
+    getDataReference({
+      page: 1,
+      limit: 100,
+      q: inputValue,
+      type: 'HospitalizationClass'
+    })
+    .then(list => {
+      list = list?.data?.map(el => ({
+        ...el,
+        value: el.id,
+        label: el.name
+      }))
+      callback([...list])
+    })
+  }
+
+  const selectClass = selectedOption => {
+    if (selectedOption) {
+      setEncounterClass({
+        value: selectedOption.value,
+        label: selectedOption.label,
+        code: selectedOption.code,
+        description: selectedOption.description
+      })
+           
+      // Update data on store
+      dispatch({
+        type: 'UPDATE_MEDICAL_RECORD_CREATION_DATA',
+        encounterClassID: selectedOption.value
+      })
+
+      dispatch({
+        type: 'UPDATE_SELECTED_ENCOUNTER_CLASS',
+        encounterClass: {
+          uuid: selectedOption.value,
+          name: selectedOption.label,
+          code: selectedOption.code,
+          description: selectedOption.description
+        }
+      })
+    } else {
+      setEncounterClass(null)
+    }
+  }
+
+  const handleInputClass = newValue => {
+    const val = newValue
+    return val
+  }
+
+  // Admit Source
+  const loadAdmitSourceOptions = (inputValue, callback) => {    
+    getDataReference({
+      page: 1,
+      limit: 100,
+      q: inputValue,
+      type: 'AdmitSource'
+    })
+    .then(list => {
+      list = list?.data?.map(el => ({
+        ...el,
+        value: el.id,
+        label: el.name
+      }))
+      callback([...list])
+    })
+  }
+
+  const selectAdmitSource = selectedOption => {
+    if (selectedOption) {
+      setAdmitSource({
+        value: selectedOption.value,
+        label: selectedOption.label,
+        code: selectedOption.code,
+        description: selectedOption.description
+      })
+      
+      // Update data on store
+      dispatch({
+        type: 'UPDATE_MEDICAL_RECORD_CREATION_DATA',
+        admitSourceID: selectedOption.value
+      })
+
+      dispatch({
+        type: 'UPDATE_SELECTED_ADMIT_SOURCE',
+        admitSource: {
+          uuid: selectedOption.value,
+          name: selectedOption.label,
+          code: selectedOption.code,
+          description: selectedOption.description
+        }
+      })
+    } else {
+      setAdmitSource(null)
+    }
+  }
+
+  const handleInputAdmitSource = newValue => {
+    const val = newValue
+    return val
+  }
+
+  // Diet Preference
+  const loadDietPreferenceOptions = (inputValue, callback) => {    
+    getDataReference({
+      page: 1,
+      limit: 100,
+      q: inputValue,
+      type: 'DietPreference'
+    })
+    .then(list => {
+      list = list?.data?.map(el => ({
+        ...el,
+        value: el.id,
+        label: el.name
+      }))
+      callback([...list])
+    })
+  }
+
+  const selectDietPreference = selectedOption => {
+    if (selectedOption) {
+      setDietPreference({
+        value: selectedOption.value,
+        label: selectedOption.label,
+        code: selectedOption.code,
+        description: selectedOption.description
+      })
+      
+      // Update data on store
+      dispatch({
+        type: 'UPDATE_MEDICAL_RECORD_CREATION_DATA',
+        dietPreferenceID: selectedOption.value
+      })
+
+      dispatch({
+        type: 'UPDATE_SELECTED_DIET_PREFERENCE',
+        dietPreference: {
+          uuid: selectedOption.value,
+          name: selectedOption.label,
+          code: selectedOption.code,
+          description: selectedOption.description
+        }
+      })
+    } else {
+      setDietPreference(null)
+    }
+  }
+
+  const handleInputDietPreference = newValue => {
+    const val = newValue
+    return val
+  }
+
+
+  // Special Arrangement
+  const loadSpecialArrangementOptions = (inputValue, callback) => {    
+    getDataReference({
+      page: 1,
+      limit: 100,
+      q: inputValue,
+      type: 'SpecialArrangement'
+    })
+    .then(list => {
+      list = list?.data?.map(el => ({
+        ...el,
+        value: el.id,
+        label: el.name
+      }))
+      callback([...list])
+    })
+  }
+
+  const selectSpecialArrangement = selectedOption => {
+    if (selectedOption) {
+      setSpecialArrangement({
+        value: selectedOption.value,
+        label: selectedOption.label,
+        code: selectedOption.code,
+        description: selectedOption.description
+      })
+      
+      // Update data on store
+      dispatch({
+        type: 'UPDATE_MEDICAL_RECORD_CREATION_DATA',
+        specialArrangementID: selectedOption.value
+      })
+
+      dispatch({
+        type: 'UPDATE_SELECTED_SPECIAL_ARRANGEMENT',
+        specialArrangement: {
+          uuid: selectedOption.value,
+          name: selectedOption.label,
+          code: selectedOption.code,
+          description: selectedOption.description
+        }
+      })
+    } else {
+      setSpecialArrangement(null)
+    }
+  }
+
+  const handleInputSpecialArrangement = newValue => {
+    const val = newValue
+    return val
+  }
+
+
+  // Service Class
+  const loadServiceClassOptions = (inputValue, callback) => {    
+    getDataReference({
+      page: 1,
+      limit: 100,
+      q: inputValue,
+      type: 'ServiceClass'
+    })
+    .then(list => {
+      list = list?.data?.map(el => ({
+        ...el,
+        value: el.id,
+        label: el.name
+      }))
+      callback([...list])
+    })
+  }
+
+  const selectServiceClass = selectedOption => {
+    if (selectedOption) {
+      setServiceClass({
+        value: selectedOption.value,
+        label: selectedOption.label,
+        code: selectedOption.code,
+        description: selectedOption.description
+      })
+      
+      // Update data on store
+      dispatch({
+        type: 'UPDATE_MEDICAL_RECORD_CREATION_DATA',
+        serviceClassID: selectedOption.value
+      })
+
+      dispatch({
+        type: 'UPDATE_SELECTED_SERVICE_CLASS',
+        serviceClass: {
+          uuid: selectedOption.value,
+          name: selectedOption.label,
+          code: selectedOption.code,
+          description: selectedOption.description
+        }
+      })
+    } else {
+      setServiceClass(null)
+    }
+  }
+
+  const handleInputServiceClass = newValue => {
+    const val = newValue
+    return val
+  }
+
+
+  // Encounter Patient Type
+   // Special Arrangement
+   const loadEncounterPatientTypeOptions = (inputValue, callback) => {    
+    getDataEncounterPatientTypeOptions({
+      page: 1,
+      limit: 100,
+      q: inputValue   
+    })
+    .then(list => {
+      list = list?.data?.map(el => ({
+        ...el,
+        value: el.id,
+        label: el.name
+      }))
+      callback([...list])
+    })
+  }
+
+  const selectEncounterPatientType = selectedOption => {
+    if (selectedOption) {
+      setEncounterPatientType({
+        value: selectedOption.value,
+        label: selectedOption.label,
+        code: selectedOption.code,
+        description: selectedOption.description
+      })
+      
+      // Update data on store
+      dispatch({
+        type: 'UPDATE_MEDICAL_RECORD_CREATION_DATA',
+        encounterPatientTypeID: selectedOption.value
+      })
+     
+    } else {
+      setEncounterPatientType(null)
+    }
+  }
+
+  const handleInputEncounterPatientType = newValue => {
+    const val = newValue
+    return val
   }
 
   const onChangeStartAt = (e) => {
@@ -244,7 +560,100 @@ const GeneralInfoForm = ({ stepper, type }) => {
               </Label>
               <Input type='datetime-local' name='registrationAt' id={`registration-at`} placeholder='Registration At' value={registrationAt}  onChange={onChangeRegistrationAt}/>
             </FormGroup>
-          </Col>                           
+          </Col>
+
+          <Col md='4'>
+            <FormGroup>            
+              <Label className='form-label' for={`patientType`}>Patient Type</Label>
+              <AsyncSelect
+                isClearable={true}
+                className='react-select'
+                classNamePrefix='select'
+                name='callback-react-select'
+                loadOptions={loadEncounterPatientTypeOptions}
+                defaultOptions
+                onInputChange={handleInputEncounterPatientType}
+                onChange={selectEncounterPatientType}
+              />            
+            </FormGroup>
+          </Col>
+
+          <Col md='4'>
+            <FormGroup>            
+              <Label className='form-label' for={`class`}>Class</Label>
+              <AsyncSelect
+                isClearable={true}
+                className='react-select'
+                classNamePrefix='select'
+                name='callback-react-select'
+                loadOptions={loadClassOptions}
+                defaultOptions
+                onInputChange={handleInputClass}
+                onChange={selectClass}
+              />            
+            </FormGroup>
+          </Col>
+          <Col md='4'>
+            <FormGroup>            
+              <Label className='form-label' for={`adminSource`}>Admin Source</Label>
+              <AsyncSelect
+                isClearable={true}
+                className='react-select'
+                classNamePrefix='select'
+                name='callback-react-select'
+                loadOptions={loadAdmitSourceOptions}
+                defaultOptions
+                onInputChange={handleInputAdmitSource}
+                onChange={selectAdmitSource}
+              />            
+            </FormGroup>
+          </Col>
+          <Col md='4'>
+            <FormGroup>            
+              <Label className='form-label' for={`dietPreference`}>Diet Preference</Label>
+              <AsyncSelect
+                isClearable={true}
+                className='react-select'
+                classNamePrefix='select'
+                name='callback-react-select'
+                loadOptions={loadDietPreferenceOptions}
+                defaultOptions
+                onInputChange={handleInputDietPreference}
+                onChange={selectDietPreference}
+              />            
+            </FormGroup>
+          </Col>
+          <Col md='4'>
+            <FormGroup>            
+              <Label className='form-label' for={`specialArrangement`}>Special Arrangement</Label>
+              <AsyncSelect
+                isClearable={true}
+                className='react-select'
+                classNamePrefix='select'
+                name='callback-react-select'
+                loadOptions={loadSpecialArrangementOptions}
+                defaultOptions
+                onInputChange={handleInputSpecialArrangement}
+                onChange={selectSpecialArrangement}
+              />            
+            </FormGroup>
+          </Col>
+          <Col md='4'>
+            <FormGroup>            
+              <Label className='form-label' for={`serviceClass`}>Service Class</Label>
+              <AsyncSelect
+                isClearable={true}
+                className='react-select'
+                classNamePrefix='select'
+                name='callback-react-select'
+                loadOptions={loadServiceClassOptions}
+                defaultOptions
+                onInputChange={handleInputServiceClass}
+                onChange={selectServiceClass}
+              />            
+            </FormGroup>
+          </Col>
+      
         </Row>
     
         <div className='d-flex justify-content-end'>         
@@ -257,7 +666,8 @@ const GeneralInfoForm = ({ stepper, type }) => {
               !selectedDoctor ||
               !startAt ||
               !arrivedAt ||
-              !registrationAt
+              !registrationAt ||
+              !encounterPatientType
             }
           >
             <span className='align-middle d-sm-inline-block d-none'>Next</span>

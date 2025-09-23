@@ -42,9 +42,7 @@ const Add = () => {
   }, [storeMedicalRecord.notifySuccessAdd])
   
   useEffect(() => {
-    if (storeMedicalRecord.notifyFailedAdd) {
-      console.log('storeMedicalRecord.notifyFailedAdd')
-      console.log(storeMedicalRecord.notifyFailedAdd)    
+    if (storeMedicalRecord.notifyFailedAdd) {    
       MySwal.fire({
         title: 'Failed!',
         text: `Failed to create new patient \n${storeMedicalRecord.failedMessage}`,
