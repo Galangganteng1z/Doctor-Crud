@@ -10,7 +10,7 @@ import { useAuth } from '@src/utility/context/AuthContext'
 import { useRouterTransition } from '@hooks/useRouterTransition'
 
 // ** Custom Components
-// import Spinner from '@components/spinner/Loading-spinner' // Uncomment if your require content fallback
+import Spinner from '@components/spinner/Loading-spinner'
 import LayoutWrapper from '@layouts/components/layout-wrapper'
 import ModalLogoutNotification from '@components/modal-logout-notification'
 import ModalFacility from '@components/modal-facility'
@@ -109,7 +109,13 @@ const Router = () => {
       console.log("STEP 2")
       // ** If route has meta and authRole and user is Logged in then redirect user to home page (DefaultRoute)
       return <Redirect to='/' />
-    } else if (isUserLoggedIn() && !ability.can(action || 'read', resource)) {
+    } else if (
+      isUserLoggedIn() &&
+      route.meta &&
+      resource &&
+      typeof ability?.can === 'function' &&
+      !ability.can(action || 'read', resource)
+    ) {
       console.log("STEP 3")
       // ** If user is Logged in and doesn't have ability to visit the page redirect the user to Not Authorized     
       return <Redirect to='/misc/not-authorized' />
@@ -165,7 +171,7 @@ const Router = () => {
                       })
 
                       return (
-                        <Suspense fallback={null}>
+                        <Suspense fallback={<Spinner />}>
                           {/* Layout Wrapper to add classes based on route's layout, appLayout and className */}
                           <LayoutWrapper
                             layout={DefaultLayout}
@@ -243,10 +249,18 @@ const Router = () => {
               <Invitation />
             </Layouts.BlankLayout>
           )}
-        />
         {ResolveRoutes()}
         {/* NotFound Error page */}
-        <Route path='*' component={Error} />
+        <Route
+          path='*'
+          render={() => (
+            <Layouts.BlankLayout>
+              <Suspense fallback={<Spinner />}>
+                <Error />
+              </Suspense>
+            </Layouts.BlankLayout>
+          )}
+        />
       </Switch>
       <ModalLogoutNotification/>
       <ModalFacility/>    
