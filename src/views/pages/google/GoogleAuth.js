@@ -33,7 +33,8 @@ const GoogleAuth = () => {
 
   const handleGoogleAuthCallback = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BE_BASE_URL}/api/v1/auth/google/callback?code=${code}&state=${state}`, {
+      const BE_BASE = process.env.REACT_APP_BE_BASE_URL || process.env.REACT_APP_API_BASE_URL
+      const response = await fetch(`${BE_BASE}/api/v1/auth/google/callback?code=${code}&state=${state}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json'
