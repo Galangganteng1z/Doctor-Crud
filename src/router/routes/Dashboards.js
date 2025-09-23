@@ -87,6 +87,32 @@ const DashboardRoutes = [
     meta: {
       navLink: '/dashboard/medicine/dosage-forms/edit'
     }
+  },
+  // Treatment (Biaya Perawatan)
+  {
+    path: '/dashboard/treatment/list',
+    component: lazy(() => import('../../views/dashboard/treatments/ListTreatment')),
+    exact: true
+  },
+  {
+    path: '/dashboard/treatment/new',
+    component: lazy(() => import('../../views/dashboard/treatments/FormTreatment')),
+    exact: true
+  },
+  {
+    path: '/dashboard/treatment/edit/:id',
+    component: lazy(() => import('../../views/dashboard/treatments/FormTreatment')),
+    exact: true
+  },
+  // New Patient
+  {
+    path: '/dashboard/patient/new',
+    component: lazy(() => import('../../views/dashboard/patients/FormPasienLengkap'))
+  },
+  // List Patient
+  {
+    path: '/dashboard/patient/list',
+    component: lazy(() => import('../../views/dashboard/patients/ListPasienLengkap'))
   }
 ]
 

@@ -22,6 +22,8 @@ import authentication from '@src/store/authentication/reducer'
 import facilities from '@src/store/facilities/reducer'
 import files from '@src/store/files/reducer'
 import members from '@src/store/members/reducer'
+import treatments from '@src/store/treatments/reducer'
+import facilityRoles from '@src/store/facilityRoles/reducer'
 
 // Import medicine reducers
 import {
@@ -56,7 +58,9 @@ const rootReducer = combineReducers({
   medicine: medicineReducer,
   medicineType: medicineTypeReducer,
   drugClassification: drugClassificationReducer,
-  dosageForm: dosageFormReducer
+  dosageForm: dosageFormReducer,
+  treatments,
+  facilityRoles
 })
 
 export default rootReducer

@@ -1,6 +1,6 @@
 import Breadcrumbs from '@components/breadcrumbs'
-import { Fragment, useState, useEffect } from 'react'
-import { ChevronDown, Calendar, FileText, MapPin, List, Share2, MessageSquare, PhoneCall, PenTool, ShoppingBag, Server, Check,  Plus, Flag, Phone, Home, User, ChevronRight, UserCheck, Book, Info, ArrowLeft, Save, Edit, FilePlus } from 'react-feather'
+import { Fragment, useState, useEffect, useRef } from 'react'
+import { ChevronDown, Calendar, FileText, MapPin, List, Share2, MessageSquare, PhoneCall, PenTool, ShoppingBag, Server, Check,  Plus, Flag, Phone, Home, User, ChevronRight, UserCheck, Book, Info, ArrowLeft, Save, Edit, FilePlus, File, PlusCircle } from 'react-feather'
 import Timeline from '@components/timeline-history'
 import { Form, Input, TabContent, TabPane, Nav, NavItem, NavLink, Label, CardImg, CardText, Row, Col, Card, CardBody, CardHeader, CardTitle, Media, Button, UncontrolledCollapse, ListGroup, ListGroupItem, Badge, FormGroup } from 'reactstrap'
 import user1 from '@src/assets/images/portrait/small/avatar-s-25.jpg'
@@ -10,7 +10,7 @@ import Avatar from '@components/avatar'
 import classnames from 'classnames'
 import PatientInfo from '@src/@core/components/medical-records/PatientInfo.js'
 import { useParams } from 'react-router-dom'
-import { getDetailMedicalRecordUnit, getDetailMedicalRecord, createNewCPPT, updateDataCPPT, getMedicalRecordHistories } from '@src/store/medical-records/actions/index.js'
+import { getDetailMedicalRecordUnit, getDetailMedicalRecord, createNewCPPT, updateDataCPPT, getMedicalRecordHistories, createNewTreatment, updateDataTreatment } from '@src/store/medical-records/actions/index.js'
 import { getDataDetail as getDataDetailPatient } from '@src/store/patients/actions/index.js'
 import { getDataDetail as getDataDetailDoctor } from '@src/store/doctors/actions/index.js'
 import { getDataDetail as getDataDetailUnit } from '@src/store/units/actions/index.js'
@@ -18,6 +18,10 @@ import { useSelector, useDispatch } from 'react-redux'
 import { transformPatientData } from '@src/views/forms/medical-records/utils/utils.js'
 import CPPTListForm from './cppt/CPPTListForm'
 import CPPTForm from './cppt/CPPTForm'
+import TreatmentListForm from './treatment/TreatmentListForm'
+import TreatmentForm from './treatment/TreatmentForm'
+import MedicineListForm from './medicine/MedicineListForm'
+import MedicineForm from './medicine/MedicineForm'
 import TransferUnitForm from './transfer-unit/transferUnitForm'
 import GeneralInfoMedicalRecordUnit from './general-info/generalInfo'
 import FinishAction from './finish-action/finishAction'
@@ -36,12 +40,18 @@ const Add = () => {
   // Grab params from the URL
   const dispatch = useDispatch() 
   const { mrUnitNumber, mrEncounterNumber } = useParams()
-  const [activeIndex, setActiveIndex] = useState(0)  
+  const [activeIndex, setActiveIndex] = useState(6)  
   const [isAddCPPT, setIsAddCPPT] = useState(false)
+  const [isAddTreatment, setIsAddTreatment] = useState(false)
+  const [isAddMedicine, setIsAddMedicine] = useState(true)
   const [activeTab, setActiveTab] = useState('1')
+  const treatmentFormRef = useRef()
+  const medicineFormRef = useRef()
   const storeMedicalRecordEncounterData = useSelector(state => state.medicalRecords?.medicalRecordEncounterData)  
   const storeMedicalRecordUnitData = useSelector(state => state.medicalRecords?.medicalRecordUnitData)  
   const cpptNotifySuccessAddCPPT = useSelector(state => state.medicalRecords?.notifySuccessAddCPPT)  
+  const cpptNotifySuccessAddTreatment = useSelector(state => state.medicalRecords?.notifySuccessAddTreatment)  
+  const cpptNotifySuccessUpdateTreatment = useSelector(state => state.medicalRecords?.notifySuccessUpdateTreatment)  
   const cpptNotifyUpdateCPPT = useSelector(state => state.medicalRecords?.notifyUpdateCPPT)  
   const cpptNotifyFailedAddCPPT = useSelector(state => state.medicalRecords?.notifyFailedAddCPPT)  
   const histories = useSelector(state => state.medicalRecords?.medicalRecordHistories)  
@@ -56,9 +66,7 @@ const Add = () => {
   console.log('mrEncounterNumber:', mrEncounterNumber)
 
   useEffect(() => {
-    if (cpptNotifySuccessAddCPPT) {
-      console.log('cpptNotifySuccessAddCPPT')
-      console.log(cpptNotifySuccessAddCPPT)    
+    if (cpptNotifySuccessAddCPPT) {      
       MySwal.fire({
         title: 'Success!',
         text: 'New CPPT Record Created',
@@ -78,6 +86,47 @@ const Add = () => {
     }
   }, [cpptNotifySuccessAddCPPT])
 
+  useEffect(() => {
+    if (cpptNotifySuccessAddTreatment) {      
+      MySwal.fire({
+        title: 'Success!',
+        text: 'New Treatment Added',
+        icon: 'success',
+        customClass: {
+          confirmButton: 'btn btn-primary'
+        },
+        buttonsStyling: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          setIsAddTreatment(false)
+        }
+      })
+      dispatch({
+        type: 'RESET_NOTIFY_ADD_TREATMENT'       
+      })            
+    }
+  }, [cpptNotifySuccessAddTreatment])
+
+  useEffect(() => {
+    if (cpptNotifySuccessUpdateTreatment) {      
+      MySwal.fire({
+        title: 'Success!',
+        text: 'Treatment Updated',
+        icon: 'success',
+        customClass: {
+          confirmButton: 'btn btn-primary'
+        },
+        buttonsStyling: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          setIsAddTreatment(false)
+        }
+      })
+      dispatch({
+        type: 'CLEAR_UPDATE_TREATMENT'       
+      })            
+    }
+  }, [cpptNotifySuccessUpdateTreatment])
 
   useEffect(() => {
     if (cpptNotifyUpdateCPPT) {
@@ -268,7 +317,7 @@ const Add = () => {
   )
 
 
-  const MainArea = ({ openEditCPPT }) => (
+  const MainArea = ({ openEditCPPT, openEditTreatment, openEditMedicine }) => (
     <>   
       {activeIndex === 0 && <><GeneralInfoMedicalRecord/> <GeneralInfoMedicalRecordUnit/> <FinishAction medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber}/></>}        
       {activeIndex === 1 && <Patient/>}      
@@ -276,6 +325,12 @@ const Add = () => {
       {activeIndex === 3 && <Unit />}
       {activeIndex === 4 && isAddCPPT === false && <CPPTListForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber} openEditCPPT={openEditCPPT} /> }
       {activeIndex === 4 && isAddCPPT === true && <CPPTForm key="cppt-form" activeTab={activeTab} setActiveTab={setActiveTab}/>}
+      {activeIndex === 5 && isAddTreatment === false && <TreatmentListForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber} openEditTreatment={openEditTreatment} /> }
+      {activeIndex === 5 && isAddTreatment === true && <TreatmentForm ref={treatmentFormRef} key="treatment-form" activeTab={activeTab} setActiveTab={setActiveTab}/>}
+
+      {activeIndex === 6 && isAddMedicine === false && <MedicineListForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber} openEditMedicine={openEditMedicine} /> }
+      {activeIndex === 6 && isAddMedicine === true && <MedicineForm ref={medicineFormRef} key="medicine-form" activeTab={activeTab} setActiveTab={setActiveTab}/>}
+
       {activeIndex === 999 && <TransferUnitForm medicalRecordEncounterUUID={mrEncounterNumber} medicalRecordEncounterUnitUUID={mrUnitNumber}/>}
     </>
   )
@@ -360,12 +415,76 @@ const Add = () => {
             </Media>
           </Media>   
         </Col>
-        <Col md='4'>
+        <Col md='12'>
           <Media className='mb-1'>
             <Avatar color='light-primary' className='rounded mr-1' icon={<Calendar size={18} />} />
             <Media body>
               <h6 className='mb-0'>{storeMedicalRecordEncounterData?.checkoutAt ? new Date(storeMedicalRecordEncounterData?.checkoutAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</h6>
               <small>Checkout Time</small>
+            </Media>
+          </Media>   
+        </Col>
+
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationClass ? storeMedicalRecordEncounterData?.hospitalizationClass : '-'}</h6>
+              <small>Class</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationAdmitSource ? storeMedicalRecordEncounterData?.hospitalizationAdmitSource : '-'}</h6>
+              <small>Admit Source</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationDietPreference ? storeMedicalRecordEncounterData?.hospitalizationDietPreference : '-'}</h6>
+              <small>Diet Preference</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationSpecialArrangement ? storeMedicalRecordEncounterData?.hospitalizationSpecialArrangement : '-'}</h6>
+              <small>Special Arrangement</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationServiceClass ? storeMedicalRecordEncounterData?.hospitalizationServiceClass : '-'}</h6>
+              <small>Service Class</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.hospitalizationDischargeDisposition ? storeMedicalRecordEncounterData?.hospitalizationDischargeDisposition : '-'}</h6>
+              <small>Discharge Disposition</small>
+            </Media>
+          </Media>   
+        </Col>
+        <Col md='4'>
+          <Media className='mb-1'>
+            <Avatar color='light-primary' className='rounded mr-1' icon={<Home size={18} />} />
+            <Media body>
+              <h6 className='mb-0'>{storeMedicalRecordEncounterData?.encounterPatientType ? storeMedicalRecordEncounterData?.encounterPatientType : '-'}</h6>
+              <small>Patient Type</small>
             </Media>
           </Media>   
         </Col>
@@ -588,7 +707,19 @@ const Add = () => {
       title: 'CPPT',
       subtitle: 'Catatan Perkembangan Pasien',
       icon :  <Book size={16} />
-    }    
+    },
+    {
+      id: 'treatment',
+      title: 'Treatment',
+      subtitle: 'Biaya dan Tindakan',
+      icon :  <File size={16} />
+    },
+    {
+      id: 'medicine',
+      title: 'Medicine',
+      subtitle: 'Medicine & Medication',
+      icon :  <PlusCircle size={16} />
+    }   
   ]
 
   const SideStep = () => {
@@ -654,7 +785,7 @@ const Add = () => {
         medicalRecordEncounterUnitUUID: currentCPPT.medicalRecordEncounterUnitUUID,
         medicalRecordEncounterUnitCPPTUUID: currentCPPT.uuid,
         data: currentCPPT
-    }))
+      }))
     }
     
     setActiveTab('1')
@@ -677,13 +808,136 @@ const Add = () => {
     })    
   }
 
-
   const openEditCPPT = (medicalRecordEncounterUnitCPPTUUID) => {    
     dispatch({ 
       type: 'UPDATE_MODE_CPPT_TO_UPDATE',
       medicalRecordEncounterUnitCPPTUUID
     })  
     setIsAddCPPT(true)
+  }
+
+  const openEditTreatment = (encounterTreatmentUUID) => {    
+    dispatch({ 
+      type: 'UPDATE_MODE_TREATMENT_TO_UPDATE',
+      encounterTreatmentUUID
+    })  
+    setIsAddTreatment(true)
+  }
+
+  const openEditMedicine = (encounterMedicineUUID) => {    
+    dispatch({ 
+      type: 'UPDATE_MODE_MEDICINE_TO_UPDATE',
+      encounterMedicineUUID
+    })  
+    setIsAddMedicine(true)
+  }
+
+
+  const openNewTreatment = e => {
+    setIsAddTreatment(true)
+    e.currentTarget.blur()  
+    dispatch({ 
+      type: 'UPDATE_MODE_TREATMENT_TO_CREATE'      
+    })  
+    dispatch({ 
+      type: 'UPDATE_TREATMENT_DATA_FORM', 
+      recordedAt: formatDate(formatDateTimeLocal()), 
+      medicalRecordEncounterUUID: mrEncounterNumber,
+      medicalRecordEncounterUnitUUID: mrUnitNumber      
+    })    
+  }
+  
+  const openNewMedicine = e => {
+    setIsAddMedicine(true)
+    e.currentTarget.blur()  
+    dispatch({ 
+      type: 'UPDATE_MODE_MEDICINE_TO_CREATE'      
+    })  
+    dispatch({ 
+      type: 'UPDATE_MEDICINE_DATA_FORM', 
+      recordedAt: formatDate(formatDateTimeLocal()), 
+      medicalRecordEncounterUUID: mrEncounterNumber,
+      medicalRecordEncounterUnitUUID: mrUnitNumber      
+    })    
+  }
+
+  const saveNewTreatment = e => {  
+    console.log('saveNewTreatment called')
+    setTimeout(() => {
+      const isValidInit = treatmentFormRef.current?.validate()
+      const isValid = treatmentFormRef.current?.validate()
+      if (!isValid) {
+        console.log('Form validation failed, not saving')
+        // e.currentTarget.blur()
+        return
+      }
+
+      console.log('currentTreatment')
+      const state = store.getState()
+      const currentTreatment = state.medicalRecords.currentTreatment
+      const mode = state.medicalRecords.createOrUpdateModeTreatment    
+  
+      // CHECK SAVNG
+      if (mode === 'CREATE') {
+        console.log('Saving...', currentTreatment)
+        const payload =  {
+          medicalRecordEncounterUnitUUID: mrUnitNumber,
+          ...currentTreatment
+        }
+        dispatch(createNewTreatment({ medicalRecordEncounterUUID: mrEncounterNumber, data: payload }))
+      } else {
+        console.log('Updating...', currentTreatment)         
+
+        dispatch(updateDataTreatment({
+          medicalRecordEncounterUUID: currentTreatment.medicalRecordEncounterUUID,          
+          medicalRecordTreatmentUUID: currentTreatment.UUID,
+          data: currentTreatment
+        }))
+      }                
+      
+      setActiveTab('1')
+      // e.currentTarget.blur()
+    }, 0)      
+  }
+
+
+  const saveNewMedicine = e => {  
+    console.log('saveNewMedicine called')
+    setTimeout(() => {
+      const isValidInit = medicineFormRef.current?.validate()
+      const isValid = medicineFormRef.current?.validate()
+      if (!isValid) {
+        console.log('Form validation failed, not saving')
+        // e.currentTarget.blur()
+        return
+      }
+
+      console.log('currentMedicine')
+      const state = store.getState()
+      const currentMedicine = state.medicalRecords.currentMedicine
+      const mode = state.medicalRecords.createOrUpdateModeMedicine
+  
+      // CHECK SAVNG
+      if (mode === 'CREATE') {
+        console.log('Saving...', currentMedicine)
+        const payload =  {
+          medicalRecordEncounterUnitUUID: mrUnitNumber,
+          ...currentMedicine
+        }
+        // dispatch(createNewTreatment({ medicalRecordEncounterUUID: mrEncounterNumber, data: payload }))
+      } else {
+        console.log('Updating...', currentMedicine)         
+
+        // dispatch(updateDataTreatment({
+        //   medicalRecordEncounterUUID: currentMedicine.medicalRecordEncounterUUID,          
+        //   medicalRecordTreatmentUUID: currentMedicine.UUID,
+        //   data: currentMedicine
+        // }))
+      }                
+      
+      setActiveTab('1')
+      // e.currentTarget.blur()
+    }, 0)      
   }
 
   const buttonOnBreadcumb = () => {    
@@ -703,6 +957,38 @@ const Add = () => {
           <span className='align-middle ml-50'>Save</span>
         </Button.Ripple>
       </>
+    } else if (activeIndex === 5 && isAddTreatment === false) {
+      return <Button.Ripple className='md-2' color='primary' onClick={openNewTreatment}>
+        <Plus size={15} />
+        <span className='align-middle ml-50'>Add Treatment</span>
+      </Button.Ripple>
+    } else if (activeIndex === 5 && isAddTreatment === true) {
+      return <>
+        <Button.Ripple color='primary'  className="rounded-lg mr-1" onClick={ e => { setIsAddTreatment(false); e.currentTarget.blur() }} outline>
+          <ArrowLeft size={15} />
+          <span className='align-middle ml-50'>Back</span>
+        </Button.Ripple>
+        <Button.Ripple color='success'  className="rounded-lg" onClick={saveNewTreatment}>
+          <Save size={15} />
+          <span className='align-middle ml-50'>Save</span>
+        </Button.Ripple>
+      </>
+    }  else if (activeIndex === 6 && isAddMedicine === false) {
+      return <Button.Ripple className='md-2' color='primary' onClick={openNewMedicine}>
+        <Plus size={15} />
+        <span className='align-middle ml-50'>Add Medicine</span>
+      </Button.Ripple>
+    } else if (activeIndex === 6 && isAddMedicine === true) {
+      return <>
+        <Button.Ripple color='primary'  className="rounded-lg mr-1" onClick={ e => { setIsAddMedicine(false); e.currentTarget.blur() }} outline>
+          <ArrowLeft size={15} />
+          <span className='align-middle ml-50'>Back</span>
+        </Button.Ripple>
+        <Button.Ripple color='success'  className="rounded-lg" onClick={saveNewMedicine}>
+          <Save size={15} />
+          <span className='align-middle ml-50'>Save</span>
+        </Button.Ripple>
+      </>
     }    
   }
 
@@ -715,7 +1001,7 @@ const Add = () => {
           <TimelineSideBar/>
         </Col>
         <Col lg={storeLayout.menuCollapsed ? '9' : '9'}>
-          <MainArea openEditCPPT={openEditCPPT}/>
+          <MainArea openEditCPPT={openEditCPPT} openEditTreatment={openEditTreatment} openEditMedicine={openEditMedicine}/>
         </Col>
       </Row>
     </>

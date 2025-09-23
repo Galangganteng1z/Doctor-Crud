@@ -71,7 +71,18 @@ const Login = props => {
 
   const onSubmit = data => {            
     const loginData = { email, password }
-    const url = `${process.env.REACT_APP_BE_BASE_URL}/api/v1/auth/login`
+    const BE_BASE = process.env.REACT_APP_BE_BASE_URL || process.env.REACT_APP_API_BASE_URL
+    if (!BE_BASE) {
+      console.error('Missing env: REACT_APP_BE_BASE_URL or REACT_APP_API_BASE_URL')
+      toast.error(<ToastError />, {
+        autoClose: 2000,
+        hideProgressBar: true,
+        closeButton: false,
+        position: "top-left"
+      })
+      return
+    }
+    const url = `${BE_BASE}/api/v1/auth/login`
   
     fetch(url, {
       method: 'POST',
@@ -245,7 +256,14 @@ const Login = props => {
               <div className='divider-text'>or</div>
             </div>
             <div className='auth-footer-btn d-flex justify-content-center'>             
-              <Button.Ripple color='google' onClick={() => { window.location.href = `${process.env.REACT_APP_BE_BASE_URL}/api/v1/auth/google/login` }}>
+              <Button.Ripple color='google' onClick={() => { 
+                const BE_BASE = (process.env.REACT_APP_BE_BASE_URL || process.env.REACT_APP_API_BASE_URL || process.env.REACT_BASE_URL)
+                if (!BE_BASE) {
+                  console.error('Missing env: REACT_APP_BE_BASE_URL or REACT_APP_API_BASE_URL or REACT_BASE_URL')
+                  return
+                }
+                window.location.href = `${BE_BASE}/api/v1/auth/google/login`
+              }}>
                 <Mail size={20} />
               </Button.Ripple>              
             </div>

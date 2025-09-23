@@ -63,6 +63,7 @@ const Router = () => {
 
   const NotAuthorized = lazy(() => import('@src/views/pages/misc/NotAuthorized'))
   const GoogleAuth = lazy(() => import('@src/views/pages/google/GoogleAuth'))
+  const Invitation = lazy(() => import('@src/views/pages/invitation'))
 
   // ** Init Error Component
   const Error = lazy(() => import('@src/views/pages/misc/Error'))
@@ -240,6 +241,14 @@ const Router = () => {
             </Layouts.BlankLayout>
           )}
         />
+        <Route
+          exact
+          path='/invitation'
+          render={props => (
+            <Layouts.BlankLayout>
+              <Invitation />
+            </Layouts.BlankLayout>
+          )}
         {ResolveRoutes()}
         {/* NotFound Error page */}
         <Route

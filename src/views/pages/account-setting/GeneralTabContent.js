@@ -1,7 +1,7 @@
 import { Fragment, useState, useEffect, useRef } from 'react'
 import { Button, Media, Label, Row, Col, Input, FormGroup, Form, Progress, CustomInput, CardText } from 'reactstrap'
 import { startFileUpload, pauseFileUpload, resumeFileUpload } from '@src/store/files/actions/index.js'
-import { updateProfile  } from '@src/store/authentication/actions/index.js'
+import { updateProfile } from '@src/store/authentication/actions/index.js'
 import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { ToastSuccess } from '@components/toast'
@@ -19,10 +19,16 @@ const GeneralTabs = ({ data }) => {
   const [skin, setSkin] = useSkin()
 
   const [avatar, setAvatar] = useState((user && user.photoProfileUrl) ?? '/static/media/avatar-s-11.1d46cc62.jpg')
+  const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [progress, setProgress] = useState(0)
   const [status, setStatus] = useState('')
   const [uploading, setUploading] = useState(false)
+
+  const [nik, setNIK] = useState('')
+  const [sip, setSIP] = useState('')
+  const [phone, setPhone] = useState('')
+  const [address, setAddress] = useState('')
 
   useEffect(() => {
     if (authentication.notifySuccessUpdateProfile) {
@@ -46,6 +52,11 @@ const GeneralTabs = ({ data }) => {
   useEffect(() => {
     if (data?.name) {
       setName(data.name)
+      setEmail(data.email)
+      setNIK(data.nik)
+      setSIP(data.sip)
+      setPhone(data.phone)
+      setAddress(data.address)
     }
   }, [data])
 
@@ -55,7 +66,7 @@ const GeneralTabs = ({ data }) => {
   }, [fileStore.fileUploadProgress, fileStore.fileUploadInProgress])
 
   const changeProfile = () => {
-    let payload = { name }
+    let payload = { name, nik, sip, phone, address  }
 
     if (fileStore?.fileId) {
       payload = {
@@ -111,15 +122,27 @@ const GeneralTabs = ({ data }) => {
           <Col sm='12' className="mb-2">
             <Media>
               <Media className='mr-25' left>
-                <div style={{ width: 80 }}>
-                  <Media
-                    object
-                    className='rounded mr-50'
-                    src={avatar}
-                    alt='avatar'
-                    height='80'
-                    width='80'
-                  />
+                <div style={{ width: 80 }}>                  
+                  {avatar && avatar !== "" ? (
+                    <Media
+                      object
+                      className='rounded mr-50'
+                      src={avatar}
+                      alt='avatar'
+                      height='80'
+                      width='80'
+                    />
+                  ) : (
+                    <Media
+                      object
+                      className='rounded mr-50'
+                      src={require('@src/assets/images/portrait/small/avatar-s-11.jpg').default} // Placeholder image
+                      alt='placeholder avatar'
+                      height='80'
+                      width='80'
+                    />
+                  )}
+                 
                   {/* Progress Bar under the avatar, same width */}
                   {(progress > 0 && progress < 100) && (
                     <Progress
@@ -150,6 +173,7 @@ const GeneralTabs = ({ data }) => {
                 id='email'
                 placeholder='Email'
                 disabled
+                value={email}
               />
             </FormGroup>
           </Col>
@@ -164,6 +188,62 @@ const GeneralTabs = ({ data }) => {
                 placeholder='Name'
                 value={name}
                 onChange={e => setName(e.target.value)}
+              />
+            </FormGroup>
+          </Col>
+
+          <Col sm='6'>
+            <FormGroup>
+              <Label for='username'>NIK</Label>
+              <Input
+                type='text'
+                name='nik'
+                id='nik'
+                placeholder='nik'
+                value={nik}
+                onChange={e => setNIK(e.target.value)}
+              />
+            </FormGroup>
+          </Col>
+
+          <Col sm='6'>
+            <FormGroup>
+              <Label for='username'>SIP</Label>
+              <Input
+                type='text'
+                name='sip'
+                id='sip'
+                placeholder='sip'
+                value={sip}
+                onChange={e => setSIP(e.target.value)}
+              />
+            </FormGroup>
+          </Col>
+
+          <Col sm='6'>
+            <FormGroup>
+              <Label for='username'>Phone</Label>
+              <Input
+                type='text'
+                name='phone'
+                id='phone'
+                placeholder='phone'
+                value={phone}
+                onChange={e => setPhone(e.target.value)}
+              />
+            </FormGroup>
+          </Col>
+
+          <Col sm='6'>
+            <FormGroup>
+              <Label for='username'>Address</Label>
+              <Input
+                type='text'
+                name='address'
+                id='address'
+                placeholder='address'
+                value={address}
+                onChange={e => setAddress(e.target.value)}
               />
             </FormGroup>
           </Col>
