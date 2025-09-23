@@ -11,6 +11,7 @@ import { useRouterTransition } from '@hooks/useRouterTransition'
 
 // ** Custom Components
 // import Spinner from '@components/spinner/Loading-spinner' // Uncomment if your require content fallback
+import Spinner from '@components/spinner/Loading-spinner'
 import LayoutWrapper from '@layouts/components/layout-wrapper'
 import ModalLogoutNotification from '@components/modal-logout-notification'
 import ModalFacility from '@components/modal-facility'
@@ -165,7 +166,7 @@ const Router = () => {
                       })
 
                       return (
-                        <Suspense fallback={null}>
+                        <Suspense fallback={<Spinner />}>
                           {/* Layout Wrapper to add classes based on route's layout, appLayout and className */}
                           <LayoutWrapper
                             layout={DefaultLayout}
