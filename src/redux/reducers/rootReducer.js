@@ -25,6 +25,7 @@ import members from '@src/store/members/reducer'
 import treatments from '@src/store/treatments/reducer'
 import medicines from '@src/store/medicines/reducer'
 import facilityRoles from '@src/store/facilityRoles/reducer'
+import { unidReducer } from '@src/store/unid'
 
 // Import medicine reducers
 import {
@@ -62,7 +63,8 @@ const rootReducer = combineReducers({
   dosageForm: dosageFormReducer,
   treatments,
   facilityRoles,
-  medicines
+  medicines,
+  unid: unidReducer
 })
 
 export default rootReducer

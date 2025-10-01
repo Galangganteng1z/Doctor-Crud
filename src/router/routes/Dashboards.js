@@ -104,6 +104,26 @@ const DashboardRoutes = [
     component: lazy(() => import('../../views/dashboard/treatments/FormTreatment')),
     exact: true
   },
+
+  {
+    path: '/dashboard/doctor/new',
+    component: lazy(() => import('../../views/dashboard/doctor/DoctorForm'))
+  },
+  
+  {
+    path: '/dashboard/doctor/list',
+    component: lazy(() => import('../../views/dashboard/doctor/DoctorList'))
+  },
+
+  {
+    path: '/dashboard/unid/new',
+    component: lazy(() => import('../../views/dashboard/unid/UnidForm'))
+  },
+  
+  {
+    path: '/dashboard/unid/list',
+    component: lazy(() => import('../../views/dashboard/unid/UnidList'))
+  },
   // New Patient
   {
     path: '/dashboard/patient/new',

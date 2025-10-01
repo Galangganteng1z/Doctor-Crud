@@ -1,4 +1,4 @@
-import { Home, Circle, Users, Package, DollarSign } from 'react-feather'
+import { Home, Circle, Users, Package, DollarSign, UserCheck } from 'react-feather'
 
 export default [
   {
@@ -58,6 +58,45 @@ export default [
             title: 'List',
             icon: <Circle size={12} />,
             navLink: '/dashboard/patient/list'
+          }
+        ]
+      },
+
+      {
+        id: 'doctor',
+        title: 'Doctor',
+        icon: <UserCheck size={20} />,
+        children: [
+          {
+            id: 'new-doctor',
+            title: 'New',
+            icon: <Circle size={12} />,
+            navLink: '/dashboard/doctor/new'
+          },
+          {
+            id: 'list-doctor',
+            title: 'List',
+            icon: <Circle size={12} />,
+            navLink: '/dashboard/doctor/list'
+          }
+        ]
+      },
+      {
+        id: 'unid',
+        title: 'Unid',
+        icon: <Users size={20} />,
+        children: [
+          {
+            id: 'new-unid',
+            title: 'New',
+            icon: <Circle size={12} />,
+            navLink: '/dashboard/unid/new'
+          },
+          {
+            id: 'list-unid',
+            title: 'List',
+            icon: <Circle size={12} />,
+            navLink: '/dashboard/unid/list'
           }
         ]
       },
